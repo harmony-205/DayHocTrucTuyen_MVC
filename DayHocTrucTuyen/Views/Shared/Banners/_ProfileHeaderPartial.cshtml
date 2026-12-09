@@ -1,0 +1,45 @@
+@model ProfileHeaderVM
+@{
+    var u = Model.NguoiDung;
+}
+
+<div class="profile-header-card">
+    <div class="profile-cover-box">
+        <img class="cover-img" src="@u.LayUrlAnhBia()" alt="Ảnh bìa" />
+        <div class="profile-cover-actions">
+            @if (Model.ShowWalletControls)
+            {
+                <a href="/account/Upgrade" class="btn btn-sm btn-warning fw-semibold">Nâng cấp tài khoản</a>
+                <button type="button" class="btn btn-sm btn-light" data-bs-toggle="modal" data-bs-target="#depositMomoModal" title="Nạp tiền qua MoMo"><i class="bi bi-credit-card-2-front"></i></button>
+                @if (u.LaGiaoVien)
+                {
+                    <button type="button" class="btn btn-sm btn-light" data-bs-toggle="modal" data-bs-target="#withdrawRequestModal" title="Rút tiền"><i class="bi bi-cash-coin"></i></button>
+                }
+            }
+            @if (!Model.IsOwnProfile)
+            {
+                <button type="button" class="btn btn-sm @(Model.DaYeuThich ? "btn-danger" : "btn-light")" data-like-profile="@u.MaNd" title="Yêu thích trang cá nhân"><i class="bi bi-heart-fill"></i></button>
+            }
+        </div>
+    </div>
+
+    <div class="profile-summary-bar">
+        <div class="profile-identity-block">
+            <span class="user-avatar-wrap @u.LayKhungAvatarCssClass()">
+                <img class="profile-avatar-lg" src="@u.LayUrlAvatar()" alt="@u.HoTen" />
+            </span>
+            <div class="pb-2">
+                <div class="fw-bold fs-5 text-dark">@u.HoTen</div>
+                <div class="small text-muted">@Model.TenVaiTro</div>
+            </div>
+        </div>
+
+        @if (Model.ShowWalletControls)
+        {
+            <div class="text-end">
+                <div class="small text-muted">Số dư ví</div>
+                <div class="fw-bold text-success">@Model.SoDuViFormatted</div>
+            </div>
+        }
+    </div>
+</div>

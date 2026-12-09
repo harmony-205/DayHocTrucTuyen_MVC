@@ -1,0 +1,15 @@
+@model LopHoc
+
+<section class="course-cover-banner">
+    <img class="course-cover-img" src="@Model.LayUrlAnhBia()" alt="@Model.TenLop" />
+    <div class="course-cover-overlay">
+        <div class="container-fluid" style="max-width:1430px">
+            <h3 class="mb-1 text-white">@Model.TenLop</h3>
+            <span class="badge bg-light text-dark">@Model.DinhDangGiaTien()</span>
+            @if (!Model.TrangThai)
+            {
+                <span class="badge bg-danger ms-1">Lớp học đang ngừng hoạt động</span>
+            }
+        </div>
+    </div>
+</section>

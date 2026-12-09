@@ -1,0 +1,32 @@
+@model AuthIntroStatsVM
+
+<div class="auth-intro-panel">
+    <a href="/" class="auth-brand-logo" title="Về trang chủ">
+        <img src="~/images/logo.svg" alt="Logo Dạy Học Trực Tuyến" width="42" height="42" />
+    </a>
+    <h1>Chào mừng đến với Dạy Học Trực Tuyến</h1>
+    <p class="lead-desc">
+        Dạy Học Trực Tuyến là trang web giúp các bạn có thể tham gia học tập và trao đổi với nhau mọi lúc mọi nơi !!!
+    </p>
+
+    <div class="row g-3" style="max-width: 640px;">
+        <div class="col-sm-6">
+            <div class="auth-stat-box">
+                <div class="auth-stat-icon">
+                    <i class="bi bi-people-fill"></i>
+                </div>
+                <h6>Thành viên đã đăng ký</h6>
+                <div class="auth-stat-number">@Model.TongThanhVien</div>
+            </div>
+        </div>
+        <div class="col-sm-6">
+            <div class="auth-stat-box">
+                <div class="auth-stat-icon">
+                    <i class="bi bi-collection-play-fill"></i>
+                </div>
+                <h6>Lớp học được mở</h6>
+                <div class="auth-stat-number">@Model.TongLopHoc</div>
+            </div>
+        </div>
+    </div>
+</div>

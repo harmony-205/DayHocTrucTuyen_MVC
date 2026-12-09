@@ -1,0 +1,16 @@
+@model PublicStatsVM
+@{
+    ViewData["Title"] = "Thông tin";
+}
+
+@section Banner {
+    <partial name="Banners/_PublicPageBanner" model='new BannerHeaderVM
+    {
+        Title = "Thông tin về chúng tôi",
+        Subtitle = "Dạy Học Trực Tuyến là nền tảng kết nối giảng viên và học viên thông minh, hiện đại, mang lại trải nghiệm học tập và tương tác trực quan, hiệu quả."
+    }' />
+}
+
+<partial name="_AboutSectionPartial" />
+<partial name="_StatsCounterPartial" model="Model" />
+<partial name="_WhyUsSectionPartial" />

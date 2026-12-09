@@ -1,0 +1,36 @@
+@{
+    Layout = User.Identity?.IsAuthenticated == true ? "_AppLayout" : "_PublicLayout";
+    ViewData["Title"] = "403 - Không có quyền truy cập";
+    ViewData["PageTitle"] = "Không có quyền truy cập";
+    var returnUrl = ViewData["ReturnUrl"]?.ToString();
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="app-card p-5 text-center">
+                <div class="display-1 fw-bold text-danger mb-2">403</div>
+                <h2 class="fw-bold mb-3">Bạn không có quyền truy cập trang này</h2>
+                <p class="text-muted mb-4">
+                    Tài khoản hiện tại không đủ phân quyền để thực hiện thao tác hoặc truy cập khu vực bạn vừa yêu cầu
+                    @if (!string.IsNullOrWhiteSpace(returnUrl))
+                    {
+                        <span>(<code>@returnUrl</code>)</span>
+                    }
+                    . Nếu bạn là Học sinh muốn mở lớp giảng dạy, hãy đăng ký nâng cấp lên vai trò Giáo viên trong trang Hồ sơ cá nhân.
+                </p>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                    <a href="/" class="btn btn-primary px-4"><i class="bi bi-house-door me-1"></i>Về Trang chủ</a>
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <a href="/courses/room" class="btn btn-outline-secondary px-4"><i class="bi bi-journal-bookmark me-1"></i>Danh sách lớp học</a>
+                    }
+                    else
+                    {
+                        <a href="/account/getLogin" class="btn btn-outline-danger px-4"><i class="bi bi-box-arrow-in-right me-1"></i>Đăng nhập</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

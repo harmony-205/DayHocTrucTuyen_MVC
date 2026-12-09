@@ -1,0 +1,246 @@
+/* Public Layout Styles — Screens 4, 5, 6, 7, 8 */
+.public-header {
+    height: 73px;
+    background: #ffffff;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.06);
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    display: flex;
+    align-items: center;
+}
+
+.public-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--pub-primary);
+}
+
+.public-nav-list {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 6px;
+}
+
+.public-nav-link {
+    padding: 8px 16px;
+    font-weight: 500;
+    color: var(--pub-heading);
+    border-radius: 6px;
+    font-size: 0.96rem;
+}
+
+.public-nav-link:hover,
+.public-nav-link.active {
+    color: var(--pub-primary);
+}
+
+.btn-public-cta {
+    background: var(--pub-primary);
+    color: #ffffff;
+    border-radius: 50px;
+    padding: 8px 22px;
+    font-weight: 600;
+    font-size: 0.92rem;
+}
+
+.btn-public-cta:hover {
+    background: var(--pub-primary-hover);
+    color: #ffffff;
+}
+
+/* Public Page Banner / Breadcrumbs (Screens 5, 6, 7, 8 — 127px-148px) */
+.public-page-banner {
+    background: var(--pub-primary);
+    color: #ffffff;
+    padding: 32px 0;
+    text-align: center;
+}
+
+.public-page-banner h2 {
+    font-size: 1.95rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.public-page-banner p {
+    margin-bottom: 0;
+    color: rgba(255, 255, 255, 0.92);
+    max-width: 980px;
+    margin-inline: auto;
+    font-size: 0.96rem;
+}
+
+/* Hero Section (Screen 4 — Trang chủ) */
+.public-hero {
+    min-height: 540px;
+    background: linear-gradient(90deg, rgba(17, 24, 39, 0.78) 0%, rgba(17, 24, 39, 0.45) 100%),
+                url('/images/default-cover.svg') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    color: #ffffff;
+    padding: 80px 0;
+}
+
+.public-hero h1 {
+    font-size: 2.75rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+/* Counts Section */
+.public-counts-section {
+    background: #f6f7f6;
+    padding: 40px 0;
+}
+
+.public-stat-number {
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: var(--pub-primary);
+    line-height: 1.1;
+}
+
+/* Why Us Section */
+.why-us-content-box {
+    background: var(--pub-primary);
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 32px 28px;
+    height: 100%;
+}
+
+.why-us-feature-box {
+    background: #ffffff;
+    border: 1px solid #eef0ef;
+    border-radius: 8px;
+    padding: 32px 22px;
+    text-align: center;
+    height: 100%;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.why-us-feature-box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+}
+
+.why-us-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--pub-primary-soft);
+    color: var(--pub-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    margin-bottom: 18px;
+}
+
+/* Tag Feature Pill Box (Screen 4) */
+.topic-feature-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 20px;
+    border: 1px solid #eef0ef;
+    background: #ffffff;
+    border-radius: 6px;
+    font-weight: 600;
+    color: var(--pub-heading);
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.topic-feature-item:hover {
+    border-color: var(--pub-primary);
+    color: var(--pub-primary);
+}
+
+/* Course Search Bar (Screen 6 — 864x43.4) */
+.public-course-search {
+    max-width: 864px;
+    margin: 28px auto 10px;
+    position: relative;
+}
+
+.public-course-search input {
+    height: 46px;
+    border-radius: 50px;
+    padding-left: 24px;
+    padding-right: 92px;
+    border: 1px solid #d1d5db;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.public-course-search .search-actions {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Public Course Card (416x471 in Figma) */
+.public-course-card {
+    background: #ffffff;
+    border: 1px solid #eef0ef;
+    border-radius: 8px;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.public-course-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+}
+
+.public-course-thumb {
+    height: 220px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.public-course-body {
+    padding: 18px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.course-tag-pill {
+    background: var(--pub-primary);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 4px;
+}
+
+.course-price-text {
+    font-weight: 700;
+    color: var(--pub-heading);
+    font-size: 1rem;
+}
+
+.course-instructor-bar {
+    border-top: 1px solid #eef0ef;
+    padding-top: 14px;
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}

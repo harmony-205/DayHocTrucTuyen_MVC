@@ -1,0 +1,33 @@
+@model ClassroomOverviewSidebarVM
+
+<div class="sidebar-widget">
+    <div class="widget-heading">Thống kê</div>
+    <ul class="widget-nav-list">
+        <li><span class="widget-nav-link"><i class="bi bi-journal-bookmark"></i>Tham gia lớp <strong class="ms-auto">@Model.TongLopThamGia</strong></span></li>
+        <li><span class="widget-nav-link"><i class="bi bi-file-post"></i>Bài đăng <strong class="ms-auto">@Model.TongBaiDang</strong></span></li>
+        <li><span class="widget-nav-link"><i class="bi bi-chat-left-text"></i>Bình luận <strong class="ms-auto">@Model.TongBinhLuan</strong></span></li>
+        <li><span class="widget-nav-link"><i class="bi bi-heart"></i>Cảm xúc <strong class="ms-auto">@Model.TongCamXuc</strong></span></li>
+    </ul>
+</div>
+
+<div class="sidebar-widget">
+    <div class="widget-heading">Bài đăng gần đây</div>
+    <ul class="widget-nav-list">
+        @if (Model.HoatDongGanDay.Count == 0)
+        {
+            <li class="text-center small text-muted py-2">Chưa có hoạt động nào</li>
+        }
+        else
+        {
+            foreach (var tb in Model.HoatDongGanDay)
+            {
+                <li>
+                    <a class="widget-nav-link d-block" href="@(tb.LienKet ?? "#")">
+                        <div class="fw-semibold">@tb.TieuDe</div>
+                        <div class="small text-muted">@tb.NoiDung</div>
+                    </a>
+                </li>
+            }
+        }
+    </ul>
+</div>

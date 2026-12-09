@@ -1,0 +1,48 @@
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="row g-4 align-items-stretch">
+            <div class="col-lg-4">
+                <div class="why-us-content-box d-flex flex-column">
+                    <h3 class="fw-bold mb-3">Lý do chọn Dạy Học Trực Tuyến?</h3>
+                    <p class="mb-4 opacity-90">
+                        Môi trường tươi trẻ, thân thiện. Sử dụng công nghệ và kỹ thuật tiên tiến trong quá trình giảng dạy.
+                        Có đội ngũ giáo viên có trình độ chuyên môn cao. Có chế độ chăm sóc khách hàng chất lượng cao,
+                        luôn đặt trải nghiệm và cảm xúc của khách hàng lên hàng đầu.
+                    </p>
+                    <div class="mt-auto text-center">
+                        <a href="@(User.Identity?.IsAuthenticated == true ? "/courses/room" : "/account/createAccount")"
+                           class="btn btn-light rounded-pill px-4 fw-semibold text-success">
+                            @(User.Identity?.IsAuthenticated == true ? "Vào lớp học" : "Đăng ký ngay")
+                            <i class="bi bi-chevron-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-8">
+                <div class="row g-4 h-100">
+                    <div class="col-md-4">
+                        <div class="why-us-feature-box">
+                            <div class="why-us-icon"><i class="bi bi-book-half"></i></div>
+                            <h5 class="fw-bold mb-2">Môi trường học tập</h5>
+                            <p class="small text-muted mb-0">Tươi trẻ, năng động với đội ngũ giáo viên có trình độ chuyên môn cao.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="why-us-feature-box">
+                            <div class="why-us-icon"><i class="bi bi-shield-check"></i></div>
+                            <h5 class="fw-bold mb-2">Phòng thi</h5>
+                            <p class="small text-muted mb-0">Chuyên nghiệp, hỗ trợ toàn diện với chế độ bảo mật cao.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="why-us-feature-box">
+                            <div class="why-us-icon"><i class="bi bi-heart-pulse"></i></div>
+                            <h5 class="fw-bold mb-2">Nhân viên</h5>
+                            <p class="small text-muted mb-0">Thân thiện, luôn luôn lắng nghe ý kiến khách hàng và sẵn sàng thay đổi.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

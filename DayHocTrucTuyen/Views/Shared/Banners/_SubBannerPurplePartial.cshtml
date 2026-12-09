@@ -1,0 +1,11 @@
+@model BannerHeaderVM
+
+<section class="app-sub-banner-purple">
+    <div class="container">
+        <h2>@Model.Title</h2>
+        @if (!string.IsNullOrWhiteSpace(Model.Subtitle))
+        {
+            <p>@Model.Subtitle</p>
+        }
+    </div>
+</section>

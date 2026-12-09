@@ -1,0 +1,23 @@
+@model List<BaiDang>
+
+<div class="sidebar-widget">
+    <div class="widget-heading">Quan trọng</div>
+    <ul class="widget-nav-list">
+        @if (Model == null || Model.Count == 0)
+        {
+            <li class="text-center small text-muted py-2">Không có gì cả !</li>
+        }
+        else
+        {
+            foreach (var bai in Model)
+            {
+                <li>
+                    <a class="widget-nav-link" href="#post-@bai.MaBai">
+                        <i class="bi bi-pin-angle-fill"></i>
+                        <span class="text-truncate">@bai.NoiDung</span>
+                    </a>
+                </li>
+            }
+        }
+    </ul>
+</div>

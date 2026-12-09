@@ -1,0 +1,108 @@
+@model HomePageVM
+@{
+    ViewData["Title"] = "Trang chủ";
+    var tagIcons = new[]
+    {
+        "bi-globe2 text-primary", "bi-filetype-cs text-purple", "bi-database text-success",
+        "bi-hdd-network text-danger", "bi-diagram-3 text-warning", "bi-filetype-html text-danger",
+        "bi-filetype-css text-info", "bi-filetype-js text-warning", "bi-shield-lock text-success",
+        "bi-cpu text-primary", "bi-filetype-php text-indigo", "bi-code-slash text-secondary"
+    };
+}
+
+@section Banner {
+    <section class="public-hero">
+        <div class="container">
+            <div class="col-lg-8">
+                <h1>Học tập hôm nay,<br />Vững bước tương lai</h1>
+                <p class="lead mb-4 opacity-90">
+                    Nền tảng Dạy Học Trực Tuyến tích hợp lớp học thông minh, phòng thi trắc nghiệm tính giờ,
+                    trò chuyện thời gian thực và thanh toán tiện lợi.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="/default/courses" class="btn btn-lg btn-success rounded-pill px-4 fw-semibold">Khám phá khóa học</a>
+                    @if (User.Identity?.IsAuthenticated != true)
+                    {
+                        <a href="/account/createAccount" class="btn btn-lg btn-outline-light rounded-pill px-4 fw-semibold">Đăng ký miễn phí</a>
+                    }
+                    else
+                    {
+                        <a href="/courses/room" class="btn btn-lg btn-outline-light rounded-pill px-4 fw-semibold">Lớp học của tôi</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
+}
+
+@if (TempData["WelcomeMessage"] is string welcomeMsg)
+{
+    <div class="container mt-4">
+        <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+            <i class="bi bi-gift-fill me-2"></i>@welcomeMsg
+            <a href="/default/events" class="alert-link ms-2">Đến trang Sự kiện ngay →</a>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
+        </div>
+    </div>
+}
+
+<!-- About Section -->
+<partial name="_AboutSectionPartial" />
+
+<!-- Counts Section (4 chỉ số động) -->
+<partial name="_StatsCounterPartial" model="Model.Stats" />
+
+<!-- Why Us Section -->
+<partial name="_WhyUsSectionPartial" />
+
+<!-- Features / Topics Tag Grid -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="mb-4">
+            <span class="text-uppercase small fw-bold text-success">Chủ đề nổi bật</span>
+            <h2 class="fw-bold mt-1" style="color: var(--pub-heading);">Khám phá theo lĩnh vực</h2>
+        </div>
+        <div class="row g-3">
+            @for (int i = 0; i < Model.DanhSachTag.Count; i++)
+            {
+                var tag = Model.DanhSachTag[i];
+                var iconCls = tagIcons[i % tagIcons.Length];
+                <div class="col-6 col-md-4 col-lg-3">
+                    <a href="/default/courses?tag=@Uri.EscapeDataString(tag.MaTag)" class="topic-feature-item">
+                        <i class="bi @iconCls fs-4"></i>
+                        <span>@tag.TenTag</span>
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Popular Courses Section -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
+            <div>
+                <span class="text-uppercase small fw-bold text-success">Khóa học</span>
+                <h2 class="fw-bold mt-1 mb-0" style="color: var(--pub-heading);">Các khóa học phổ biến</h2>
+            </div>
+            <a href="/default/courses" class="btn btn-outline-success rounded-pill px-4">Xem tất cả <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+
+        @if (Model.KhoaHocPhoBien.Count == 0)
+        {
+            <div class="alert alert-light border text-center py-4">Chưa có khóa học nào được mở.</div>
+        }
+        else
+        {
+            <div class="row g-4">
+                @foreach (var course in Model.KhoaHocPhoBien)
+                {
+                    <div class="col-md-6 col-lg-4">
+                        <partial name="Cards/_PublicCourseCardPartial" model="course" />
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>

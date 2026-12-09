@@ -1,0 +1,317 @@
+/* App / Classroom / Dashboard Layout Styles — Screens 9 to 18 */
+body.app-layout-body {
+    background-color: var(--app-bg);
+    padding-top: 66px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Fixed Responsive Topbar (1440x66 from Figma) */
+.app-topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 66px;
+    background: var(--app-topbar-bg);
+    color: #ffffff;
+    z-index: 1035;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+.app-brand-wrapper {
+    width: 215px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.app-brand-wrapper:hover {
+    color: #ffffff;
+}
+
+.app-page-title {
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: #f8fafc;
+    padding: 0 18px;
+    border-left: 1px solid rgba(255, 255, 255, 0.14);
+    white-space: nowrap;
+}
+
+.app-utility-icons {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: 8px;
+}
+
+.app-util-btn {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.85);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.18rem;
+}
+
+.app-util-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+.app-util-badge {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 50px;
+    background: var(--app-primary);
+    color: #ffffff;
+    font-size: 0.68rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.app-user-menu {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.app-user-name {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: #f1f5f9;
+}
+
+/* Sub-Header S1: Purple Banner (Screens 11, 14, 15) */
+.app-sub-banner-purple {
+    background: linear-gradient(135deg, #5b3cc4 0%, #7c5dfa 60%, #4e54c8 100%);
+    color: #ffffff;
+    padding: 36px 16px 28px;
+    text-align: center;
+}
+
+.app-sub-banner-purple h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.app-sub-banner-purple p {
+    max-width: 640px;
+    margin: 0 auto;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.95rem;
+}
+
+/* Sub-Header S2: Profile Cover Header (Screens 10, 12 — 1430x391) */
+.profile-header-card {
+    background: var(--app-card-bg);
+    border-radius: var(--app-radius);
+    box-shadow: var(--app-shadow);
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.profile-cover-box {
+    position: relative;
+    height: 280px;
+    background: linear-gradient(120deg, #334155, #1e293b);
+    overflow: hidden;
+}
+
+.profile-cover-box img.cover-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-cover-actions {
+    position: absolute;
+    right: 20px;
+    bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.profile-summary-bar {
+    min-height: 68px;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    position: relative;
+}
+
+.profile-identity-block {
+    display: flex;
+    align-items: flex-end;
+    gap: 18px;
+    margin-top: -75px;
+    z-index: 2;
+}
+
+.profile-avatar-lg {
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    border: 4px solid #ffffff;
+    background: #ffffff;
+    object-fit: cover;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+}
+
+/* Sub-Header S3: Course Cover Section (Screens 16, 17, 18 — 1440x180) */
+.course-cover-banner {
+    position: relative;
+    height: 180px;
+    background: linear-gradient(120deg, #1e3a8a 0%, #3b82f6 55%, #0ea5e9 100%);
+    color: #ffffff;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+}
+
+.course-cover-banner img.course-cover-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.38;
+}
+
+.course-cover-overlay {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 20px 28px;
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.78), transparent);
+}
+
+/* Content Cards & Sidebar Widgets (337.5px width in col-lg-3) */
+.app-card,
+.sidebar-widget {
+    background: var(--app-card-bg);
+    border: 1px solid var(--app-border);
+    border-radius: var(--app-radius);
+    box-shadow: var(--app-shadow);
+    margin-bottom: 20px;
+}
+
+.widget-heading {
+    position: relative;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--app-border);
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--app-heading);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.widget-heading::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 15px;
+    width: 3px;
+    height: 18px;
+    background: var(--app-primary);
+    border-radius: 0 3px 3px 0;
+}
+
+.widget-nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 12px 16px;
+}
+
+.widget-nav-list li + li {
+    margin-top: 4px;
+}
+
+.widget-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    color: var(--app-text);
+    font-size: 0.92rem;
+    font-weight: 500;
+}
+
+.widget-nav-link i {
+    font-size: 1rem;
+    color: var(--app-muted);
+    width: 20px;
+    text-align: center;
+}
+
+.widget-nav-link:hover,
+.widget-nav-link.active {
+    background: rgba(250, 99, 66, 0.1);
+    color: var(--app-primary);
+}
+
+.widget-nav-link:hover i,
+.widget-nav-link.active i {
+    color: var(--app-primary);
+}
+
+/* Pricing Cards (Screen 11) */
+.pricing-card {
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--app-shadow);
+    border: 1px solid var(--app-border);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.pricing-ribbon {
+    padding: 6px 12px;
+    text-align: center;
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.pricing-bg-blue { background: #008dcd; }
+.pricing-bg-purple { background: #7750f8; }
+.pricing-bg-red { background: #fa6342; }
+
+/* Main Container Flex Push Footer */
+.app-main-wrapper {
+    flex: 1;
+    padding: 24px 12px;
+    max-width: 1440px;
+    width: 100%;
+    margin: 0 auto;
+}

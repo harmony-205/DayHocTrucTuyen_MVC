@@ -1,0 +1,176 @@
+:root {
+    --font-sans: 'Inter', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+    /* Public Portal Palette (Screens 4-8) */
+    --pub-primary: #2eb872;
+    --pub-primary-hover: #249c5f;
+    --pub-primary-soft: rgba(46, 184, 114, 0.12);
+    --pub-heading: #2c3e50;
+    --pub-text: #4b5563;
+
+    /* App / Classroom / Dashboard Palette (Screens 9-18) */
+    --app-topbar-bg: #2c3e50;
+    --app-topbar-accent: #fa6342;
+    --app-primary: #fa6342;
+    --app-primary-hover: #e55030;
+    --app-secondary: #008dcd;
+    --app-purple: #6f42c1;
+    --app-bg: #edf2f6;
+    --app-card-bg: #ffffff;
+    --app-heading: #333645;
+    --app-text: #535165;
+    --app-muted: #757a95;
+    --app-border: #e6ecf5;
+    --app-radius: 8px;
+    --app-shadow: 0 2px 10px rgba(30, 41, 59, 0.06);
+}
+
+html, body {
+    font-family: var(--font-sans);
+    color: var(--app-text);
+    scroll-behavior: smooth;
+}
+
+a {
+    text-decoration: none;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.validation-summary-valid {
+    display: none;
+}
+
+/* Page Loader (_PageLoaderPartial) */
+.page-loader-overlay {
+    position: fixed;
+    inset: 0;
+    background: #ffffff;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.page-loader-overlay.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Scroll To Top Button (49x49 from Figma) */
+.scroll-top-btn {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 49px;
+    height: 49px;
+    border-radius: 50%;
+    border: none;
+    background: var(--app-primary);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    box-shadow: 0 6px 18px rgba(250, 99, 66, 0.35);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: all 0.25s ease;
+    z-index: 1040;
+}
+
+.scroll-top-btn.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.scroll-top-btn:hover {
+    background: var(--app-primary-hover);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* Avatar Privilege Frames (Vip / SVip / Premium) */
+.user-avatar-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.user-avatar-wrap img {
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.user-avatar-wrap.frame-vip img {
+    border: 2.5px solid #0ea5e9;
+    box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.28);
+}
+
+.user-avatar-wrap.frame-svip img {
+    border: 2.5px solid #8b5cf6;
+    box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.32);
+}
+
+.user-avatar-wrap.frame-pre img {
+    border: 2.5px solid #f59e0b;
+    box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.45);
+}
+
+.online-status-dot {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #9ca3af;
+    border: 2px solid #ffffff;
+}
+
+.online-status-dot.is-online {
+    background: #22c55e;
+}
+
+/* Shared Footer (1440x84 from Figma) */
+.site-footer {
+    background: #ffffff;
+    border-top: 4px solid var(--app-primary);
+    min-height: 84px;
+    display: flex;
+    align-items: center;
+}
+
+.site-footer-public {
+    border-top: 1px solid #e5e7eb;
+    background: #f9fafb;
+}
+
+.footer-social-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.footer-social-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #eef2f7;
+    color: #475569;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+}
+
+.footer-social-btn:hover {
+    background: var(--app-primary);
+    color: #ffffff;
+}

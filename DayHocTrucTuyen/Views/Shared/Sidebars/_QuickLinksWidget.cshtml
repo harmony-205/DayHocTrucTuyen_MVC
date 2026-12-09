@@ -1,0 +1,15 @@
+@using System.Security.Claims
+@{
+    var maNd = User.FindFirstValue(ClaimTypes.NameIdentifier);
+}
+
+<div class="sidebar-widget">
+    <div class="widget-heading">Liên kết</div>
+    <ul class="widget-nav-list">
+        <li><a class="widget-nav-link" href="/"><i class="bi bi-house-door"></i>Trang chủ</a></li>
+        <li><a class="widget-nav-link" href="/profile/info/@maNd"><i class="bi bi-person"></i>Trang cá nhân</a></li>
+        <li><a class="widget-nav-link" href="/user/notification/Detail"><i class="bi bi-bell"></i>Thông báo</a></li>
+        <li><a class="widget-nav-link" href="/user/mess"><i class="bi bi-chat-dots"></i>Tin nhắn</a></li>
+        <li><a class="widget-nav-link" href="/courses/room"><i class="bi bi-journal-bookmark"></i>Danh sách lớp</a></li>
+    </ul>
+</div>

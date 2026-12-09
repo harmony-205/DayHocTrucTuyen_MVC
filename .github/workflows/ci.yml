@@ -1,0 +1,50 @@
+name: CI - Build & Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build & Test (.NET 9)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 9 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "9.0.x"
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: ${{ runner.os }}-nuget-${{ hashFiles('**/*.csproj') }}
+          restore-keys: |
+            ${{ runner.os }}-nuget-
+
+      - name: Restore dependencies
+        run: dotnet restore DayHocTrucTuyen.sln
+
+      - name: Build solution
+        run: dotnet build DayHocTrucTuyen.sln --configuration Release --no-restore
+
+      - name: Run Unit Tests with XPlat Code Coverage
+        run: dotnet test DayHocTrucTuyen.sln --configuration Release --no-build --verbosity normal --collect:"XPlat Code Coverage" --results-directory ./TestResults
+
+      - name: Upload Code Coverage Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-coverage-results
+          path: ./TestResults
+          retention-days: 14

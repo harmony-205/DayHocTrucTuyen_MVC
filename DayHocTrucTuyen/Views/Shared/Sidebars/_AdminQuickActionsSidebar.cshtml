@@ -1,0 +1,26 @@
+@{
+    var path = Context.Request.Path.Value?.ToLowerInvariant() ?? "/";
+    string Cls(string prefix) => path.StartsWith(prefix) ? "active" : "";
+}
+
+<div class="sidebar-widget">
+    <div class="widget-heading">Thao tác nhanh</div>
+    <ul class="widget-nav-list">
+        <li><a class="widget-nav-link" href="/"><i class="bi bi-house-door"></i>Trang chủ</a></li>
+        <li><a class="widget-nav-link @Cls("/admin/user/list")" href="/admin/user/List"><i class="bi bi-people"></i>QL người dùng</a></li>
+        <li><a class="widget-nav-link @Cls("/admin/room/list")" href="/admin/room/List"><i class="bi bi-journal-text"></i>QL lớp học</a></li>
+        <li><a class="widget-nav-link @Cls("/admin/user/approve")" href="/admin/user/Approve"><i class="bi bi-person-check"></i>Phê duyệt giáo viên</a></li>
+        <li><a class="widget-nav-link @Cls("/admin/room/report")" href="/admin/room/Report"><i class="bi bi-flag"></i>Phản hồi - Báo cáo</a></li>
+        <li><a class="widget-nav-link @Cls("/admin/user/givemoney")" href="/admin/user/GiveMoney"><i class="bi bi-cash-stack"></i>Chuyển tiền người dùng</a></li>
+        <li><a class="widget-nav-link @Cls("/user/notification")" href="/user/notification/Detail"><i class="bi bi-bell"></i>Thông báo</a></li>
+    </ul>
+</div>
+
+<div class="sidebar-widget">
+    <div class="widget-heading">Xem thêm</div>
+    <ul class="widget-nav-list">
+        <li><a class="widget-nav-link" href="/user/manage/Index"><i class="bi bi-bar-chart-line"></i>Biểu đồ</a></li>
+        <li><a class="widget-nav-link" href="/default/contact"><i class="bi bi-question-circle"></i>Trợ giúp</a></li>
+        <li><a class="widget-nav-link" href="/account/LogOut"><i class="bi bi-box-arrow-right"></i>Đăng xuất</a></li>
+    </ul>
+</div>

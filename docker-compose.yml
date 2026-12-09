@@ -1,0 +1,43 @@
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: dayhoctructuyen-sqlserver
+    restart: unless-stopped
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Express"
+      MSSQL_SA_PASSWORD: "${SA_PASSWORD:-DayHocTrucTuyen@2026!}"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$${MSSQL_SA_PASSWORD}\" -C -Q \"SELECT 1\" || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 20s
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ghcr.io/harmony-205/dayhoctructuyen_mvc:latest
+    container_name: dayhoctructuyen-web
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: "${ASPNETCORE_ENVIRONMENT:-Development}"
+      ASPNETCORE_URLS: "http://+:8080"
+      Swagger__Enabled: "true"
+      ConnectionStrings__DefaultConnection: "Server=db,1433;Database=DayHocTrucTuyenDb;User Id=sa;Password=${SA_PASSWORD:-DayHocTrucTuyen@2026!};MultipleActiveResultSets=true;TrustServerCertificate=True;Encrypt=False"
+    volumes:
+      - app_uploads:/app/wwwroot/uploads
+
+volumes:
+  sqlserver_data:
+  app_uploads:

@@ -1,0 +1,51 @@
+@using System.Security.Claims
+@{
+    var action = (ViewContext.RouteData.Values["action"]?.ToString() ?? "Index").ToLowerInvariant();
+    var controller = (ViewContext.RouteData.Values["controller"]?.ToString() ?? "Default").ToLowerInvariant();
+    bool Active(params string[] actions) => controller == "default" && actions.Contains(action);
+    var isAuth = User.Identity?.IsAuthenticated == true;
+    var maNd = User.FindFirstValue(ClaimTypes.NameIdentifier);
+    var ten = User.FindFirstValue(ClaimTypes.Name) ?? "bạn";
+    var isAdmin = User.IsInRole(RoleCodes.RoleNameAdmin);
+}
+
+<header class="public-header">
+    <div class="container d-flex align-items-center justify-content-between">
+        <a href="/" class="public-brand">
+            <img src="~/images/logo.svg" alt="Logo" width="40" height="40" />
+            <span>Dạy Học Trực Tuyến</span>
+        </a>
+
+        <nav class="d-none d-lg-block">
+            <ul class="public-nav-list">
+                <li><a class="public-nav-link @(Active("index") ? "active" : "")" href="/">Trang chủ</a></li>
+                <li><a class="public-nav-link @(Active("about") ? "active" : "")" href="/default/about">Thông tin</a></li>
+                <li><a class="public-nav-link @(Active("courses") ? "active" : "")" href="/default/courses">Khóa học</a></li>
+                <li><a class="public-nav-link @(Active("events") ? "active" : "")" href="/default/events">Sự kiện</a></li>
+                <li><a class="public-nav-link @(Active("contact") ? "active" : "")" href="/default/contact">Liên hệ</a></li>
+            </ul>
+        </nav>
+
+        @if (isAuth)
+        {
+            <div class="dropdown">
+                <a href="#" class="btn-public-cta" data-bs-toggle="dropdown" aria-expanded="false">Xin chào, @ten</a>
+                <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+                    <li><a class="dropdown-item" href="/courses/room">Danh sách lớp học</a></li>
+                    <li><a class="dropdown-item" href="/user/manage/Index">Trung tâm cá nhân</a></li>
+                    <li><a class="dropdown-item" href="/profile/info/@maNd">Hồ sơ của tôi</a></li>
+                    @if (isAdmin)
+                    {
+                        <li><a class="dropdown-item text-danger" href="/admin/user/List">Trang quản lý</a></li>
+                    }
+                    <li><hr class="dropdown-divider" /></li>
+                    <li><a class="dropdown-item" href="/account/LogOut">Đăng xuất</a></li>
+                </ul>
+            </div>
+        }
+        else
+        {
+            <a href="/account/getLogin" class="btn-public-cta">Đăng nhập</a>
+        }
+    </div>
+</header>

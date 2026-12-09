@@ -1,0 +1,87 @@
+@model ContactFormVM
+@{
+    ViewData["Title"] = "Liên hệ";
+    var successMsg = ViewData["ContactSuccess"]?.ToString();
+}
+
+@section Banner {
+    <partial name="Banners/_PublicPageBanner" model='new BannerHeaderVM
+    {
+        Title = "Liên hệ chúng tôi",
+        Subtitle = "Hãy liên hệ với chúng tôi khi bạn cảm thấy cần thiết. Chúng tôi rất vui lòng tiếp nhận mọi ý kiến của mọi người và luôn hướng đến sự hài lòng của bạn khi sử dụng sản phẩm của chúng tôi."
+    }' />
+}
+
+<section class="py-5 bg-white">
+    <div class="container">
+        @if (!string.IsNullOrWhiteSpace(successMsg))
+        {
+            <div class="alert alert-success mb-4">
+                <i class="bi bi-check-circle-fill me-2"></i>@successMsg
+            </div>
+        }
+
+        <div class="row g-5">
+            <!-- Cột trái: Thông tin liên hệ (Contact Info List) -->
+            <div class="col-lg-4">
+                <div class="d-flex align-items-start gap-3 mb-4">
+                    <div class="rounded-circle bg-success bg-opacity-10 text-success d-flex align-items-center justify-content-center flex-shrink-0" style="width:44px;height:44px">
+                        <i class="bi bi-geo-alt-fill fs-5"></i>
+                    </div>
+                    <div>
+                        <h5 class="fw-bold mb-1">Vị trí:</h5>
+                        <p class="text-muted mb-0">Ninh Kiều, Cần Thơ</p>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-start gap-3 mb-4">
+                    <div class="rounded-circle bg-success bg-opacity-10 text-success d-flex align-items-center justify-content-center flex-shrink-0" style="width:44px;height:44px">
+                        <i class="bi bi-envelope-fill fs-5"></i>
+                    </div>
+                    <div>
+                        <h5 class="fw-bold mb-1">Email:</h5>
+                        <p class="text-muted mb-0">duongvietkp2005@gmail.com</p>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-start gap-3">
+                    <div class="rounded-circle bg-success bg-opacity-10 text-success d-flex align-items-center justify-content-center flex-shrink-0" style="width:44px;height:44px">
+                        <i class="bi bi-telephone-fill fs-5"></i>
+                    </div>
+                    <div>
+                        <h5 class="fw-bold mb-1">Điện thoại:</h5>
+                        <p class="text-muted mb-0">0356568538</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cột phải: Biểu mẫu liên hệ (Contact Form) -->
+            <div class="col-lg-8">
+                <form action="/default/contact" method="post" novalidate>
+                    @Html.AntiForgeryToken()
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <input asp-for="HoTen" class="form-control py-2" placeholder="Nhập tên của bạn...." />
+                            <span asp-validation-for="HoTen" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <input asp-for="Email" class="form-control py-2" placeholder="Nhập email của bạn...." />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+                        <div class="col-12">
+                            <input asp-for="TieuDe" class="form-control py-2" placeholder="Nhập tiêu đề...." />
+                            <span asp-validation-for="TieuDe" class="text-danger small"></span>
+                        </div>
+                        <div class="col-12">
+                            <textarea asp-for="NoiDung" rows="5" class="form-control" placeholder="Nhập nội dung muốn gửi cho chúng tôi...."></textarea>
+                            <span asp-validation-for="NoiDung" class="text-danger small"></span>
+                        </div>
+                        <div class="col-12 text-center mt-3">
+                            <button type="submit" class="btn btn-success rounded-pill px-5 py-2 fw-semibold">Gửi</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,179 @@
+@model CoursesPageVM
+@{
+    ViewData["Title"] = "Khóa học";
+}
+
+@section Banner {
+    <partial name="Banners/_PublicPageBanner" model='new BannerHeaderVM
+    {
+        Title = "Khóa Học Phổ Biến",
+        Subtitle = "Bạn không biết nên tham gia lớp học nào? Đừng lo lắng, chúng tôi xin giới thiệu đến bạn một số lớp học được mọi người yêu thích. Dữ liệu này được phân tích từ lịch sử tương tác trên toàn hệ thống, đảm bảo bạn sẽ tìm được lớp học bạn ưng ý từ các lớp bên dưới. Nếu bạn chưa đăng nhập thì hãy đăng nhập ngay nhé, dữ liệu sẽ chính xác hơn khi có lịch sử tương tác của bạn."
+    }' />
+}
+
+<section class="py-4 bg-white">
+    <div class="container">
+        <!-- Thanh tìm kiếm khóa học + Voice Search (Screen 6) -->
+        <form action="/default/courses" method="get" class="public-course-search">
+            @if (!string.IsNullOrWhiteSpace(Model.MaTag))
+            {
+                <input type="hidden" name="tag" value="@Model.MaTag" />
+            }
+            <input type="text"
+                   id="searchCourseInput"
+                   name="q"
+                   value="@Model.TuKhoa"
+                   class="form-control"
+                   placeholder="Nhập tên lớp..." />
+            <div class="search-actions">
+                <button type="button" class="btn btn-sm btn-link text-secondary p-1" data-voice-target="#searchCourseInput" title="Tìm kiếm bằng giọng nói">
+                    <i class="bi bi-mic-fill fs-6"></i>
+                </button>
+                <button type="submit" class="btn btn-sm btn-success rounded-circle" style="width:32px;height:32px" title="Tìm kiếm">
+                    <i class="bi bi-search"></i>
+                </button>
+            </div>
+        </form>
+
+        <!-- Bộ lọc nhanh theo Tag -->
+        <div class="d-flex flex-wrap justify-content-center gap-2 mt-3 mb-4">
+            <a href="/default/courses@(!string.IsNullOrWhiteSpace(Model.TuKhoa) ? $"?q={Uri.EscapeDataString(Model.TuKhoa)}" : "")"
+               class="badge rounded-pill px-3 py-2 text-decoration-none @(string.IsNullOrWhiteSpace(Model.MaTag) ? "bg-success text-white" : "bg-light text-dark border")">
+                Tất cả (@Model.TongSoKhoaHoc)
+            </a>
+            @foreach (var tag in Model.DanhSachTag.Take(10))
+            {
+                var isSelected = string.Equals(Model.MaTag, tag.MaTag, StringComparison.OrdinalIgnoreCase)
+                    || string.Equals(Model.TenTagDangLoc, tag.TenTag, StringComparison.OrdinalIgnoreCase);
+                <a href="/default/courses?tag=@Uri.EscapeDataString(tag.MaTag)@(!string.IsNullOrWhiteSpace(Model.TuKhoa) ? $"&q={Uri.EscapeDataString(Model.TuKhoa)}" : "")"
+                   class="badge rounded-pill px-3 py-2 text-decoration-none @(isSelected ? "bg-success text-white" : "bg-light text-dark border")">
+                    @tag.TenTag
+                </a>
+            }
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(Model.TuKhoa) || !string.IsNullOrWhiteSpace(Model.TenTagDangLoc))
+        {
+            <div class="d-flex justify-content-between align-items-center bg-light rounded p-3 mb-4 small">
+                <div>
+                    Tìm thấy <strong>@Model.TongSoKhoaHoc</strong> khóa học
+                    @if (!string.IsNullOrWhiteSpace(Model.TuKhoa))
+                    {
+                        <span>với từ khóa <strong>"@Model.TuKhoa"</strong></span>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.TenTagDangLoc))
+                    {
+                        <span>thuộc chủ đề <strong>@Model.TenTagDangLoc</strong></span>
+                    }
+                </div>
+                <a href="/default/courses" class="text-danger fw-semibold">Xóa bộ lọc</a>
+            </div>
+        }
+
+        <!-- Lưới khóa học -->
+        <div id="coursesGrid" class="row g-4">
+            @if (Model.KhoaHoc.Count == 0)
+            {
+                <div class="col-12">
+                    <div class="alert alert-light border text-center py-5">
+                        <i class="bi bi-search fs-1 text-muted d-block mb-2"></i>
+                        Không tìm thấy khóa học nào phù hợp. Hãy thử từ khóa hoặc chủ đề khác!
+                    </div>
+                </div>
+            }
+            else
+            {
+                @foreach (var course in Model.KhoaHoc)
+                {
+                    <div class="col-md-6 col-lg-4">
+                        <partial name="Cards/_PublicCourseCardPartial" model="course" />
+                    </div>
+                }
+            }
+        </div>
+
+        @if (Model.HasMore)
+        {
+            <div class="text-center mt-5">
+                <button type="button"
+                        id="btnLoadMoreCourses"
+                        class="btn btn-outline-success rounded-pill px-4 fw-semibold"
+                        data-offset="@Model.KhoaHoc.Count"
+                        data-limit="@Model.PageSize"
+                        data-q="@Model.TuKhoa"
+                        data-tag="@Model.MaTag">
+                    <i class="bi bi-arrow-down-circle me-1"></i>Xem thêm khóa học
+                </button>
+            </div>
+        }
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        (function () {
+            const btn = document.getElementById("btnLoadMoreCourses");
+            const grid = document.getElementById("coursesGrid");
+            if (!btn || !grid) return;
+
+            btn.addEventListener("click", async function () {
+                const offset = parseInt(btn.dataset.offset || "0", 10);
+                const limit = parseInt(btn.dataset.limit || "9", 10);
+                const q = btn.dataset.q || "";
+                const tag = btn.dataset.tag || "";
+
+                btn.disabled = true;
+                const params = new URLSearchParams({ offset: String(offset), limit: String(limit) });
+                if (q) params.append("q", q);
+                if (tag) params.append("tag", tag);
+
+                try {
+                    const res = await fetch("/default/courses?" + params.toString());
+                    const data = await res.json();
+                    (data.items || []).forEach(function (c) {
+                        const tagsHtml = (c.tags || []).slice(0, 2)
+                            .map(t => `<a href="/default/courses?tag=${encodeURIComponent(t)}" class="course-tag-pill">${t}</a>`)
+                            .join("");
+                        const priceCls = c.laMienPhi ? "text-success" : "text-danger";
+                        const col = document.createElement("div");
+                        col.className = "col-md-6 col-lg-4";
+                        col.innerHTML = `
+                            <div class="public-course-card">
+                                <a href="/courses/room/detail/${c.biDanh}" class="d-block overflow-hidden">
+                                    <img src="${c.imgBia}" alt="${c.tenLop}" class="public-course-thumb" />
+                                </a>
+                                <div class="public-course-body">
+                                    <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                        <div class="d-flex flex-wrap gap-1">${tagsHtml}</div>
+                                        <span class="course-price-text text-nowrap ${priceCls}">${c.giaTienFormatted}</span>
+                                    </div>
+                                    <h5 class="fw-bold mb-2"><a href="/courses/room/detail/${c.biDanh}" class="text-dark">${c.tenLop}</a></h5>
+                                    <p class="small text-muted mb-3">${c.moTa}</p>
+                                    <div class="course-instructor-bar">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <img src="${c.avatarGiaoVien}" alt="${c.tenGiaoVien}" width="36" height="36" class="rounded-circle object-fit-cover" />
+                                            <span class="small fw-semibold text-dark">${c.tenGiaoVien}</span>
+                                        </div>
+                                        <div class="small text-muted d-flex align-items-center gap-3">
+                                            <span><i class="bi bi-people me-1"></i>${c.soThanhVien}</span>
+                                            <span><i class="bi bi-eye me-1"></i>${c.soLuotTruyCap}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>`;
+                        grid.appendChild(col);
+                    });
+
+                    btn.dataset.offset = String(offset + (data.items ? data.items.length : 0));
+                    if (!data.hasMore) {
+                        btn.remove();
+                    } else {
+                        btn.disabled = false;
+                    }
+                } catch {
+                    btn.disabled = false;
+                }
+            });
+        })();
+    </script>
+}

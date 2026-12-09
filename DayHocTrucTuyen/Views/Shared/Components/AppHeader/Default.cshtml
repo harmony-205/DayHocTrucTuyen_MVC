@@ -1,0 +1,106 @@
+@model AppHeaderVM
+@{
+    var pageTitle = ViewData["PageTitle"]?.ToString() ?? ViewData["Title"]?.ToString() ?? "Dạy Học Trực Tuyến";
+}
+
+<header id="appHeaderRoot" class="app-topbar" data-authenticated="@(Model.IsAuthenticated ? "true" : "false")">
+    <!-- Brand Logo (208.9x40) -->
+    <a href="/" class="app-brand-wrapper">
+        <img src="~/images/logo.svg" alt="Logo" width="38" height="38" />
+        <span>Dạy Học Trực Tuyến</span>
+    </a>
+
+    <!-- Dynamic Page Title -->
+    <div class="app-page-title d-none d-md-block">
+        @pageTitle
+    </div>
+
+    <!-- Header Utility Icons (4 cụm icon 50x64 kèm badge) -->
+    @if (Model.IsAuthenticated)
+    {
+        <div class="app-utility-icons">
+            <!-- 1. Danh sách lớp học -->
+            <a href="/courses/room" class="app-util-btn" title="Danh sách lớp học của bạn">
+                <i class="bi bi-journal-bookmark-fill"></i>
+                @if (Model.SoLopHoatDong > 0)
+                {
+                    <span class="app-util-badge">@Model.SoLopHoatDong</span>
+                }
+            </a>
+
+            <!-- 2. Thông báo (Dropdown nhanh + dẫn sang /user/notification/Detail) -->
+            <div class="dropdown">
+                <a href="#" class="app-util-btn" data-bs-toggle="dropdown" aria-expanded="false" title="Thông báo">
+                    <i class="bi bi-bell-fill"></i>
+                    <span id="unreadNotiBadge" class="app-util-badge @(Model.SoThongBaoChuaDoc == 0 ? "d-none" : "")">
+                        @Model.SoThongBaoChuaDoc
+                    </span>
+                </a>
+                <div class="dropdown-menu dropdown-menu-end shadow border-0 p-0" style="width: 320px;">
+                    <div class="px-3 py-2 border-bottom d-flex justify-content-between align-items-center">
+                        <strong class="small">Thông báo mới</strong>
+                        <a href="/user/notification/Detail" class="small text-primary">Xem tất cả</a>
+                    </div>
+                    <div class="list-group list-group-flush">
+                        @if (Model.ThongBaoGanDay.Count == 0)
+                        {
+                            <div class="p-3 text-center text-muted small">Chưa có thông báo nào!</div>
+                        }
+                        else
+                        {
+                            @foreach (var tb in Model.ThongBaoGanDay)
+                            {
+                                <a href="@(tb.LienKet ?? "/user/notification/Detail")" class="list-group-item list-group-item-action py-2 @(!tb.TrangThai ? "bg-light" : "")">
+                                    <div class="fw-semibold small text-dark">@tb.TieuDe</div>
+                                    <div class="small text-muted text-truncate">@tb.NoiDung</div>
+                                </a>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Tin nhắn trực tuyến SignalR -->
+            <a href="/user/mess" class="app-util-btn" title="Tin nhắn">
+                <i class="bi bi-chat-dots-fill"></i>
+                <span id="unreadMsgBadge" class="app-util-badge @(Model.SoTinNhanChuaDoc == 0 ? "d-none" : "")">
+                    @Model.SoTinNhanChuaDoc
+                </span>
+            </a>
+
+            <!-- 4. Lối tắt Trung tâm cá nhân / Quản trị -->
+            <a href="@(Model.LaAdmin ? "/admin/user/List" : "/user/manage/Index")" class="app-util-btn" title="@(Model.LaAdmin ? "Trang quản lý Admin" : "Trung tâm cá nhân")">
+                <i class="bi @(Model.LaAdmin ? "bi-shield-lock-fill" : "bi-grid-fill")"></i>
+            </a>
+        </div>
+
+        <!-- User Menu (Phải cùng: Họ tên + Avatar 36x36 + Chấm xanh Online) -->
+        <div class="dropdown ms-auto">
+            <div class="app-user-menu" data-bs-toggle="dropdown" aria-expanded="false">
+                <span class="app-user-name d-none d-sm-inline">@Model.HoTen</span>
+                <span class="user-avatar-wrap @Model.AvatarFrameCss">
+                    <img src="@Model.AvatarUrl" alt="@Model.HoTen" width="36" height="36" />
+                    <span class="online-status-dot is-online" data-online-user="@Model.MaNd"></span>
+                </span>
+            </div>
+            <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+                <li><a class="dropdown-item" href="/profile/info/@Model.MaNd"><i class="bi bi-person-circle me-2"></i>Thông tin cá nhân</a></li>
+                <li><a class="dropdown-item" href="/user/manage/Index"><i class="bi bi-wallet2 me-2"></i>Trung tâm cá nhân & Ví</a></li>
+                <li><a class="dropdown-item" href="/account/Upgrade"><i class="bi bi-gem me-2"></i>Nâng cấp tài khoản</a></li>
+                @if (Model.LaAdmin)
+                {
+                    <li><hr class="dropdown-divider" /></li>
+                    <li><a class="dropdown-item text-danger fw-semibold" href="/admin/user/List"><i class="bi bi-speedometer2 me-2"></i>Quản trị hệ thống</a></li>
+                }
+                <li><hr class="dropdown-divider" /></li>
+                <li><a class="dropdown-item" href="/account/LogOut"><i class="bi bi-box-arrow-right me-2"></i>Đăng xuất</a></li>
+            </ul>
+        </div>
+    }
+    else
+    {
+        <div class="ms-auto">
+            <a href="/account/getLogin" class="btn btn-sm btn-light fw-semibold">Đăng nhập</a>
+        </div>
+    }
+</header>
