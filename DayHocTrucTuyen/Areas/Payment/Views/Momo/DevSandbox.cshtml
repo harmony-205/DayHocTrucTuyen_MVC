@@ -1,0 +1,87 @@
+@model MomoDevSandboxVM
+
+<div class="container py-3" style="max-width: 780px;">
+    <div class="app-card">
+        <div class="widget-heading">
+            <span><i class="bi bi-terminal-fill me-2 text-danger"></i>MoMo Sandbox Dev Fallback (Môi trường Development)</span>
+            <span class="badge bg-warning text-dark">HMAC-SHA256 Signed</span>
+        </div>
+        <div class="p-4">
+            <div class="alert alert-info small mb-4">
+                <i class="bi bi-info-circle-fill me-1"></i>
+                Ứng dụng đang chạy ở môi trường <strong>Development</strong> với khóa placeholder. Nhấn nút bên dưới để gửi trực tiếp Webhook IPN có chữ ký <code>HMAC-SHA256</code> hợp lệ tới <code>POST /payment/momo/SavePay</code> và kiểm tra cộng tiền / nâng cấp gói ngay tại local.
+            </div>
+
+            <div class="p-3 rounded bg-light border mb-4 small">
+                <div class="row g-2">
+                    <div class="col-sm-4 text-muted">Mã đơn hàng (OrderId):</div>
+                    <div class="col-sm-8 fw-bold font-monospace">@Model.OrderId</div>
+
+                    <div class="col-sm-4 text-muted">Loại giao dịch:</div>
+                    <div class="col-sm-8 fw-semibold">@(Model.TransactionType == "UPGRADE" ? "Nâng cấp gói tài khoản" : "Nạp tiền vào ví")</div>
+
+                    <div class="col-sm-4 text-muted">Nội dung:</div>
+                    <div class="col-sm-8">@Model.OrderInfo</div>
+
+                    <div class="col-sm-4 text-muted">Số tiền:</div>
+                    <div class="col-sm-8 fw-bold text-danger fs-6">@Model.AmountFormatted</div>
+
+                    <div class="col-sm-4 text-muted">Chữ ký HMAC-SHA256:</div>
+                    <div class="col-sm-8 font-monospace text-break text-muted">@Model.CreateSignature</div>
+                </div>
+            </div>
+
+            <div id="devSandboxStatus" class="alert d-none small mb-3"></div>
+
+            <div class="d-flex flex-wrap justify-content-between gap-2">
+                <a href="@(Model.ReturnUrl)&resultCode=1006&message=Nguoi+dung+da+huy+giao+dich" class="btn btn-outline-secondary fw-semibold">
+                    <i class="bi bi-x-circle me-1"></i>Mô phỏng hủy thanh toán
+                </a>
+                <button type="button" id="btnSimulateMomoIpn" class="btn btn-success px-4 fw-semibold">
+                    <i class="bi bi-check-circle-fill me-1"></i>Mô phỏng thanh toán thành công (Gửi IPN SavePay)
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            "use strict";
+            const ipnPayload = @Html.Raw(Model.IpnPayloadJson);
+            const returnUrlBase = "@Html.Raw(Model.ReturnUrl)";
+            const btn = document.getElementById("btnSimulateMomoIpn");
+            const statusBox = document.getElementById("devSandboxStatus");
+
+            if (btn) {
+                btn.addEventListener("click", async function () {
+                    btn.disabled = true;
+                    try {
+                        const res = await fetch("/payment/momo/SavePay", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify(ipnPayload)
+                        });
+                        const data = await res.json();
+                        if (res.ok && data.resultCode === 0) {
+                            window.location.href = returnUrlBase + "&resultCode=0&message=" + encodeURIComponent(data.message || "Thành công");
+                        } else if (statusBox) {
+                            statusBox.className = "alert alert-danger small mb-3";
+                            statusBox.textContent = data.message || "IPN trả về lỗi.";
+                            statusBox.classList.remove("d-none");
+                            btn.disabled = false;
+                        }
+                    } catch (err) {
+                        if (statusBox) {
+                            statusBox.className = "alert alert-danger small mb-3";
+                            statusBox.textContent = "Lỗi gọi Webhook IPN: " + err.message;
+                            statusBox.classList.remove("d-none");
+                        }
+                        btn.disabled = false;
+                    }
+                });
+            }
+        })();
+    </script>
+}

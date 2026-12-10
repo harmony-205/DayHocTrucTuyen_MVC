@@ -65,8 +65,13 @@ builder.Services.AddHttpClient(GoogleAuthService.HttpClientName, client =>
 {
     client.Timeout = TimeSpan.FromSeconds(10);
 });
+builder.Services.AddHttpClient(MomoPaymentService.HttpClientName, client =>
+{
+    client.Timeout = TimeSpan.FromSeconds(15);
+});
 builder.Services.AddScoped<IEmailService, EmailService>();
 builder.Services.AddScoped<IGoogleAuthService, GoogleAuthService>();
+builder.Services.AddScoped<IMomoPaymentService, MomoPaymentService>();
 
 var app = builder.Build();
 

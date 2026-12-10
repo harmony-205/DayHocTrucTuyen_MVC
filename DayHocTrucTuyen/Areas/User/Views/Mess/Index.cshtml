@@ -1,0 +1,130 @@
+@model ChatIndexVM
+
+<div class="container-fluid px-0" style="max-width: 1360px;">
+    <form id="chatAntiforgeryForm" class="d-none">
+        @Html.AntiForgeryToken()
+    </form>
+
+    <div class="app-card overflow-hidden mb-0"
+         id="chatAppRoot"
+         data-current-user="@Model.CurrentUserId"
+         data-selected-peer="@(Model.SelectedPeerMaNd ?? "")">
+        <div class="row g-0" style="min-height: 640px;">
+            <!-- CỘT TRÁI (4 cột): Danh sách cuộc trò chuyện & Danh bạ người dùng -->
+            <div class="col-md-4 col-lg-3 border-end d-flex flex-column bg-white">
+                <div class="p-3 border-bottom">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <h6 class="fw-bold mb-0"><i class="bi bi-chat-dots-fill text-primary me-2"></i>Tin nhắn</h6>
+                        <button type="button" id="btnMarkAllMessagesRead" class="btn btn-sm btn-link text-decoration-none p-0 small" title="Đánh dấu tất cả tin nhắn đã đọc">
+                            Đọc tất cả
+                        </button>
+                    </div>
+                    <input type="search" id="chatContactSearch" class="form-control form-control-sm" placeholder="Tìm thành viên để nhắn tin..." />
+                </div>
+
+                <div class="flex-grow-1 overflow-auto" style="max-height: 560px;" id="chatSidebarList">
+                    @if (Model.HoiThoai.Count > 0)
+                    {
+                        <div class="px-3 py-2 small fw-bold text-uppercase text-muted bg-light border-bottom">Hội thoại gần đây</div>
+                        <div id="conversationList">
+                            @foreach (var c in Model.HoiThoai)
+                            {
+                                var activeCss = string.Equals(c.PeerMaNd, Model.SelectedPeerMaNd, StringComparison.OrdinalIgnoreCase)
+                                    ? "bg-primary-subtle bg-opacity-25"
+                                    : "";
+                                <button type="button"
+                                        class="w-100 text-start border-0 border-bottom bg-transparent p-3 d-flex align-items-center gap-2 chat-peer-item @activeCss"
+                                        data-peer-id="@c.PeerMaNd"
+                                        data-peer-name="@c.HoTen"
+                                        data-peer-role="@c.TenVaiTro"
+                                        data-peer-avatar="@c.AvatarUrl">
+                                    <span class="user-avatar-wrap @c.AvatarFrameCss flex-shrink-0">
+                                        <img src="@c.AvatarUrl" alt="@c.HoTen" width="42" height="42" />
+                                        <span class="online-status-dot @(c.IsOnline ? "is-online" : "")" data-online-user="@c.PeerMaNd"></span>
+                                    </span>
+                                    <div class="flex-grow-1 min-w-0">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="fw-semibold text-dark text-truncate small">@c.HoTen</span>
+                                            <span class="badge rounded-pill bg-danger peer-unread-badge @(c.SoChuaXem == 0 ? "d-none" : "")">@c.SoChuaXem</span>
+                                        </div>
+                                        <div class="small text-muted text-truncate peer-last-msg">@(c.TinNhanCuoi ?? c.TenVaiTro)</div>
+                                    </div>
+                                </button>
+                            }
+                        </div>
+                    }
+
+                    <div class="px-3 py-2 small fw-bold text-uppercase text-muted bg-light border-bottom">Thành viên hệ thống</div>
+                    <div id="directoryList">
+                        @foreach (var contact in Model.DanhBa)
+                        {
+                            <button type="button"
+                                    class="w-100 text-start border-0 border-bottom bg-transparent px-3 py-2 d-flex align-items-center gap-2 chat-peer-item"
+                                    data-peer-id="@contact.MaNd"
+                                    data-peer-name="@contact.HoTen"
+                                    data-peer-role="@contact.TenVaiTro"
+                                    data-peer-avatar="@contact.AvatarUrl">
+                                <span class="user-avatar-wrap flex-shrink-0">
+                                    <img src="@contact.AvatarUrl" alt="@contact.HoTen" width="34" height="34" />
+                                    <span class="online-status-dot @(contact.IsOnline ? "is-online" : "")" data-online-user="@contact.MaNd"></span>
+                                </span>
+                                <div class="flex-grow-1 min-w-0">
+                                    <div class="fw-semibold text-dark text-truncate small">@contact.HoTen</div>
+                                    <div class="text-muted text-truncate" style="font-size: 0.75rem;">@contact.TenVaiTro</div>
+                                </div>
+                            </button>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- CỘT PHẢI (8-9 cột): Khung hội thoại 1-1 thời gian thực SignalR -->
+            <div class="col-md-8 col-lg-9 d-flex flex-column bg-light">
+                <!-- Header người đang chat -->
+                <div id="chatActiveHeader" class="p-3 bg-white border-bottom d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="user-avatar-wrap">
+                            <img id="chatPeerAvatar" src="/images/default-avatar.svg" alt="Avatar" width="40" height="40" />
+                            <span id="chatPeerOnlineDot" class="online-status-dot" data-online-user=""></span>
+                        </span>
+                        <div>
+                            <div id="chatPeerName" class="fw-bold text-dark">Chọn một người để bắt đầu trò chuyện</div>
+                            <div id="chatPeerStatusText" class="small text-muted">Trò chuyện trực tuyến 1-1 qua SignalR</div>
+                        </div>
+                    </div>
+                    <a id="chatPeerProfileLink" href="#" class="btn btn-sm btn-outline-secondary d-none">
+                        <i class="bi bi-person me-1"></i>Xem hồ sơ
+                    </a>
+                </div>
+
+                <!-- Vùng hiển thị tin nhắn -->
+                <div id="chatMessagesContainer" class="flex-grow-1 p-3 overflow-auto d-flex flex-column gap-2" style="height: 460px;">
+                    <div id="chatEmptyState" class="m-auto text-center text-muted">
+                        <i class="bi bi-chat-square-heart fs-1 d-block mb-2 opacity-50"></i>
+                        <div class="fw-semibold">Chưa chọn cuộc trò chuyện</div>
+                        <div class="small">Chọn một thành viên bên danh sách trái để xem lịch sử và nhắn tin thời gian thực.</div>
+                    </div>
+                </div>
+
+                <!-- Nút tải thêm tin nhắn cũ -->
+                <div id="chatLoadMoreWrap" class="text-center py-1 bg-light d-none">
+                    <button type="button" id="btnLoadMoreMessages" class="btn btn-sm btn-outline-secondary py-0 px-3">
+                        <i class="bi bi-clock-history me-1"></i>Tải tin nhắn cũ hơn
+                    </button>
+                </div>
+
+                <!-- Khung nhập và gửi tin nhắn -->
+                <form id="chatSendForm" class="p-3 bg-white border-top d-flex gap-2">
+                    <input id="chatMessageInput" type="text" class="form-control" maxlength="2000" placeholder="Nhập tin nhắn..." autocomplete="off" disabled />
+                    <button type="submit" id="chatSendBtn" class="btn btn-primary-app px-4 fw-semibold" disabled>
+                        <i class="bi bi-send-fill me-1"></i>Gửi
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/user-mess.js" asp-append-version="true"></script>
+}

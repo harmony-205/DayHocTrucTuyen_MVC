@@ -1,0 +1,213 @@
+@model AccountUpgradeVM
+@{
+    Layout = "_AppLayout";
+    var banner = new BannerHeaderVM
+    {
+        Title = "Nâng cấp tài khoản",
+        Subtitle = "Chào mừng bạn đến với Dạy Học Trực Tuyến. Hãy ủng hộ chúng tôi bằng cách mua các gói nâng cấp cho tài khoản của bạn. Những đặc quyền mở rộng và nâng cao luôn chờ bạn với những ưu đãi hấp dẫn."
+    };
+}
+
+@section SubHeader {
+    <partial name="Banners/_SubBannerPurplePartial" model="banner" />
+}
+
+<div class="container py-3" style="max-width: 1180px;">
+    @if (TempData["UpgradeSuccess"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+            <i class="bi bi-patch-check-fill me-2"></i>@TempData["UpgradeSuccess"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
+        </div>
+    }
+    @if (TempData["UpgradeError"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>@TempData["UpgradeError"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
+        </div>
+    }
+
+    <!-- Thanh trạng thái ví & gói hiện tại -->
+    <div class="app-card p-3 px-4 mb-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div class="d-flex align-items-center gap-3">
+            <div class="profile-detail-icon" style="width: 44px; height: 44px; font-size: 1.25rem;">
+                <i class="bi bi-gem"></i>
+            </div>
+            <div>
+                <div class="small text-muted">Trạng thái gói của <strong>@Model.HoTen</strong></div>
+                @if (Model.CoGoiHieuLuc && !string.IsNullOrWhiteSpace(Model.TenGoiHienTai))
+                {
+                    <div class="fw-bold text-dark">
+                        Đang sử dụng gói <span class="badge bg-warning text-dark">@Model.TenGoiHienTai</span>
+                        <span class="small text-muted fw-normal ms-1">(Hiệu lực đến @Model.NgayHetHanHienTai?.ToString("dd/MM/yyyy"))</span>
+                    </div>
+                }
+                else
+                {
+                    <div class="fw-bold text-dark">Tài khoản thường <span class="small text-muted fw-normal">(Chưa kích hoạt gói đặc quyền)</span></div>
+                }
+            </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+            <div class="text-end">
+                <div class="small text-muted">Số dư ví hiện tại</div>
+                <div class="fw-bold text-success fs-5">@Model.SoDuViFormatted</div>
+            </div>
+            <a href="/user/manage/Index" class="btn btn-sm btn-outline-secondary fw-semibold">
+                <i class="bi bi-wallet2 me-1"></i>Quản lý ví
+            </a>
+        </div>
+    </div>
+
+    <!-- Tiêu đề khu vực Pricing (Prototype Màn 11) -->
+    <div class="text-center mb-4">
+        <span class="badge rounded-pill text-bg-light border text-primary px-3 py-2 mb-2 fw-semibold">
+            Đây là một tùy chọn
+        </span>
+        <h3 class="fw-bold text-dark mb-1">Nâng cấp dành cho bạn</h3>
+        <p class="text-muted small mb-0">Chọn gói nâng cấp phù hợp để mở khóa khung avatar đặc quyền và dung lượng tải tệp lớn hơn.</p>
+    </div>
+
+    <!-- 3 Pricing Cards: Vip / SVip / Premium -->
+    <div class="row g-4 justify-content-center">
+        @foreach (var goi in Model.DanhSachGoi)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="pricing-card @(goi.LaGoiDangDung ? "is-current-plan" : "")">
+                    <div class="pricing-ribbon @goi.MauHeaderCss">
+                        @goi.TieuDePhu
+                    </div>
+
+                    <div class="p-4 d-flex flex-column flex-grow-1">
+                        <div class="text-center pb-3 mb-3 border-bottom">
+                            <div class="d-flex justify-content-center align-items-center gap-2 mb-2">
+                                <h4 class="fw-bold text-dark mb-0">@goi.TenGoi</h4>
+                                @if (goi.LaGoiDangDung)
+                                {
+                                    <span class="badge bg-success-subtle text-success border border-success-subtle">Đang sử dụng</span>
+                                }
+                            </div>
+                            <div class="pricing-price-amount">@goi.GiaTienFormatted</div>
+                            <div class="text-muted small mt-1">/ @goi.HieuLucFormatted</div>
+                        </div>
+
+                        <p class="small text-muted text-center mb-3">@goi.MoTaNgan</p>
+
+                        <ul class="pricing-feature-list mb-4 flex-grow-1">
+                            @foreach (var item in goi.DacQuyen)
+                            {
+                                <li>
+                                    <i class="bi bi-check-circle-fill"></i>
+                                    <span>@item</span>
+                                </li>
+                            }
+                        </ul>
+
+                        <button type="button"
+                                class="btn btn-primary-app w-100 fw-semibold py-2 btn-open-upgrade"
+                                data-bs-toggle="modal"
+                                data-bs-target="#confirmUpgradeModal"
+                                data-ma-goi="@goi.MaGoi"
+                                data-ten-goi="@goi.TenGoi"
+                                data-gia-formatted="@goi.GiaTienFormatted"
+                                data-hieu-luc="@goi.HieuLucFormatted"
+                                data-du-sodu="@(goi.DuSoDuVi ? "true" : "false")">
+                            <i class="bi bi-bag-check-fill me-1"></i>@(goi.LaGoiDangDung ? "Gia Hạn Ngay" : "Mua Ngay")
+                        </button>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Modal xác nhận nâng cấp gói bằng Ví nội bộ hoặc MoMo -->
+<div class="modal fade" id="confirmUpgradeModal" tabindex="-1" aria-labelledby="confirmUpgradeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form id="frmUpgradeWallet" action="/account/Upgrade" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" id="upgradeMaGoiInput" name="maGoi" value="" />
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="confirmUpgradeModalLabel">
+                        <i class="bi bi-gem me-2 text-warning"></i>Xác nhận nâng cấp tài khoản
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="p-3 rounded bg-light border mb-3">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted small">Gói nâng cấp:</span>
+                            <strong id="modalPackageName" class="text-dark"></strong>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted small">Thời hạn hiệu lực:</span>
+                            <strong id="modalPackageDuration" class="text-dark"></strong>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted small">Chi phí:</span>
+                            <strong id="modalPackagePrice" class="text-danger"></strong>
+                        </div>
+                        <hr class="my-2" />
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted small">Số dư ví hiện tại:</span>
+                            <strong class="text-success">@Model.SoDuViFormatted</strong>
+                        </div>
+                    </div>
+
+                    <div id="modalInsufficientWarning" class="alert alert-warning small d-none mb-2">
+                        <i class="bi bi-exclamation-circle-fill me-1"></i>
+                        Số dư ví nội bộ của bạn hiện không đủ để mua gói này. Bạn có thể nạp thêm tiền vào ví hoặc chọn thanh toán qua MoMo.
+                    </div>
+                </div>
+                <div class="modal-footer flex-wrap justify-content-between gap-2">
+                    <a id="btnUpgradeMomoLink" href="/payment/momo/Upgrade" class="btn btn-outline-danger btn-sm fw-semibold">
+                        <i class="bi bi-credit-card me-1"></i>Thanh toán qua MoMo
+                    </a>
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Hủy</button>
+                        <button type="submit" id="btnConfirmWalletUpgrade" class="btn btn-primary-app fw-semibold">
+                            <i class="bi bi-wallet-fill me-1"></i>Thanh toán bằng Ví
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            "use strict";
+            const buttons = document.querySelectorAll(".btn-open-upgrade");
+            const maGoiInput = document.getElementById("upgradeMaGoiInput");
+            const pkgName = document.getElementById("modalPackageName");
+            const pkgDuration = document.getElementById("modalPackageDuration");
+            const pkgPrice = document.getElementById("modalPackagePrice");
+            const warnBox = document.getElementById("modalInsufficientWarning");
+            const walletBtn = document.getElementById("btnConfirmWalletUpgrade");
+            const momoLink = document.getElementById("btnUpgradeMomoLink");
+
+            buttons.forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    const maGoi = btn.getAttribute("data-ma-goi") || "";
+                    const tenGoi = btn.getAttribute("data-ten-goi") || "";
+                    const gia = btn.getAttribute("data-gia-formatted") || "";
+                    const hieuLuc = btn.getAttribute("data-hieu-luc") || "";
+                    const duSoDu = btn.getAttribute("data-du-sodu") === "true";
+
+                    if (maGoiInput) maGoiInput.value = maGoi;
+                    if (pkgName) pkgName.textContent = tenGoi;
+                    if (pkgDuration) pkgDuration.textContent = hieuLuc;
+                    if (pkgPrice) pkgPrice.textContent = gia;
+                    if (warnBox) warnBox.classList.toggle("d-none", duSoDu);
+                    if (walletBtn) walletBtn.disabled = !duSoDu;
+                    if (momoLink) momoLink.href = "/payment/momo/Upgrade?maGoi=" + encodeURIComponent(maGoi);
+                });
+            });
+        })();
+    </script>
+}

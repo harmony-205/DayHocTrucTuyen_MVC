@@ -1,0 +1,363 @@
+@model ProfileInfoVM
+@{
+    Layout = "_AppLayout";
+    var u = Model.NguoiDung;
+    var culture = new System.Globalization.CultureInfo("vi-VN");
+    var ngayGiaNhap = $"Ngày {u.NgayTao:dd/MM/yyyy} lúc {u.NgayTao:HH:mm:ss}";
+    var pheDuyet = Model.PheDuyetGiaoVien;
+}
+
+@section SubHeader {
+    <div class="container-fluid px-3 pt-3" style="max-width: 1440px;">
+        <partial name="Banners/_ProfileHeaderPartial" model="Model.Header" />
+    </div>
+}
+
+<div class="container-fluid px-0">
+    <!-- Hidden AntiForgeryToken dành cho các thao tác AJAX (Thích trang, ĐK Giáo viên, Đổi ảnh) -->
+    <form id="profileAntiforgeryForm" class="d-none">
+        @Html.AntiForgeryToken()
+    </form>
+
+    @if (TempData["ProfileSuccess"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i>@TempData["ProfileSuccess"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
+        </div>
+    }
+    @if (TempData["ProfileError"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>@TempData["ProfileError"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
+        </div>
+    }
+    <div id="profileLiveAlert" class="alert d-none shadow-sm" role="alert"></div>
+
+    <div class="row g-4">
+        <!-- CỘT TRÁI (3 cột): Thao tác nhanh & Xem thêm (Prototype Màn 12) -->
+        <div class="col-lg-3">
+            <partial name="Sidebars/_UserQuickActionsSidebar" />
+        </div>
+
+        <!-- CỘT GIỮA (6 cột): Thông tin chi tiết + Luồng Học sinh đăng ký làm Giáo viên -->
+        <div class="col-lg-6">
+            <div class="app-card">
+                <div class="widget-heading">
+                    <span><i class="bi bi-person-vcard me-2 text-primary"></i>Thông tin chi tiết</span>
+                    @if (Model.IsOwnProfile)
+                    {
+                        <div class="d-flex align-items-center gap-2">
+                            <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#changePasswordModal">
+                                <i class="bi bi-key me-1"></i>Đổi mật khẩu
+                            </button>
+                            <a href="/profile/edit" class="btn btn-sm btn-primary-app">
+                                <i class="bi bi-pencil-square me-1"></i>Chỉnh sửa thông tin
+                            </a>
+                        </div>
+                    }
+                </div>
+
+                <div class="p-4">
+                    <div class="profile-detail-list">
+                        <div class="profile-detail-item">
+                            <span class="profile-detail-icon"><i class="bi bi-fingerprint"></i></span>
+                            <div>
+                                <div class="profile-detail-label">UID</div>
+                                <div class="profile-detail-value">@u.MaNd</div>
+                            </div>
+                        </div>
+
+                        <div class="profile-detail-item">
+                            <span class="profile-detail-icon"><i class="bi bi-at"></i></span>
+                            <div>
+                                <div class="profile-detail-label">Bí danh</div>
+                                <div class="profile-detail-value">@(string.IsNullOrWhiteSpace(u.BiDanh) ? "Chưa đặt" : u.BiDanh)</div>
+                            </div>
+                        </div>
+
+                        <div class="profile-detail-item">
+                            <span class="profile-detail-icon"><i class="bi bi-gender-ambiguous"></i></span>
+                            <div>
+                                <div class="profile-detail-label">Giới tính</div>
+                                <div class="profile-detail-value">@(string.IsNullOrWhiteSpace(u.GioiTinh) ? "Chưa có thông tin" : u.GioiTinh)</div>
+                            </div>
+                        </div>
+
+                        <div class="profile-detail-item">
+                            <span class="profile-detail-icon"><i class="bi bi-cake2"></i></span>
+                            <div>
+                                <div class="profile-detail-label">Tuổi</div>
+                                <div class="profile-detail-value">
+                                    @(u.Tuoi.HasValue ? $"{u.Tuoi.Value} tuổi" : "Chưa có thông tin")
+                                    @if (u.NgaySinh.HasValue)
+                                    {
+                                        <span class="text-muted small ms-1">(@u.NgaySinh.Value.ToString("dd/MM/yyyy"))</span>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="profile-detail-item">
+                            <span class="profile-detail-icon"><i class="bi bi-calendar-check"></i></span>
+                            <div>
+                                <div class="profile-detail-label">Gia nhập</div>
+                                <div class="profile-detail-value">@ngayGiaNhap</div>
+                            </div>
+                        </div>
+
+                        @if (Model.IsOwnProfile)
+                        {
+                            <div class="profile-detail-item">
+                                <span class="profile-detail-icon"><i class="bi bi-envelope"></i></span>
+                                <div>
+                                    <div class="profile-detail-label">Email</div>
+                                    <div class="profile-detail-value">@u.Email</div>
+                                </div>
+                            </div>
+
+                            <div class="profile-detail-item">
+                                <span class="profile-detail-icon"><i class="bi bi-telephone"></i></span>
+                                <div>
+                                    <div class="profile-detail-label">Số điện thoại</div>
+                                    <div class="profile-detail-value">@(string.IsNullOrWhiteSpace(u.Sdt) ? "Chưa có thông tin" : u.Sdt)</div>
+                                </div>
+                            </div>
+                        }
+
+                        <div class="profile-detail-item">
+                            <span class="profile-detail-icon"><i class="bi bi-gem"></i></span>
+                            <div>
+                                <div class="profile-detail-label">Gói tài khoản</div>
+                                <div class="profile-detail-value">
+                                    @if (Model.CoGoiNangCapHieuLuc && !string.IsNullOrWhiteSpace(Model.TenGoiNangCap))
+                                    {
+                                        <span class="badge bg-warning text-dark me-2">@Model.TenGoiNangCap</span>
+                                        <span class="small text-muted">Hiệu lực đến @Model.NgayHetHanGoi?.ToString("dd/MM/yyyy")</span>
+                                    }
+                                    else
+                                    {
+                                        <span>Tài khoản thường</span>
+                                        @if (Model.IsOwnProfile)
+                                        {
+                                            <a href="/account/Upgrade" class="small text-primary ms-2 fw-semibold">Nâng cấp ngay →</a>
+                                        }
+                                    }
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="profile-detail-item">
+                            <span class="profile-detail-icon"><i class="bi bi-chat-quote"></i></span>
+                            <div>
+                                <div class="profile-detail-label">Mô tả</div>
+                                <div class="profile-detail-value">
+                                    @(string.IsNullOrWhiteSpace(u.MoTa) ? $"Xin chào, mình tên là {u.HoTen} !" : u.MoTa)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LUỒNG HỌC SINH ĐĂNG KÝ LÀM GIÁO VIÊN (PheDuyet) -->
+            @if (Model.IsOwnProfile && u.LaHocSinh)
+            {
+                <div class="app-card" id="teacherRegisCard">
+                    <div class="widget-heading">
+                        <span><i class="bi bi-mortarboard-fill me-2 text-warning"></i>Đăng ký trở thành Giáo viên</span>
+                        <button type="button" id="btnRefreshTeacherState" class="btn btn-sm btn-outline-secondary" title="Kiểm tra trạng thái xét duyệt mới nhất">
+                            <i class="bi bi-arrow-clockwise me-1"></i>Kiểm tra trạng thái
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <div id="teacherRegisFeedback" class="alert d-none py-2 px-3 small mb-3"></div>
+
+                        <div id="teacherStateNone" class="@(pheDuyet == null ? "" : "d-none")">
+                            <p class="small text-muted mb-3">
+                                Nâng cấp vai trò lên <strong>Giáo viên</strong> để mở khóa quyền tạo lớp học trực tuyến, đăng bài giảng PDF, tổ chức phòng thi trắc nghiệm và nhận 90% doanh thu học phí vào ví.
+                            </p>
+                            <div class="mb-3">
+                                <label for="teacherRegisNote" class="form-label small fw-semibold">Lời giới thiệu / Chứng chỉ giảng dạy (tùy chọn)</label>
+                                <textarea id="teacherRegisNote" class="form-control form-control-sm" rows="2" maxlength="500" placeholder="Ví dụ: Kinh nghiệm giảng dạy Lập trình Web / Tiếng Anh..."></textarea>
+                            </div>
+                            <button type="button" id="btnRegisTeacher" class="btn btn-primary-app btn-sm fw-semibold">
+                                <i class="bi bi-send-check me-1"></i>Đăng ký làm Giáo viên
+                            </button>
+                        </div>
+
+                        <div id="teacherStatePending" class="@(pheDuyet?.TrangThai == 0 ? "" : "d-none")">
+                            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 p-3 rounded bg-warning-subtle border border-warning-subtle mb-3">
+                                <div>
+                                    <div class="fw-bold text-dark"><i class="bi bi-hourglass-split me-1 text-warning"></i>Đang chờ Quản trị viên xét duyệt</div>
+                                    <div class="small text-muted">
+                                        Ngày gửi yêu cầu: <span id="teacherPendingDate">@(pheDuyet?.NgayDangKy.ToString("dd/MM/yyyy HH:mm") ?? "")</span>
+                                    </div>
+                                </div>
+                                <span class="badge bg-warning text-dark">Chờ duyệt</span>
+                            </div>
+                            <button type="button" id="btnCancelTeacher" class="btn btn-outline-danger btn-sm fw-semibold">
+                                <i class="bi bi-x-circle me-1"></i>Hủy yêu cầu đăng ký
+                            </button>
+                        </div>
+
+                        <div id="teacherStateRejected" class="@(pheDuyet?.TrangThai == 2 ? "" : "d-none")">
+                            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 p-3 rounded bg-danger-subtle border border-danger-subtle mb-3">
+                                <div>
+                                    <div class="fw-bold text-danger"><i class="bi bi-exclamation-octagon-fill me-1"></i>Yêu cầu trước đó đã bị từ chối</div>
+                                    <div class="small text-muted">Bạn có thể xem lý do từ chối và gửi lại hồ sơ mới sau khi bổ sung thông tin.</div>
+                                </div>
+                                <span class="badge bg-danger">Bị từ chối</span>
+                            </div>
+                            <div id="teacherRejectionReasonBox" class="alert alert-light border small d-none mb-3"></div>
+                            <div class="d-flex flex-wrap gap-2">
+                                <button type="button" id="btnViewReasonTeacher" class="btn btn-outline-secondary btn-sm fw-semibold">
+                                    <i class="bi bi-eye me-1"></i>Xem lý do từ chối
+                                </button>
+                                <button type="button" id="btnResubmitTeacher" class="btn btn-primary-app btn-sm fw-semibold">
+                                    <i class="bi bi-arrow-repeat me-1"></i>Gửi lại yêu cầu đăng ký
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="teacherStateApproved" class="@(pheDuyet?.TrangThai == 1 ? "" : "d-none")">
+                            <div class="alert alert-success mb-0 small">
+                                <i class="bi bi-patch-check-fill me-1"></i>Yêu cầu nâng cấp lên Giáo viên đã được phê duyệt!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- CỘT PHẢI (3 cột): Thống kê Yêu thích & Ghé thăm (Prototype Màn 12) -->
+        <div class="col-lg-3">
+            <partial name="Sidebars/_ProfileStatsWidget" model="Model.Stats" />
+
+            @if (Model.IsOwnProfile)
+            {
+                <div class="sidebar-widget">
+                    <div class="widget-heading">Đặc quyền tài khoản</div>
+                    <div class="p-3">
+                        @if (Model.CoGoiNangCapHieuLuc)
+                        {
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <i class="bi bi-gem fs-4 text-warning"></i>
+                                <div>
+                                    <div class="fw-bold small">Gói @Model.TenGoiNangCap</div>
+                                    <div class="text-muted" style="font-size: 0.78rem;">Hết hạn: @Model.NgayHetHanGoi?.ToString("dd/MM/yyyy")</div>
+                                </div>
+                            </div>
+                            <div class="small text-muted mb-3">Giới hạn tải tệp hiện tại: <strong>@u.LayGioiHanUploadMb()MB</strong></div>
+                        }
+                        else
+                        {
+                            <p class="small text-muted mb-3">
+                                Mở khóa khung avatar đặc quyền, biểu tượng cảm xúc đặc biệt và giới hạn upload đến 100MB.
+                            </p>
+                        }
+                        <a href="/account/Upgrade" class="btn btn-primary-app btn-sm w-100 fw-semibold">
+                            <i class="bi bi-rocket-takeoff me-1"></i>Xem các gói nâng cấp
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@if (Model.IsOwnProfile)
+{
+    <!-- MODAL 1: Đổi ảnh đại diện (/profile/setAvt) -->
+    <div class="modal fade" id="changeAvtModal" tabindex="-1" aria-labelledby="changeAvtModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form id="frmChangeAvt" action="/profile/setAvt" method="post" enctype="multipart/form-data">
+                    @Html.AntiForgeryToken()
+                    <div class="modal-header">
+                        <h5 class="modal-title fw-bold" id="changeAvtModalLabel"><i class="bi bi-person-bounding-box me-2"></i>Đổi ảnh đại diện</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                    </div>
+                    <div class="modal-body text-center">
+                        <img id="avtPreviewImg" src="@u.LayUrlAvatar()" alt="Xem trước ảnh đại diện" class="rounded-circle border shadow-sm mb-3" style="width: 140px; height: 140px; object-fit: cover;" />
+                        <div class="text-start">
+                            <label for="avtFileInput" class="form-label small fw-semibold">Chọn ảnh mới (JPG, PNG, GIF, WEBP — tối đa 5MB)</label>
+                            <input id="avtFileInput" name="file" type="file" class="form-control" accept=".jpg,.jpeg,.png,.gif,.webp,image/*" required />
+                        </div>
+                        <div id="avtUploadFeedback" class="alert d-none small mt-3 mb-0 text-start"></div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Hủy</button>
+                        <button type="submit" class="btn btn-primary-app fw-semibold">Lưu ảnh đại diện</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: Đổi ảnh bìa (/profile/setBg) -->
+    <div class="modal fade" id="changeBgModal" tabindex="-1" aria-labelledby="changeBgModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <form id="frmChangeBg" action="/profile/setBg" method="post" enctype="multipart/form-data">
+                    @Html.AntiForgeryToken()
+                    <div class="modal-header">
+                        <h5 class="modal-title fw-bold" id="changeBgModalLabel"><i class="bi bi-image me-2"></i>Đổi ảnh bìa hồ sơ</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="rounded overflow-hidden border mb-3" style="height: 200px; background: #1e293b;">
+                            <img id="bgPreviewImg" src="@u.LayUrlAnhBia()" alt="Xem trước ảnh bìa" style="width: 100%; height: 100%; object-fit: cover;" />
+                        </div>
+                        <label for="bgFileInput" class="form-label small fw-semibold">Chọn ảnh bìa mới (JPG, PNG, GIF, WEBP — tối đa 5MB)</label>
+                        <input id="bgFileInput" name="file" type="file" class="form-control" accept=".jpg,.jpeg,.png,.gif,.webp,image/*" required />
+                        <div id="bgUploadFeedback" class="alert d-none small mt-3 mb-0"></div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Hủy</button>
+                        <button type="submit" class="btn btn-primary-app fw-semibold">Lưu ảnh bìa</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: Đổi mật khẩu (/account/changePass) -->
+    <div class="modal fade" id="changePasswordModal" tabindex="-1" aria-labelledby="changePasswordModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form id="frmChangePassword" action="/account/changePass" method="post">
+                    @Html.AntiForgeryToken()
+                    <div class="modal-header">
+                        <h5 class="modal-title fw-bold" id="changePasswordModalLabel"><i class="bi bi-shield-lock me-2"></i>Đổi mật khẩu</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="oldPassInput" class="form-label small fw-semibold">Mật khẩu hiện tại *</label>
+                            <input id="oldPassInput" name="MatKhauHienTai" type="password" class="form-control" required />
+                        </div>
+                        <div class="mb-3">
+                            <label for="newPassInput" class="form-label small fw-semibold">Mật khẩu mới *</label>
+                            <input id="newPassInput" name="MatKhauMoi" type="password" class="form-control" minlength="6" required />
+                        </div>
+                        <div class="mb-2">
+                            <label for="confirmNewPassInput" class="form-label small fw-semibold">Nhập lại mật khẩu mới *</label>
+                            <input id="confirmNewPassInput" name="NhapLaiMatKhauMoi" type="password" class="form-control" minlength="6" required />
+                        </div>
+                        <div id="changePassFeedback" class="alert d-none small mt-3 mb-0"></div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Hủy</button>
+                        <button type="submit" class="btn btn-primary-app fw-semibold">Cập nhật mật khẩu</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <script src="~/js/profile-page.js" asp-append-version="true"></script>
+}
