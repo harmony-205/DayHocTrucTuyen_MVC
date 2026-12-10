@@ -1,0 +1,39 @@
+@model string
+
+<div class="modal fade" id="reportViolationModal" tabindex="-1" aria-labelledby="reportViolationModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <form id="reportViolationForm" action="/courses/report/createReport" method="post">
+                @Html.AntiForgeryToken()
+                <div class="modal-header border-bottom">
+                    <h5 class="modal-title fw-bold text-danger" id="reportViolationModalLabel">
+                        <i class="bi bi-flag-fill me-2"></i>Báo cáo vi phạm
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Đối tượng / Liên kết báo cáo</label>
+                        <input type="text" name="ChiMuc" id="reportChiMucInput" class="form-control bg-light" value="@Model" readonly required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Nội dung vi phạm <span class="text-danger">*</span></label>
+                        <textarea name="NoiDung" class="form-control" rows="3" maxlength="1000" required placeholder="Mô tả rõ hành vi hoặc nội dung vi phạm quy định cộng đồng..."></textarea>
+                    </div>
+
+                    <div class="mb-0">
+                        <label class="form-label fw-semibold">Ghi chú thêm (tùy chọn)</label>
+                        <input type="text" name="GhiChu" class="form-control" maxlength="500" placeholder="Thông tin bổ sung cho Quản trị viên..." />
+                    </div>
+                </div>
+
+                <div class="modal-footer border-top">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-danger fw-semibold">Gửi báo cáo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

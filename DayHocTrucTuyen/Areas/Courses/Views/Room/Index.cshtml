@@ -1,0 +1,175 @@
+@model ClassroomIndexVM
+@{
+    ViewData["Title"] = "Danh sách lớp học";
+    ViewData["PageTitle"] = "Danh sách lớp học";
+    var nextOwnLimit = Model.LopCuaBan.Count + 4;
+    var nextJoinedLimit = Model.LopDaThamGia.Count + 4;
+}
+
+@section SubHeader {
+    <partial name="Banners/_SubBannerPurplePartial"
+             model="@(new BannerHeaderVM
+             {
+                 Title = "Classroom",
+                 Subtitle = "Chào mừng đến với trang web Dạy Học Trực Tuyến. Trang này hiển thị danh sách các lớp học bạn đã tham gia."
+             })" />
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i>@TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>@TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="row g-4">
+    <!-- Cột trái 9/12: Tìm kiếm + Lớp của bạn + Lớp bạn đã tham gia -->
+    <div class="col-lg-9">
+        <!-- 1. Khối tìm kiếm lớp học -->
+        <div class="app-card p-3 p-md-4">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                <h6 class="fw-bold mb-0"><i class="bi bi-search text-primary me-2"></i>Tìm kiếm lớp học</h6>
+                @if (!string.IsNullOrWhiteSpace(Model.TuKhoa))
+                {
+                    <a href="/courses/room" class="small text-decoration-none">
+                        <i class="bi bi-x-circle me-1"></i>Xóa bộ lọc "@Model.TuKhoa"
+                    </a>
+                }
+            </div>
+            <form action="/courses/room" method="get" class="d-flex gap-2">
+                <div class="input-group">
+                    <input type="text"
+                           id="classroomSearchInput"
+                           name="q"
+                           value="@Model.TuKhoa"
+                           class="form-control"
+                           placeholder="Nhập tên lớp..." />
+                    <button type="button"
+                            class="btn btn-outline-secondary"
+                            data-voice-target="#classroomSearchInput"
+                            title="Tìm kiếm bằng giọng nói">
+                        <i class="bi bi-mic-fill"></i>
+                    </button>
+                    <button type="submit" class="btn btn-primary fw-semibold px-4">
+                        <i class="bi bi-search me-1"></i>Tìm
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- 2. Khu vực "Lớp của bạn" (dành cho Giáo viên / Admin có quyền courses.create hoặc có lớp sở hữu) -->
+        @if (Model.CoQuyenTaoLop || Model.TongLopCuaBan > 0)
+        {
+            <div class="app-card p-3 p-md-4">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 pb-2 border-bottom">
+                    <div>
+                        <h5 class="fw-bold mb-0">Lớp của bạn</h5>
+                        <span class="small text-muted">Hiện có @Model.TongLopCuaBan lớp do bạn phụ trách giảng dạy</span>
+                    </div>
+
+                    @if (Model.CoQuyenTaoLop)
+                    {
+                        <button type="button"
+                                class="btn btn-primary fw-semibold"
+                                data-bs-toggle="modal"
+                                data-bs-target="#createRoomModal">
+                            <i class="bi bi-plus-lg me-1"></i>Thêm lớp học
+                        </button>
+                    }
+                </div>
+
+                @if (Model.LopCuaBan.Count == 0)
+                {
+                    <div class="text-center py-4 text-muted">
+                        <i class="bi bi-easel2 fs-1 d-block mb-2 text-secondary"></i>
+                        <p class="mb-2">Bạn chưa tạo lớp học nào.</p>
+                        @if (Model.CoQuyenTaoLop)
+                        {
+                            <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#createRoomModal">
+                                Tạo lớp học đầu tiên ngay
+                            </button>
+                        }
+                    </div>
+                }
+                else
+                {
+                    @foreach (var item in Model.LopCuaBan)
+                    {
+                        <partial name="Cards/_ClassroomItemCardPartial" model="item" />
+                    }
+
+                    @if (Model.TongLopCuaBan > Model.LopCuaBan.Count)
+                    {
+                        <div class="text-center mt-3">
+                            <a href="/courses/room?q=@Uri.EscapeDataString(Model.TuKhoa ?? "")&ownLimit=@nextOwnLimit&joinedLimit=@Math.Max(4, Model.LopDaThamGia.Count)"
+                               class="btn btn-outline-secondary btn-sm px-4 fw-semibold">
+                                <i class="bi bi-arrow-clockwise me-1"></i>Load More
+                            </a>
+                        </div>
+                    }
+                }
+            </div>
+        }
+
+        <!-- 3. Khu vực "Lớp bạn đã tham gia" -->
+        <div class="app-card p-3 p-md-4">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 pb-2 border-bottom">
+                <div>
+                    <h5 class="fw-bold mb-0">Lớp bạn đã tham gia</h5>
+                    <span class="small text-muted">Đã ghi danh @Model.TongLopDaThamGia lớp học trực tuyến</span>
+                </div>
+                <a href="/default/courses" class="btn btn-sm btn-outline-primary fw-semibold">
+                    <i class="bi bi-compass me-1"></i>Khám phá thêm khóa học
+                </a>
+            </div>
+
+            @if (Model.LopDaThamGia.Count == 0)
+            {
+                <div class="text-center py-4 text-muted">
+                    <i class="bi bi-journal-x fs-1 d-block mb-2 text-secondary"></i>
+                    <p class="mb-2">Bạn chưa tham gia lớp học nào phù hợp.</p>
+                    <a href="/default/courses" class="btn btn-sm btn-primary">Tìm lớp học phổ biến</a>
+                </div>
+            }
+            else
+            {
+                @foreach (var item in Model.LopDaThamGia)
+                {
+                    <partial name="Cards/_ClassroomItemCardPartial" model="item" />
+                }
+
+                @if (Model.TongLopDaThamGia > Model.LopDaThamGia.Count)
+                {
+                    <div class="text-center mt-3">
+                        <a href="/courses/room?q=@Uri.EscapeDataString(Model.TuKhoa ?? "")&ownLimit=@Math.Max(4, Model.LopCuaBan.Count)&joinedLimit=@nextJoinedLimit"
+                           class="btn btn-outline-secondary btn-sm px-4 fw-semibold">
+                            <i class="bi bi-arrow-clockwise me-1"></i>Load More
+                        </a>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+
+    <!-- Cột phải 3/12: Thống kê & Bài đăng gần đây -->
+    <div class="col-lg-3">
+        <partial name="Sidebars/_ClassroomOverviewSidebar" model="Model.OverviewSidebar" />
+    </div>
+</div>
+
+@if (Model.CoQuyenTaoLop)
+{
+    <partial name="Modals/_CreateRoomModalPartial" model="Model.DanhSachTag" />
+}
+
+@section Scripts {
+    <script src="~/js/classroom-feed.js" asp-append-version="true"></script>
+}

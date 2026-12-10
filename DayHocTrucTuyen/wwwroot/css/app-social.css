@@ -458,4 +458,197 @@ body.app-layout-body {
     color: #22c55e;
     margin-top: 2px;
     flex-shrink: 0;
+/* ==================== CLASSROOM & FEED STYLES (SCREENS 15 -> 18) ==================== */
+
+/* Màn 15: Horizontal Classroom Item Card (1010.9 x 144.6) */
+.classroom-item-card {
+    display: flex;
+    gap: 16px;
+    padding: 16px;
+    border: 1px solid var(--app-border);
+    border-radius: 10px;
+    background: #ffffff;
+    transition: box-shadow 0.2s ease, transform 0.15s ease;
+    margin-bottom: 14px;
+}
+
+.classroom-item-card:hover {
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+    transform: translateY(-1px);
+}
+
+.classroom-item-cover {
+    width: 150px;
+    height: 96px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: #f1f5f9;
+}
+
+.classroom-tag-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 50px;
+    background: rgba(250, 99, 66, 0.1);
+    color: var(--app-primary);
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+
+/* Màn 16 & 17: Suggested Courses Carousel ("Dành cho bạn") */
+.suggested-carousel-section {
+    max-width: 1440px;
+    width: 100%;
+    margin: 0 auto 24px;
+    padding: 0 12px;
+}
+
+.suggested-carousel-track {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding: 8px 2px 14px;
+    scroll-behavior: smooth;
+}
+
+.suggested-course-card {
+    min-width: 245px;
+    max-width: 245px;
+    border: 1px solid var(--app-border);
+    border-radius: 10px;
+    background: #ffffff;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.2s ease;
+}
+
+.suggested-course-card:hover {
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+}
+
+.suggested-course-thumb {
+    width: 100%;
+    height: 118px;
+    object-fit: cover;
+    background: #e2e8f0;
+}
+
+/* Màn 17: New Postbox & Feed Post Cards */
+.new-postbox {
+    display: flex;
+    gap: 14px;
+    padding: 18px;
+}
+
+.feed-post-card {
+    background: #ffffff;
+    border: 1px solid var(--app-border);
+    border-radius: var(--app-radius);
+    box-shadow: var(--app-shadow);
+    padding: 18px 20px;
+    margin-bottom: 18px;
+}
+
+.feed-post-card.is-pinned {
+    border-left: 4px solid var(--app-primary);
+}
+
+.post-attachment-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #1e293b;
+    font-size: 0.88rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.post-attachment-pill:hover {
+    background: #f1f5f9;
+    border-color: var(--app-primary);
+    color: var(--app-primary);
+}
+
+.post-action-btn {
+    border: none;
+    background: transparent;
+    color: var(--app-muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.post-action-btn:hover {
+    background: #f1f5f9;
+    color: var(--app-heading);
+}
+
+.post-action-btn.is-liked {
+    color: #e11d48;
+}
+
+.comment-bubble {
+    background: #f8fafc;
+    border: 1px solid #eef2f6;
+    border-radius: 10px;
+    padding: 10px 14px;
+}
+
+/* Màn 18: Tag Chips Selector & Cover Upload Preview */
+.edit-room-cover-preview {
+    width: 100%;
+    height: 185px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1px dashed #cbd5e1;
+    background: #f8fafc;
+}
+
+.tag-selector-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag-check-label {
+    cursor: pointer;
+    user-select: none;
+    padding: 6px 14px;
+    border-radius: 50px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #475569;
+    transition: all 0.15s ease;
+}
+
+.btn-check:checked + .tag-check-label {
+    background: var(--app-primary);
+    border-color: var(--app-primary);
+    color: #ffffff;
+}
+
+@media (max-width: 576px) {
+    .classroom-item-card {
+        flex-direction: column;
+    }
+
+    .classroom-item-cover {
+        width: 100%;
+        height: 150px;
+    }
 }

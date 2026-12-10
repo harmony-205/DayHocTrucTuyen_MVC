@@ -1,0 +1,143 @@
+@model RoomDetailVM
+@{
+    var lop = Model.LopHoc;
+    var user = Model.NguoiDungHienTai;
+    ViewData["Title"] = lop.TenLop;
+    ViewData["PageTitle"] = lop.TenLop;
+}
+
+@section SubHeader {
+    <partial name="Banners/_CourseCoverPartial" model="lop" />
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i>@TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>@TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<!-- Bố cục 3 cột chuẩn Màn 17 (3 - 6 - 3) -->
+<div class="row g-3" id="classroomFeedRoot" data-room-id="@lop.MaLop">
+    @Html.AntiForgeryToken()
+
+    <!-- Cột trái 3/12: Bài ghim "Quan trọng" + "Liên kết" -->
+    <div class="col-lg-3">
+        <partial name="Sidebars/_PinnedPostsWidget" model="Model.Sidebar.DanhSachBaiGhim" />
+        <partial name="Sidebars/_QuickLinksWidget" />
+    </div>
+
+    <!-- Cột giữa 6/12: Tóm tắt lớp + Khung đăng bài mới + Luồng bài đăng -->
+    <div class="col-lg-6">
+        <!-- Thanh thông tin nhanh của lớp -->
+        <div class="app-card p-3 mb-3">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <div class="d-flex flex-wrap align-items-center gap-2 small">
+                    <span class="badge bg-light text-dark border" title="Mã bí danh lớp học">
+                        <i class="bi bi-hash"></i>@lop.BiDanh
+                    </span>
+                    <span class="text-warning fw-semibold" id="roomAvgRatingBadge">
+                        <i class="bi bi-star-fill me-1"></i>@Model.DiemDanhGiaTrungBinh.ToString("0.0")
+                        <span class="text-muted fw-normal">(@Model.TongSoDanhGia đánh giá)</span>
+                    </span>
+                </div>
+                <div class="d-flex flex-wrap gap-1">
+                    @foreach (var tag in Model.Tags)
+                    {
+                        <span class="classroom-tag-chip">@tag</span>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Thông báo nếu lớp học ngừng hoạt động -->
+        @if (!lop.TrangThai)
+        {
+            <div class="alert alert-warning d-flex align-items-center gap-2 mb-3">
+                <i class="bi bi-exclamation-triangle-fill fs-5"></i>
+                <div>Lớp học này hiện đang ngừng hoạt động. Chức năng đăng bài mới tạm thời bị vô hiệu hóa.</div>
+            </div>
+        }
+        else
+        {
+            <!-- Khung Bài đăng mới (New Postbox) -->
+            <div class="app-card mb-3">
+                <div class="widget-heading">Bài đăng mới</div>
+                <div class="new-postbox">
+                    <div class="flex-shrink-0">
+                        <span class="user-avatar-wrap @user.LayKhungAvatarCssClass()">
+                            <img src="@user.LayUrlAvatar()" alt="@user.HoTen" width="44" height="44" class="rounded-circle object-fit-cover" />
+                        </span>
+                    </div>
+                    <form id="formCreatePost" action="/courses/post/createPost" method="post" enctype="multipart/form-data" class="flex-grow-1">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="MaLop" value="@lop.MaLop" />
+                        <textarea name="NoiDung"
+                                  rows="3"
+                                  maxlength="4000"
+                                  class="form-control mb-2"
+                                  placeholder="@($"{user.Ten} ơi, bạn đang có ý tưởng gì?")"></textarea>
+
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                            <div class="d-flex align-items-center gap-2 small">
+                                <span class="text-muted fw-semibold">Đính kèm:</span>
+                                <label class="btn btn-sm btn-outline-secondary mb-0">
+                                    <i class="bi bi-paperclip me-1"></i>Chọn tệp (tối đa @Model.GioiHanUploadMb MB)
+                                    <input type="file" name="DinhKemFile" id="newPostAttachmentInput" class="d-none" />
+                                </label>
+                                <span id="newPostAttachmentLabel" class="text-primary fw-semibold text-truncate" style="max-width: 190px;"></span>
+                            </div>
+
+                            <button type="submit" id="btnCreatePost" class="btn btn-primary btn-sm fw-bold px-4">
+                                <i class="bi bi-send-fill me-1"></i>Đăng bài
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        }
+
+        <!-- Danh sách bài đăng trong lớp -->
+        @if (Model.DanhSachBaiDang.Count == 0)
+        {
+            <div class="app-card p-5 text-center text-muted">
+                <i class="bi bi-chat-square-quote fs-1 d-block mb-2 text-secondary"></i>
+                <div class="fw-semibold">Lớp chưa có bài đăng nào !</div>
+                <div class="small mt-1">Hãy là người đầu tiên chia sẻ bài viết hoặc tài liệu học tập trong lớp.</div>
+            </div>
+        }
+        else
+        {
+            @foreach (var post in Model.DanhSachBaiDang)
+            {
+                <partial name="~/Areas/Courses/Views/Post/_PostCardPartial.cshtml" model="post" />
+            }
+        }
+    </div>
+
+    <!-- Cột phải 3/12: Thành viên & Thao tác lớp -->
+    <div class="col-lg-3">
+        <partial name="Sidebars/_ClassroomRightSidebar" model="Model.Sidebar" />
+    </div>
+</div>
+
+<!-- Các Modal tương tác trong lớp -->
+<partial name="Modals/_RatingCourseModalPartial" model="Model" />
+<partial name="Modals/_ReportViolationModalPartial" model="@($"/courses/room/detail/{lop.BiDanh}")" />
+<partial name="Modals/_WeeklyStatsModalPartial" model="lop" />
+
+@section BottomContent {
+    <partial name="Cards/_SuggestedCoursesCarouselPartial" model="Model.KhoaHocGoiY" />
+}
+
+@section Scripts {
+    <script src="~/js/classroom-feed.js" asp-append-version="true"></script>
+}
