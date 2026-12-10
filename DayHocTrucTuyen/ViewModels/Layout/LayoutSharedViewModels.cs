@@ -53,6 +53,7 @@ public class ProfileStatsWidgetVM
 public class ClassroomSidebarVM
 {
     public LopHoc LopHoc { get; set; } = null!;
+    public bool LaChuLop { get; set; }
     public bool LaChuLopHoacAdmin { get; set; }
     public bool LaThanhVien { get; set; }
     public List<BaiDang> DanhSachBaiGhim { get; set; } = new();

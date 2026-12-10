@@ -1,0 +1,74 @@
+@model List<Tag>
+
+<div class="modal fade" id="createRoomModal" tabindex="-1" aria-labelledby="createRoomModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <form id="createRoomForm" action="/courses/room/createRoom" method="post" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <div class="modal-header border-bottom">
+                    <h5 class="modal-title fw-bold" id="createRoomModalLabel">
+                        <i class="bi bi-plus-circle-fill text-primary me-2"></i>Thêm lớp học mới
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+
+                <div class="modal-body p-4">
+                    <div class="row g-3">
+                        <div class="col-md-8">
+                            <label class="form-label fw-semibold">Tên lớp <span class="text-danger">*</span></label>
+                            <input type="text" name="TenLop" class="form-control" maxlength="150" required placeholder="VD: Lập Trình Web ASP.NET Core 9" />
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Giá Tiền (VNĐ)</label>
+                            <input type="number" name="GiaTien" class="form-control" min="0" step="1000" value="0" />
+                            <div class="form-text">Nhập 0 nếu mở lớp miễn phí.</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Bí danh (Mã lớp)</label>
+                            <div class="input-group">
+                                <input type="text" name="BiDanh" id="createRoomBiDanh" class="form-control" maxlength="50" placeholder="Để trống tự sinh xxx-xxx-xxx" />
+                                <button type="button" class="btn btn-outline-secondary" data-gen-alias="#createRoomBiDanh" title="Sinh mã ngẫu nhiên">
+                                    <i class="bi bi-shuffle"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Ảnh bìa lớp học</label>
+                            <input type="file" name="ImgBiaFile" class="form-control" accept=".jpg,.jpeg,.png,.webp,.gif,.svg" />
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Mô tả lớp học</label>
+                            <textarea name="MoTa" class="form-control" rows="3" maxlength="1000" placeholder="Giới thiệu mục tiêu, nội dung và đối tượng học viên..."></textarea>
+                        </div>
+
+                        @if (Model != null && Model.Count > 0)
+                        {
+                            <div class="col-12">
+                                <label class="form-label fw-semibold d-block">Thẻ chủ đề</label>
+                                <div class="tag-selector-grid">
+                                    @foreach (var tag in Model)
+                                    {
+                                        var inputId = $"create_tag_{tag.MaTag}";
+                                        <input type="checkbox" class="btn-check" name="TagIds" value="@tag.MaTag" id="@inputId" autocomplete="off" />
+                                        <label class="tag-check-label" for="@inputId">@tag.TenTag</label>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="modal-footer border-top">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary fw-semibold px-4">
+                        <i class="bi bi-check2-circle me-1"></i>Tạo lớp học
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

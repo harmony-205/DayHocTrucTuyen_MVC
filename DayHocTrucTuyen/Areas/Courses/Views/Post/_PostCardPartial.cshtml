@@ -1,0 +1,181 @@
+@model PostCardVM
+
+<article id="post-@Model.MaBai" class="feed-post-card @(Model.DaGhim ? "is-pinned" : "")">
+    <!-- Post Header -->
+    <div class="d-flex align-items-start justify-content-between gap-2 mb-3">
+        <div class="d-flex align-items-center gap-3">
+            <a href="/profile/info/@Model.MaTacGia" class="text-decoration-none">
+                <span class="user-avatar-wrap @Model.AvatarFrameTacGia">
+                    <img src="@Model.AvatarTacGia" alt="@Model.HoTenTacGia" width="42" height="42" class="rounded-circle object-fit-cover" />
+                </span>
+            </a>
+            <div>
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <a href="/profile/info/@Model.MaTacGia" class="fw-bold text-dark text-decoration-none">@Model.HoTenTacGia</a>
+                    <span class="badge bg-light text-secondary border">@Model.VaiTroTacGia</span>
+                    @if (Model.DaGhim)
+                    {
+                        <span class="badge bg-warning-subtle text-dark border border-warning-subtle">
+                            <i class="bi bi-pin-angle-fill text-danger me-1"></i>Quan trọng
+                        </span>
+                    }
+                    @if (!Model.TrangThaiMoTuongTac)
+                    {
+                        <span class="badge bg-secondary-subtle text-secondary">
+                            <i class="bi bi-lock-fill me-1"></i>Khóa bình luận
+                        </span>
+                    }
+                </div>
+                <div class="small text-muted">@Model.ThoiGian.ToString("dd/MM/yyyy HH:mm")</div>
+            </div>
+        </div>
+
+        <!-- Post Actions Dropdown -->
+        <div class="dropdown">
+            <button class="btn btn-sm btn-light rounded-circle" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Tùy chọn bài đăng">
+                <i class="bi bi-three-dots"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm border">
+                @if (Model.LaChuLop)
+                {
+                    <li>
+                        <button type="button" class="dropdown-item" data-pin-post="@Model.MaBai">
+                            <i class="bi @(Model.DaGhim ? "bi-pin-angle" : "bi-pin-angle-fill text-danger") me-2"></i>
+                            @(Model.DaGhim ? "Bỏ ghim bài viết" : "Ghim lên Quan trọng")
+                        </button>
+                    </li>
+                }
+                @if (Model.CoQuyenQuanLyBai)
+                {
+                    <li>
+                        <button type="button" class="dropdown-item" data-toggle-post-lock="@Model.MaBai">
+                            <i class="bi @(Model.TrangThaiMoTuongTac ? "bi-lock" : "bi-unlock") me-2"></i>
+                            @(Model.TrangThaiMoTuongTac ? "Khóa bình luận" : "Mở lại bình luận")
+                        </button>
+                    </li>
+                    <li><hr class="dropdown-divider" /></li>
+                    <li>
+                        <button type="button" class="dropdown-item text-danger" data-delete-post="@Model.MaBai">
+                            <i class="bi bi-trash3 me-2"></i>Xóa bài đăng
+                        </button>
+                    </li>
+                }
+                else
+                {
+                    <li>
+                        <button type="button" class="dropdown-item text-danger" data-bs-toggle="modal" data-bs-target="#reportViolationModal" data-report-target="Bài đăng @Model.MaBai (Lớp @Model.MaLop)">
+                            <i class="bi bi-flag me-2"></i>Báo cáo bài viết
+                        </button>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+
+    <!-- Post Content -->
+    <div class="mb-3 text-dark" style="white-space: pre-line; line-height: 1.6;">@Model.NoiDung</div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.DinhKemUrl))
+    {
+        <div class="mb-3">
+            <a href="@Model.DinhKemUrl" class="post-attachment-pill" target="_blank">
+                <i class="bi bi-file-earmark-arrow-down-fill text-danger fs-5"></i>
+                <span class="text-truncate" style="max-width: 340px;">@Model.DinhKemTenHienThi</span>
+                <i class="bi bi-download ms-1 small text-muted"></i>
+            </a>
+        </div>
+    }
+
+    <!-- Reaction & Comment Count Bar -->
+    <div class="d-flex align-items-center justify-content-between pt-2 pb-2 border-top border-bottom mb-3">
+        <button type="button"
+                class="post-action-btn @(Model.DaThich ? "is-liked" : "")"
+                data-like-post="@Model.MaBai"
+                @(Model.TrangThaiMoTuongTac ? "" : "disabled")>
+            <i class="bi @(Model.DaThich ? "bi-heart-fill" : "bi-heart")"></i>
+            <span>Yêu thích</span>
+            <span class="badge rounded-pill bg-light text-dark border ms-1 js-like-count">@Model.SoLuotThich</span>
+        </button>
+
+        <button type="button"
+                class="post-action-btn"
+                data-bs-toggle="collapse"
+                data-bs-target="#comments-box-@Model.MaBai">
+            <i class="bi bi-chat-left-text"></i>
+            <span>@Model.BinhLuans.Count bình luận</span>
+        </button>
+    </div>
+
+    <!-- Comments Thread -->
+    <div class="collapse show" id="comments-box-@Model.MaBai">
+        @if (Model.BinhLuans.Count > 0)
+        {
+            <div class="d-flex flex-column gap-2 mb-3">
+                @foreach (var bl in Model.BinhLuans)
+                {
+                    <div class="d-flex align-items-start gap-2 js-comment-row">
+                        <a href="/profile/info/@bl.MaNd" class="flex-shrink-0 mt-1">
+                            <span class="user-avatar-wrap @bl.AvatarFrameCss">
+                                <img src="@bl.AvatarUrl" alt="@bl.HoTen" width="32" height="32" class="rounded-circle object-fit-cover" />
+                            </span>
+                        </a>
+                        <div class="comment-bubble flex-grow-1 min-w-0">
+                            <div class="d-flex align-items-center justify-content-between gap-2">
+                                <div>
+                                    <a href="/profile/info/@bl.MaNd" class="fw-semibold small text-dark text-decoration-none">@bl.HoTen</a>
+                                    <span class="text-muted ms-2" style="font-size: 0.76rem;">@bl.ThoiGian.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</span>
+                                </div>
+                                @if (bl.CoQuyenXoa)
+                                {
+                                    <button type="button"
+                                            class="btn btn-link btn-sm text-danger p-0 text-decoration-none"
+                                            title="Xóa bình luận"
+                                            data-delete-comment="@bl.MaBai"
+                                            data-comment-user="@bl.MaNd"
+                                            data-comment-ticks="@bl.ThoiGianTicks">
+                                        <i class="bi bi-x-lg"></i>
+                                    </button>
+                                }
+                            </div>
+                            <div class="small text-dark mt-1" style="white-space: pre-line;">@bl.NoiDung</div>
+                            @if (!string.IsNullOrWhiteSpace(bl.DinhKemUrl))
+                            {
+                                <div class="mt-2">
+                                    <a href="@bl.DinhKemUrl" class="post-attachment-pill py-1 px-2 small" target="_blank">
+                                        <i class="bi bi-paperclip text-primary"></i>
+                                        <span class="text-truncate" style="max-width: 240px;">@bl.DinhKemTenHienThi</span>
+                                    </a>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+
+        @if (Model.TrangThaiMoTuongTac)
+        {
+            <form action="/courses/post/createComment" method="post" enctype="multipart/form-data" class="js-comment-form">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="MaBai" value="@Model.MaBai" />
+                <div class="input-group input-group-sm">
+                    <input type="text" name="NoiDung" class="form-control" maxlength="2000" placeholder="Viết bình luận trao đổi..." />
+                    <label class="btn btn-outline-secondary mb-0" title="Đính kèm tệp vào bình luận">
+                        <i class="bi bi-paperclip"></i>
+                        <input type="file" name="DinhKemFile" class="d-none js-comment-file-input" />
+                    </label>
+                    <button type="submit" class="btn btn-primary fw-semibold">
+                        <i class="bi bi-send-fill"></i>
+                    </button>
+                </div>
+                <div class="small text-primary mt-1 d-none js-comment-file-label"></div>
+            </form>
+        }
+        else
+        {
+            <div class="small text-muted text-center py-1">
+                <i class="bi bi-lock me-1"></i>Bài viết này đã khóa chức năng bình luận mới.
+            </div>
+        }
+    </div>
+</article>

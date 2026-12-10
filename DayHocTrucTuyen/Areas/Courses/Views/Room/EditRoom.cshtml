@@ -1,0 +1,129 @@
+@model EditRoomVM
+@{
+    var lop = Model.LopHoc!;
+    var selectedSet = new HashSet<string>(Model.SelectedTagIds ?? new List<string>(), StringComparer.OrdinalIgnoreCase);
+    ViewData["Title"] = "Chỉnh sửa lớp học";
+    ViewData["PageTitle"] = "Chỉnh sửa lớp học";
+}
+
+@section SubHeader {
+    <partial name="Banners/_CourseCoverPartial" model="lop" />
+}
+
+<!-- Bố cục 3 cột chuẩn Màn 18 (3 - 6 - 3) -->
+<div class="row g-3" id="editRoomRoot" data-room-id="@lop.MaLop">
+    <!-- Cột trái 3/12: Quan trọng + Liên kết -->
+    <div class="col-lg-3">
+        <partial name="Sidebars/_PinnedPostsWidget" model="Model.Sidebar!.DanhSachBaiGhim" />
+        <partial name="Sidebars/_QuickLinksWidget" />
+    </div>
+
+    <!-- Cột giữa 6/12: Form Edit Room -->
+    <div class="col-lg-6">
+        <div class="app-card">
+            <div class="widget-heading">
+                <span>Đổi thông tin lớp học</span>
+                <a href="/courses/room/detail/@lop.BiDanh" class="small text-primary text-decoration-none fw-semibold">
+                    <i class="bi bi-arrow-left me-1"></i>Về bảng tin lớp
+                </a>
+            </div>
+
+            <div class="p-3 p-md-4">
+                <form id="formEditRoom" action="/courses/room/editRoom" method="post" enctype="multipart/form-data">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="MaLop" />
+
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small"></div>
+
+                    <!-- Ảnh bìa lớp học -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Ảnh bìa lớp học</label>
+                        <img id="editCoverPreviewImg" src="@lop.LayUrlAnhBia()" alt="@lop.TenLop" class="edit-room-cover-preview mb-2" />
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                            <label class="btn btn-sm btn-outline-primary mb-0">
+                                <i class="bi bi-image me-1"></i>Chọn ảnh bìa mới
+                                <input type="file" asp-for="ImgBiaFile" id="editCoverFileInput" class="d-none" accept=".jpg,.jpeg,.png,.webp,.gif,.svg" />
+                            </label>
+                            <span id="editCoverFileName" class="small text-muted">Chưa có ảnh nào được chọn</span>
+                        </div>
+                        <span asp-validation-for="ImgBiaFile" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Tên lớp -->
+                    <div class="mb-3">
+                        <label asp-for="TenLop" class="form-label fw-semibold">Tên lớp <span class="text-danger">*</span></label>
+                        <input asp-for="TenLop" class="form-control" maxlength="150" required />
+                        <span asp-validation-for="TenLop" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Bí danh & Giá Tiền -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="BiDanh" class="form-label fw-semibold">Bí danh <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <input asp-for="BiDanh" id="editRoomBiDanh" class="form-control" maxlength="50" required />
+                                <button type="button" class="btn btn-outline-secondary" data-gen-alias="#editRoomBiDanh" title="Sinh bí danh ngẫu nhiên xxx-xxx-xxx">
+                                    <i class="bi bi-shuffle"></i>
+                                </button>
+                            </div>
+                            <span asp-validation-for="BiDanh" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="GiaTien" class="form-label fw-semibold">Giá Tiền (VNĐ)</label>
+                            <input asp-for="GiaTien" type="number" min="0" step="1000" class="form-control" id="editRoomGiaTien" />
+                            <span asp-validation-for="GiaTien" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <!-- Mô Tả -->
+                    <div class="mb-3">
+                        <label asp-for="MoTa" class="form-label fw-semibold">Mô Tả</label>
+                        <textarea asp-for="MoTa" rows="4" maxlength="1000" class="form-control" placeholder="Mô tả nội dung khóa học..."></textarea>
+                        <span asp-validation-for="MoTa" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Thẻ (Tag Chips) -->
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold d-block">Thẻ</label>
+                        <div class="tag-selector-grid">
+                            @foreach (var tag in Model.DanhSachTag)
+                            {
+                                var checkId = $"edit_tag_{tag.MaTag}";
+                                var isChecked = selectedSet.Contains(tag.MaTag);
+                                <input type="checkbox"
+                                       class="btn-check"
+                                       name="SelectedTagIds"
+                                       value="@tag.MaTag"
+                                       id="@checkId"
+                                       autocomplete="off"
+                                       @(isChecked ? "checked" : "") />
+                                <label class="tag-check-label" for="@checkId">@tag.TenTag</label>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Nút Hủy & Lưu lại -->
+                    <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+                        <a href="/courses/room/detail/@lop.BiDanh" class="btn btn-light px-4">Hủy</a>
+                        <button type="submit" class="btn btn-primary fw-bold px-4">
+                            <i class="bi bi-floppy-fill me-1"></i>Lưu lại
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cột phải 3/12: Thành viên & Thao tác GV -->
+    <div class="col-lg-3">
+        <partial name="Sidebars/_ClassroomRightSidebar" model="Model.Sidebar!" />
+    </div>
+</div>
+
+<partial name="Modals/_WeeklyStatsModalPartial" model="lop" />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/classroom-feed.js" asp-append-version="true"></script>
+}
