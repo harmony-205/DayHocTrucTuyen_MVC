@@ -1,15 +1,53 @@
 @model LopHoc
+@{
+    var tags = Model.LopThuocTags?.Select(lt => lt.MaTagNavigation?.TenTag).Where(t => !string.IsNullOrWhiteSpace(t)).Distinct().ToList() ?? new List<string?>();
+    bool isGuestBanner = ViewData["CourseCoverIsGuest"] as bool? == true;
+    bool canLeaveBanner = ViewData["CourseCoverCanLeave"] as bool? == true;
+}
 
 <section class="course-cover-banner">
     <img class="course-cover-img" src="@Model.LayUrlAnhBia()" alt="@Model.TenLop" />
     <div class="course-cover-overlay">
-        <div class="container-fluid" style="max-width:1430px">
-            <h3 class="mb-1 text-white">@Model.TenLop</h3>
-            <span class="badge bg-light text-dark">@Model.DinhDangGiaTien()</span>
-            @if (!Model.TrangThai)
-            {
-                <span class="badge bg-danger ms-1">Lớp học đang ngừng hoạt động</span>
-            }
+        <div class="container-fluid d-flex flex-wrap align-items-center justify-content-between gap-3" style="max-width: 1430px;">
+            <div>
+                <h2 class="course-cover-title">@Model.TenLop</h2>
+                <div class="small text-white opacity-90">@Model.HocSinhThuocLops.Count thành viên</div>
+                <div class="small fw-medium" style="color: #38e8ff;">
+                    @(Model.MaNdNavigation?.HoTen ?? "Giáo viên") là giáo viên
+                    @if (!Model.TrangThai)
+                    {
+                        <span class="badge bg-danger ms-2">Ngừng hoạt động</span>
+                    }
+                </div>
+            </div>
+
+            <div class="text-end">
+                @if (tags.Count > 0)
+                {
+                    <div class="d-flex flex-wrap justify-content-end gap-1 mb-2">
+                        @foreach (var tag in tags)
+                        {
+                            <span class="course-cover-tag">@tag</span>
+                        }
+                    </div>
+                }
+
+                @if (isGuestBanner && Model.TrangThai)
+                {
+                    <button type="button"
+                            class="btn btn-pill-coral px-4 py-1 shadow"
+                            onclick="document.getElementById('joinCourseGuestForm')?.requestSubmit();">
+                        <div class="fw-semibold" style="line-height: 1.2;">Tham Gia Ngay</div>
+                        <div style="font-size: 0.7rem; opacity: 0.92;">(@Model.DinhDangGiaTien())</div>
+                    </button>
+                }
+                else if (canLeaveBanner)
+                {
+                    <a href="#" data-leave-room="@Model.MaLop" class="small fw-semibold text-danger bg-white bg-opacity-75 px-3 py-1 rounded-pill d-inline-flex align-items-center gap-1">
+                        <i class="bi bi-box-arrow-right"></i>Rời khỏi lớp
+                    </a>
+                }
+            </div>
         </div>
     </div>
 </section>

@@ -13,7 +13,7 @@
 
 <section class="py-4 bg-white">
     <div class="container">
-        <!-- Thanh tìm kiếm khóa học + Voice Search (Screen 6) -->
+        <!-- Thanh tìm kiếm khóa học + Voice Search (Figma Screen 6) -->
         <form action="/default/courses" method="get" class="public-course-search">
             @if (!string.IsNullOrWhiteSpace(Model.MaTag))
             {
@@ -26,10 +26,10 @@
                    class="form-control"
                    placeholder="Nhập tên lớp..." />
             <div class="search-actions">
-                <button type="button" class="btn btn-sm btn-link text-secondary p-1" data-voice-target="#searchCourseInput" title="Tìm kiếm bằng giọng nói">
-                    <i class="bi bi-mic-fill fs-6"></i>
+                <button type="button" class="search-icon-btn" data-voice-target="#searchCourseInput" title="Tìm kiếm bằng giọng nói">
+                    <i class="bi bi-mic-fill"></i>
                 </button>
-                <button type="submit" class="btn btn-sm btn-success rounded-circle" style="width:32px;height:32px" title="Tìm kiếm">
+                <button type="submit" class="search-icon-btn" title="Tìm kiếm">
                     <i class="bi bi-search"></i>
                 </button>
             </div>
@@ -38,7 +38,8 @@
         <!-- Bộ lọc nhanh theo Tag -->
         <div class="d-flex flex-wrap justify-content-center gap-2 mt-3 mb-4">
             <a href="/default/courses@(!string.IsNullOrWhiteSpace(Model.TuKhoa) ? $"?q={Uri.EscapeDataString(Model.TuKhoa)}" : "")"
-               class="badge rounded-pill px-3 py-2 text-decoration-none @(string.IsNullOrWhiteSpace(Model.MaTag) ? "bg-success text-white" : "bg-light text-dark border")">
+               class="badge rounded-pill px-3 py-2 text-decoration-none @(string.IsNullOrWhiteSpace(Model.MaTag) ? "text-white" : "bg-light text-dark border")"
+               style="@(string.IsNullOrWhiteSpace(Model.MaTag) ? "background: var(--pub-primary);" : "")">
                 Tất cả (@Model.TongSoKhoaHoc)
             </a>
             @foreach (var tag in Model.DanhSachTag.Take(10))
@@ -46,7 +47,8 @@
                 var isSelected = string.Equals(Model.MaTag, tag.MaTag, StringComparison.OrdinalIgnoreCase)
                     || string.Equals(Model.TenTagDangLoc, tag.TenTag, StringComparison.OrdinalIgnoreCase);
                 <a href="/default/courses?tag=@Uri.EscapeDataString(tag.MaTag)@(!string.IsNullOrWhiteSpace(Model.TuKhoa) ? $"&q={Uri.EscapeDataString(Model.TuKhoa)}" : "")"
-                   class="badge rounded-pill px-3 py-2 text-decoration-none @(isSelected ? "bg-success text-white" : "bg-light text-dark border")">
+                   class="badge rounded-pill px-3 py-2 text-decoration-none @(isSelected ? "text-white" : "bg-light text-dark border")"
+                   style="@(isSelected ? "background: var(--pub-primary);" : "")">
                     @tag.TenTag
                 </a>
             }
@@ -70,7 +72,7 @@
             </div>
         }
 
-        <!-- Lưới khóa học -->
+        <!-- Lưới khóa học 3 cột -->
         <div id="coursesGrid" class="row g-4">
             @if (Model.KhoaHoc.Count == 0)
             {
@@ -97,7 +99,7 @@
             <div class="text-center mt-5">
                 <button type="button"
                         id="btnLoadMoreCourses"
-                        class="btn btn-outline-success rounded-pill px-4 fw-semibold"
+                        class="btn btn-public-outline px-4"
                         data-offset="@Model.KhoaHoc.Count"
                         data-limit="@Model.PageSize"
                         data-q="@Model.TuKhoa"
@@ -131,32 +133,31 @@
                     const res = await fetch("/default/courses?" + params.toString());
                     const data = await res.json();
                     (data.items || []).forEach(function (c) {
-                        const tagsHtml = (c.tags || []).slice(0, 2)
-                            .map(t => `<a href="/default/courses?tag=${encodeURIComponent(t)}" class="course-tag-pill">${t}</a>`)
-                            .join("");
-                        const priceCls = c.laMienPhi ? "text-success" : "text-danger";
+                        const tags = c.tags || [];
+                        let tagsHtml = "";
+                        if (tags[0]) tagsHtml += `<a href="/default/courses?tag=${encodeURIComponent(tags[0])}" class="course-tag-pill">${tags[0]}</a>`;
+                        if (tags[1]) tagsHtml += `<a href="/default/courses?tag=${encodeURIComponent(tags[1])}" class="course-tag-pill ms-auto">${tags[1]}</a>`;
+                        const ribbonCls = c.laMienPhi ? "" : "is-paid";
                         const col = document.createElement("div");
                         col.className = "col-md-6 col-lg-4";
                         col.innerHTML = `
                             <div class="public-course-card">
-                                <a href="/courses/room/detail/${c.biDanh}" class="d-block overflow-hidden">
+                                <a href="/courses/room/detail/${c.biDanh}" class="public-course-media">
+                                    <span class="course-corner-ribbon ${ribbonCls}">${c.giaTienFormatted}</span>
                                     <img src="${c.imgBia}" alt="${c.tenLop}" class="public-course-thumb" />
                                 </a>
                                 <div class="public-course-body">
-                                    <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-                                        <div class="d-flex flex-wrap gap-1">${tagsHtml}</div>
-                                        <span class="course-price-text text-nowrap ${priceCls}">${c.giaTienFormatted}</span>
-                                    </div>
-                                    <h5 class="fw-bold mb-2"><a href="/courses/room/detail/${c.biDanh}" class="text-dark">${c.tenLop}</a></h5>
+                                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">${tagsHtml}</div>
+                                    <h5 class="fw-bold mb-2 fs-6"><a href="/courses/room/detail/${c.biDanh}" class="text-dark">${c.tenLop}</a></h5>
                                     <p class="small text-muted mb-3">${c.moTa}</p>
                                     <div class="course-instructor-bar">
                                         <div class="d-flex align-items-center gap-2">
-                                            <img src="${c.avatarGiaoVien}" alt="${c.tenGiaoVien}" width="36" height="36" class="rounded-circle object-fit-cover" />
-                                            <span class="small fw-semibold text-dark">${c.tenGiaoVien}</span>
+                                            <img src="${c.avatarGiaoVien}" alt="${c.tenGiaoVien}" width="32" height="32" class="rounded-circle object-fit-cover border" />
+                                            <span class="course-instructor-name">${c.tenGiaoVien}</span>
                                         </div>
                                         <div class="small text-muted d-flex align-items-center gap-3">
-                                            <span><i class="bi bi-people me-1"></i>${c.soThanhVien}</span>
-                                            <span><i class="bi bi-eye me-1"></i>${c.soLuotTruyCap}</span>
+                                            <span><i class="bi bi-person me-1"></i>${c.soThanhVien}</span>
+                                            <span><i class="bi bi-heart me-1"></i>${c.soLuotTruyCap}</span>
                                         </div>
                                     </div>
                                 </div>

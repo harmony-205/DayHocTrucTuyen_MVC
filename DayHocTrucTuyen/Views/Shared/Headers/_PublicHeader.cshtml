@@ -11,41 +11,44 @@
 
 <header class="public-header">
     <div class="container d-flex align-items-center justify-content-between">
-        <a href="/" class="public-brand">
-            <img src="~/images/logo.svg" alt="Logo" width="40" height="40" />
-            <span>Dạy Học Trực Tuyến</span>
+        <a href="/" class="public-brand" title="Dạy Học Trực Tuyến">
+            <img src="~/images/logo.svg" alt="Logo Dạy Học Trực Tuyến" width="36" height="36" />
         </a>
 
-        <nav class="d-none d-lg-block">
-            <ul class="public-nav-list">
-                <li><a class="public-nav-link @(Active("index") ? "active" : "")" href="/">Trang chủ</a></li>
-                <li><a class="public-nav-link @(Active("about") ? "active" : "")" href="/default/about">Thông tin</a></li>
-                <li><a class="public-nav-link @(Active("courses") ? "active" : "")" href="/default/courses">Khóa học</a></li>
-                <li><a class="public-nav-link @(Active("events") ? "active" : "")" href="/default/events">Sự kiện</a></li>
-                <li><a class="public-nav-link @(Active("contact") ? "active" : "")" href="/default/contact">Liên hệ</a></li>
-            </ul>
-        </nav>
-
-        @if (isAuth)
-        {
-            <div class="dropdown">
-                <a href="#" class="btn-public-cta" data-bs-toggle="dropdown" aria-expanded="false">Xin chào, @ten</a>
-                <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
-                    <li><a class="dropdown-item" href="/courses/room">Danh sách lớp học</a></li>
-                    <li><a class="dropdown-item" href="/user/manage/Index">Trung tâm cá nhân</a></li>
-                    <li><a class="dropdown-item" href="/profile/info/@maNd">Hồ sơ của tôi</a></li>
-                    @if (isAdmin)
-                    {
-                        <li><a class="dropdown-item text-danger" href="/admin/user/List">Trang quản lý</a></li>
-                    }
-                    <li><hr class="dropdown-divider" /></li>
-                    <li><a class="dropdown-item" href="/account/LogOut">Đăng xuất</a></li>
+        <div class="d-flex align-items-center gap-3 ms-auto">
+            <nav class="d-none d-lg-block">
+                <ul class="public-nav-list">
+                    <li><a class="public-nav-link @(Active("index") ? "active" : "")" href="/">Trang chủ</a></li>
+                    <li><a class="public-nav-link @(Active("about") ? "active" : "")" href="/default/about">Thông tin</a></li>
+                    <li><a class="public-nav-link @(Active("courses") ? "active" : "")" href="/default/courses">Khóa học</a></li>
+                    <li><a class="public-nav-link @(Active("events") ? "active" : "")" href="/default/events">Sự kiện</a></li>
+                    <li><a class="public-nav-link @(Active("contact") ? "active" : "")" href="/default/contact">Liên hệ</a></li>
                 </ul>
-            </div>
-        }
-        else
-        {
-            <a href="/account/getLogin" class="btn-public-cta">Đăng nhập</a>
-        }
+            </nav>
+
+            @if (isAuth)
+            {
+                <div class="dropdown">
+                    <a href="#" class="public-user-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                        Xin chào, @ten
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+                        <li><a class="dropdown-item" href="/courses/room"><i class="bi bi-journal-bookmark me-2 text-primary"></i>Danh sách lớp học</a></li>
+                        <li><a class="dropdown-item" href="/user/manage/Index"><i class="bi bi-wallet2 me-2 text-success"></i>Trung tâm cá nhân</a></li>
+                        <li><a class="dropdown-item" href="/profile/info/@maNd"><i class="bi bi-person-circle me-2 text-info"></i>Hồ sơ của tôi</a></li>
+                        @if (isAdmin)
+                        {
+                            <li><a class="dropdown-item text-danger" href="/admin/user/List"><i class="bi bi-shield-lock me-2"></i>Trang quản lý</a></li>
+                        }
+                        <li><hr class="dropdown-divider" /></li>
+                        <li><a class="dropdown-item" href="/account/LogOut"><i class="bi bi-box-arrow-right me-2"></i>Đăng xuất</a></li>
+                    </ul>
+                </div>
+            }
+            else
+            {
+                <a href="/account/getLogin" class="btn-public-cta">Đăng nhập</a>
+            }
+        </div>
     </div>
 </header>

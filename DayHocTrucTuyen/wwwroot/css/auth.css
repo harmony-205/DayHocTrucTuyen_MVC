@@ -1,118 +1,195 @@
-/* Auth Layout Styles — Screens 1, 2, 3 (1440x900) */
+/* Auth Layout Styles — Figma Screens 1, 2, 3 (Bright Pastel Sky + Teal #47B5C9 Card) */
 .auth-page-wrapper {
     min-height: 100vh;
     position: relative;
-    background: linear-gradient(135deg, rgba(26, 37, 54, 0.88) 0%, rgba(44, 62, 80, 0.84) 55%, rgba(250, 99, 66, 0.72) 100%),
-                url('/images/default-cover.svg') center/cover no-repeat;
+    background: url('/images/auth-bg.svg') center/cover no-repeat,
+                linear-gradient(135deg, #c9dcfa 0%, #eef6ff 55%, #d2e8ff 100%);
     display: flex;
-    align-items: center;
-    padding: 40px 0;
-    color: #ffffff;
+    align-items: flex-start;
+    padding: 0 0 48px;
+    color: #333a4a;
+}
+
+.auth-page-wrapper .container {
+    max-width: 1180px;
 }
 
 .auth-intro-panel {
-    padding-right: 24px;
+    padding-top: 150px;
+    padding-right: 32px;
 }
 
 .auth-brand-logo {
-    width: 60px;
-    height: 60px;
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.14);
-    backdrop-filter: blur(6px);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 28px;
+    margin-bottom: 34px;
+    transition: transform 0.2s ease;
+}
+
+.auth-brand-logo:hover {
+    transform: scale(1.05);
 }
 
 .auth-intro-panel h1 {
-    font-size: 2.15rem;
-    font-weight: 700;
+    font-size: 2.35rem;
+    font-weight: 300;
     line-height: 1.25;
-    margin-bottom: 16px;
-    color: #ffffff;
+    margin-bottom: 14px;
+    color: #2f3645;
+    letter-spacing: -0.01em;
 }
 
 .auth-intro-panel p.lead-desc {
-    font-size: 1.02rem;
-    color: rgba(255, 255, 255, 0.88);
-    max-width: 550px;
-    margin-bottom: 36px;
+    font-size: 0.98rem;
+    color: #5b6375;
+    max-width: 480px;
+    margin-bottom: 42px;
+    line-height: 1.65;
 }
 
 .auth-stat-box {
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 12px;
-    padding: 18px 20px;
-    backdrop-filter: blur(6px);
+    background: transparent;
+    padding: 6px 0;
 }
 
 .auth-stat-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    background: rgba(250, 99, 66, 0.9);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #fa6342;
     color: #ffffff;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     margin-bottom: 10px;
+    box-shadow: 0 4px 12px rgba(250, 99, 66, 0.3);
 }
 
 .auth-stat-box h6 {
-    font-size: 0.9rem;
-    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #333a4a;
     margin-bottom: 4px;
 }
 
 .auth-stat-number {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: #6b7280;
 }
 
-/* Right Auth Card (445px width in Figma) */
+/* Right Auth Card — Figma Teal Panel (#47B5C9), anchored flush to top */
 .auth-card {
-    background: #ffffff;
-    color: var(--app-heading);
-    border-radius: 12px;
-    padding: 32px 28px;
+    background: #47b5c9;
+    color: #ffffff;
+    border-radius: 0 0 6px 6px;
+    padding: 36px 32px 34px;
     max-width: 445px;
     margin-left: auto;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+    box-shadow: 0 18px 42px rgba(15, 23, 42, 0.14);
 }
 
 .auth-card-header {
     text-align: center;
-    margin-bottom: 22px;
+    margin-bottom: 24px;
 }
 
 .auth-card-header h2 {
-    font-size: 1.6rem;
+    font-size: 1.32rem;
     font-weight: 700;
-    color: var(--app-heading);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #ffffff;
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 8px;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    width: 100%;
+    justify-content: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
 }
 
 .auth-card-header p {
-    font-size: 0.9rem;
-    color: var(--app-muted);
+    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.92);
     margin-bottom: 0;
+}
+
+/* Pill White Inputs inside Teal Card (matching Figma) */
+.auth-card .auth-pill-input {
+    height: 46px;
+    border-radius: 50px;
+    border: none;
+    background: #ffffff;
+    color: #334155;
+    padding: 10px 22px;
+    font-size: 0.92rem;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
+.auth-card .auth-pill-input::placeholder {
+    color: #94a3b8;
+}
+
+.auth-card .auth-pill-input:focus {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.45);
+}
+
+.auth-card .form-check-label {
+    color: #ffffff;
+}
+
+.auth-card .form-check-input {
+    border-color: rgba(255, 255, 255, 0.8);
+}
+
+.auth-card .auth-field-error {
+    display: block;
+    color: #fef08a;
+    font-size: 0.78rem;
+    padding-left: 16px;
+    margin-top: 4px;
+}
+
+.auth-card .auth-link-white {
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.auth-card .auth-link-white:hover {
+    color: #e0f2fe;
+    text-decoration: underline;
+}
+
+/* Indigo-Purple Pill Submit Button (#665DF5 from Figma) */
+.btn-auth-primary {
+    background: #665df5;
+    border: none;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.92rem;
+    padding: 9px 28px;
+    border-radius: 50px;
+    box-shadow: 0 4px 14px rgba(102, 93, 245, 0.35);
+    transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.btn-auth-primary:hover {
+    background: #554ce0;
+    color: #ffffff;
+    transform: translateY(-1px);
 }
 
 .auth-divider {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin: 20px 0 14px;
-    color: var(--app-muted);
-    font-size: 0.85rem;
+    margin: 22px 0 14px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.82rem;
 }
 
 .auth-divider::before,
@@ -120,27 +197,29 @@
     content: "";
     flex: 1;
     height: 1px;
-    background: #e2e8f0;
+    background: rgba(255, 255, 255, 0.45);
 }
 
 .social-login-group {
     display: flex;
     justify-content: center;
-    gap: 14px;
+    gap: 16px;
     margin-bottom: 18px;
 }
 
 .social-login-btn {
-    width: 44px;
-    height: 44px;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
     border: none;
     color: #ffffff;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.15rem;
+    font-size: 1.05rem;
+    font-weight: 700;
     transition: transform 0.2s ease, opacity 0.2s ease;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
 }
 
 .social-login-btn.google {
@@ -148,26 +227,23 @@
 }
 
 .social-login-btn.facebook {
-    background: #1877f2;
+    background: #3b5998;
 }
 
 .social-login-btn:hover {
     transform: translateY(-2px);
-    opacity: 0.92;
+    opacity: 0.94;
     color: #ffffff;
 }
 
-.btn-auth-primary {
-    background: var(--app-primary);
-    border-color: var(--app-primary);
-    color: #ffffff;
-    font-weight: 600;
-    padding: 9px 24px;
-    border-radius: 6px;
-}
+@media (max-width: 991.98px) {
+    .auth-intro-panel {
+        padding-top: 36px;
+        padding-right: 0;
+    }
 
-.btn-auth-primary:hover {
-    background: var(--app-primary-hover);
-    border-color: var(--app-primary-hover);
-    color: #ffffff;
+    .auth-card {
+        border-radius: 10px;
+        margin: 0 auto;
+    }
 }

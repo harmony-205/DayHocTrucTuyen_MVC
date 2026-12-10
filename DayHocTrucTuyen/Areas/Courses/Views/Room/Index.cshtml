@@ -33,52 +33,55 @@
 <div class="row g-4">
     <!-- Cột trái 9/12: Tìm kiếm + Lớp của bạn + Lớp bạn đã tham gia -->
     <div class="col-lg-9">
-        <!-- 1. Khối tìm kiếm lớp học -->
-        <div class="app-card p-3 p-md-4">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-                <h6 class="fw-bold mb-0"><i class="bi bi-search text-primary me-2"></i>Tìm kiếm lớp học</h6>
-                @if (!string.IsNullOrWhiteSpace(Model.TuKhoa))
-                {
-                    <a href="/courses/room" class="small text-decoration-none">
-                        <i class="bi bi-x-circle me-1"></i>Xóa bộ lọc "@Model.TuKhoa"
-                    </a>
-                }
-            </div>
-            <form action="/courses/room" method="get" class="d-flex gap-2">
-                <div class="input-group">
+        <!-- 1. Khối tìm kiếm lớp học (Figma Màn 15: tiêu đề trái + thanh tìm kiếm phải) -->
+        <div class="app-card p-3 px-4">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                <div class="d-flex align-items-center gap-2">
+                    <span style="width:3px;height:18px;background:var(--app-primary);display:inline-block;border-radius:2px;"></span>
+                    <h6 class="fw-bold mb-0">Tìm kiếm lớp học</h6>
+                    @if (!string.IsNullOrWhiteSpace(Model.TuKhoa))
+                    {
+                        <a href="/courses/room" class="small text-danger text-decoration-none ms-2">
+                            <i class="bi bi-x-circle me-1"></i>Xóa "@Model.TuKhoa"
+                        </a>
+                    }
+                </div>
+                <form action="/courses/room" method="get" class="classroom-search-pill">
                     <input type="text"
                            id="classroomSearchInput"
                            name="q"
                            value="@Model.TuKhoa"
                            class="form-control"
                            placeholder="Nhập tên lớp..." />
-                    <button type="button"
-                            class="btn btn-outline-secondary"
-                            data-voice-target="#classroomSearchInput"
-                            title="Tìm kiếm bằng giọng nói">
-                        <i class="bi bi-mic-fill"></i>
-                    </button>
-                    <button type="submit" class="btn btn-primary fw-semibold px-4">
-                        <i class="bi bi-search me-1"></i>Tìm
-                    </button>
-                </div>
-            </form>
+                    <div class="search-inline-btns">
+                        <button type="button"
+                                class="btn btn-sm btn-link text-secondary p-1"
+                                data-voice-target="#classroomSearchInput"
+                                title="Tìm kiếm bằng giọng nói">
+                            <i class="bi bi-mic-fill"></i>
+                        </button>
+                        <button type="submit" class="btn btn-sm btn-link text-dark p-1" title="Tìm kiếm">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
         </div>
 
-        <!-- 2. Khu vực "Lớp của bạn" (dành cho Giáo viên / Admin có quyền courses.create hoặc có lớp sở hữu) -->
+        <!-- 2. Khu vực "Lớp của bạn" (Figma Màn 15: nút cam bo tròn + Thêm lớp học) -->
         @if (Model.CoQuyenTaoLop || Model.TongLopCuaBan > 0)
         {
-            <div class="app-card p-3 p-md-4">
-                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 pb-2 border-bottom">
+            <div class="app-card">
+                <div class="widget-heading">
                     <div>
-                        <h5 class="fw-bold mb-0">Lớp của bạn</h5>
-                        <span class="small text-muted">Hiện có @Model.TongLopCuaBan lớp do bạn phụ trách giảng dạy</span>
+                        <span>Lớp của bạn</span>
+                        <span class="small text-muted fw-normal ms-2">(@Model.TongLopCuaBan lớp)</span>
                     </div>
 
                     @if (Model.CoQuyenTaoLop)
                     {
                         <button type="button"
-                                class="btn btn-primary fw-semibold"
+                                class="btn btn-pill-coral btn-sm py-1 px-3"
                                 data-bs-toggle="modal"
                                 data-bs-target="#createRoomModal">
                             <i class="bi bi-plus-lg me-1"></i>Thêm lớp học
@@ -86,6 +89,7 @@
                     }
                 </div>
 
+                <div class="p-3 p-md-4">
                 @if (Model.LopCuaBan.Count == 0)
                 {
                     <div class="text-center py-4 text-muted">
@@ -93,7 +97,7 @@
                         <p class="mb-2">Bạn chưa tạo lớp học nào.</p>
                         @if (Model.CoQuyenTaoLop)
                         {
-                            <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#createRoomModal">
+                            <button type="button" class="btn btn-sm btn-pill-coral" data-bs-toggle="modal" data-bs-target="#createRoomModal">
                                 Tạo lớp học đầu tiên ngay
                             </button>
                         }
@@ -110,33 +114,37 @@
                     {
                         <div class="text-center mt-3">
                             <a href="/courses/room?q=@Uri.EscapeDataString(Model.TuKhoa ?? "")&ownLimit=@nextOwnLimit&joinedLimit=@Math.Max(4, Model.LopDaThamGia.Count)"
-                               class="btn btn-outline-secondary btn-sm px-4 fw-semibold">
-                                <i class="bi bi-arrow-clockwise me-1"></i>Load More
+                               class="btn btn-light rounded-circle shadow-sm border"
+                               style="width: 42px; height: 42px; line-height: 28px;"
+                               title="Xem thêm lớp của bạn">
+                                <i class="bi bi-arrow-clockwise"></i>
                             </a>
                         </div>
                     }
                 }
+                </div>
             </div>
         }
 
         <!-- 3. Khu vực "Lớp bạn đã tham gia" -->
-        <div class="app-card p-3 p-md-4">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 pb-2 border-bottom">
+        <div class="app-card">
+            <div class="widget-heading">
                 <div>
-                    <h5 class="fw-bold mb-0">Lớp bạn đã tham gia</h5>
-                    <span class="small text-muted">Đã ghi danh @Model.TongLopDaThamGia lớp học trực tuyến</span>
+                    <span>Lớp bạn đã tham gia</span>
+                    <span class="small text-muted fw-normal ms-2">(@Model.TongLopDaThamGia lớp)</span>
                 </div>
-                <a href="/default/courses" class="btn btn-sm btn-outline-primary fw-semibold">
-                    <i class="bi bi-compass me-1"></i>Khám phá thêm khóa học
+                <a href="/default/courses" class="small fw-semibold text-decoration-none" style="color: var(--app-primary);">
+                    Khám phá thêm <i class="bi bi-arrow-right"></i>
                 </a>
             </div>
 
+            <div class="p-3 p-md-4">
             @if (Model.LopDaThamGia.Count == 0)
             {
                 <div class="text-center py-4 text-muted">
                     <i class="bi bi-journal-x fs-1 d-block mb-2 text-secondary"></i>
                     <p class="mb-2">Bạn chưa tham gia lớp học nào phù hợp.</p>
-                    <a href="/default/courses" class="btn btn-sm btn-primary">Tìm lớp học phổ biến</a>
+                    <a href="/default/courses" class="btn btn-sm btn-pill-coral">Tìm lớp học phổ biến</a>
                 </div>
             }
             else
@@ -150,12 +158,15 @@
                 {
                     <div class="text-center mt-3">
                         <a href="/courses/room?q=@Uri.EscapeDataString(Model.TuKhoa ?? "")&ownLimit=@Math.Max(4, Model.LopCuaBan.Count)&joinedLimit=@nextJoinedLimit"
-                           class="btn btn-outline-secondary btn-sm px-4 fw-semibold">
-                            <i class="bi bi-arrow-clockwise me-1"></i>Load More
+                           class="btn btn-light rounded-circle shadow-sm border"
+                           style="width: 42px; height: 42px; line-height: 28px;"
+                           title="Xem thêm lớp đã tham gia">
+                            <i class="bi bi-arrow-clockwise"></i>
                         </a>
                     </div>
                 }
             }
+            </div>
         </div>
     </div>
 

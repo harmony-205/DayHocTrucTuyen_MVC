@@ -3,43 +3,44 @@
 @if (Model != null && Model.Count > 0)
 {
     <section class="suggested-carousel-section">
-        <div class="app-card p-3 p-md-4 mb-0">
-            <div class="d-flex align-items-center justify-content-between mb-3">
-                <h5 class="fw-bold mb-0"><i class="bi bi-stars text-warning me-2"></i>Dành cho bạn</h5>
-                <a href="/default/courses" class="small fw-semibold text-primary text-decoration-none">Xem tất cả <i class="bi bi-arrow-right"></i></a>
+        <div class="app-card mb-0">
+            <div class="widget-heading">
+                <span>Dành cho bạn</span>
+                <a href="/default/courses" class="small fw-semibold text-decoration-none" style="color: var(--app-primary);">Xem tất cả</a>
             </div>
 
-            <div class="suggested-carousel-track">
-                @foreach (var item in Model)
-                {
-                    <div class="suggested-course-card">
-                        <a href="/courses/room/detail/@item.BiDanh" class="d-block">
-                            <img src="@item.ImgBia" alt="@item.TenLop" class="suggested-course-thumb" />
-                        </a>
-                        <div class="p-3 d-flex flex-column flex-grow-1 justify-content-between">
-                            <div>
-                                <div class="d-flex flex-wrap gap-1 mb-2">
-                                    @foreach (var tag in item.Tags)
-                                    {
-                                        <span class="classroom-tag-chip">@tag</span>
-                                    }
+            <div class="p-3">
+                <div class="suggested-carousel-track">
+                    @foreach (var item in Model)
+                    {
+                        <div class="suggested-course-card">
+                            <a href="/courses/room/detail/@item.BiDanh" class="suggested-course-media">
+                                <img src="@item.ImgBia" alt="@item.TenLop" class="suggested-course-thumb" />
+                                <div class="suggested-course-overlay">
+                                    <span class="suggested-course-overlay-title">@item.TenLop</span>
                                 </div>
-                                <h6 class="fw-bold mb-1 text-truncate" title="@item.TenLop">
-                                    <a href="/courses/room/detail/@item.BiDanh" class="text-dark text-decoration-none">@item.TenLop</a>
-                                </h6>
-                                <div class="d-flex align-items-center gap-2 small text-muted mb-2">
-                                    <img src="@item.AvatarGiaoVien" alt="@item.TenGiaoVienNgan" width="22" height="22" class="rounded-circle object-fit-cover" />
-                                    <span>@item.TenGiaoVienNgan là giáo viên</span>
+                                @if (item.Tags.Count > 0)
+                                {
+                                    <div class="suggested-course-overlay-tags">
+                                        @foreach (var tag in item.Tags.Take(2))
+                                        {
+                                            <span class="suggested-overlay-tag">@tag</span>
+                                        }
+                                    </div>
+                                }
+                            </a>
+                            <div class="p-3 text-center">
+                                <div class="small mb-2">
+                                    <strong style="color: var(--app-primary); text-decoration: underline;">@item.TenGiaoVienNgan</strong>
+                                    <span class="text-muted"> Là Giáo Viên</span>
                                 </div>
-                            </div>
-
-                            <div class="d-flex align-items-center justify-content-between pt-2 border-top mt-2">
-                                <span class="small fw-bold @(item.LaMienPhi ? "text-success" : "text-danger")">@item.GiaTienFormatted</span>
-                                <a href="/courses/room/detail/@item.BiDanh" class="btn btn-sm btn-primary py-1 px-2">Tham gia lớp</a>
+                                <a href="/courses/room/detail/@item.BiDanh" class="btn btn-cyan-app btn-sm rounded-pill px-3 py-1">
+                                    <i class="bi bi-plus-lg me-1"></i>Tham gia lớp
+                                </a>
                             </div>
                         </div>
-                    </div>
-                }
+                    }
+                </div>
             </div>
         </div>
     </section>

@@ -18,27 +18,24 @@
         <div id="giftAlertBox" class="d-none mb-4"></div>
 
         <div class="row g-4">
-            <!-- Event Card 1: Quà tặng chào mừng thành viên mới -->
+            <!-- Event Card 1: Quà tặng chào mừng thành viên mới (Figma Screen 7 overlapping white card) -->
             <div class="col-lg-6">
-                <div class="card border-0 shadow-sm h-100 overflow-hidden rounded-3">
-                    <div class="position-relative" style="height: 240px; background: linear-gradient(135deg, #fa6342 0%, #f59e0b 100%);">
-                        <div class="h-100 d-flex flex-column align-items-center justify-content-center text-white p-4 text-center">
-                            <i class="bi bi-gift-fill display-2 mb-2"></i>
-                            <span class="badge bg-white text-danger fw-bold px-3 py-2 rounded-pill">100.000 VNĐ – 200.000 VNĐ</span>
-                        </div>
+                <div class="event-figma-card">
+                    <div class="event-figma-media">
+                        <img src="~/images/default-cover.svg" alt="Quà tặng chào mừng thành viên mới" />
                     </div>
-                    <div class="card-body p-4 d-flex flex-column text-center">
-                        <h4 class="fw-bold mb-2">Quà tặng chào mừng thành viên mới</h4>
+                    <div class="event-figma-body">
+                        <h4 class="fw-bold mb-2 fs-5" style="color: var(--pub-heading);">Quà tặng chào mừng thành viên mới</h4>
                         <p class="fst-italic text-muted small mb-3">Dành cho tất cả thành viên mới tham gia hệ thống</p>
-                        <p class="text-secondary mb-4">
-                            Nhận ngay phần thưởng ngẫu nhiên từ <strong>100.000 VNĐ đến 200.000 VNĐ</strong> vào ví tài khoản
+                        <p class="text-secondary small text-start mb-4" style="line-height: 1.65;">
+                            Nhận ngay phần thưởng ngẫu nhiên từ 100.000 VNĐ đến 200.000 VNĐ vào ví tài khoản
                             khi bạn tham gia và kích hoạt tài khoản lần đầu tiên trên hệ thống.
                         </p>
                         <div class="mt-auto">
                             @if (!Model.DaDangNhap)
                             {
-                                <a href="/account/getLogin?returnUrl=/default/events" class="btn btn-success rounded-pill px-4 fw-semibold">
-                                    <i class="bi bi-box-arrow-in-right me-1"></i>Đăng nhập để nhận thưởng
+                                <a href="/account/getLogin?returnUrl=/default/events" class="btn btn-public-cta px-4">
+                                    Đăng nhập để nhận thưởng
                                 </a>
                             }
                             else if (Model.DaNhanQuaChaoMung)
@@ -49,8 +46,8 @@
                             }
                             else
                             {
-                                <button type="button" id="btnClaimWelcomeGift" class="btn btn-success rounded-pill px-4 fw-semibold">
-                                    <i class="bi bi-gift me-1"></i>Nhận thưởng ngay
+                                <button type="button" id="btnClaimWelcomeGift" class="btn btn-public-cta px-4">
+                                    Nhận thưởng ngay
                                 </button>
                             }
                         </div>
@@ -60,23 +57,20 @@
 
             <!-- Event Card 2: Khám phá các khóa học mới -->
             <div class="col-lg-6">
-                <div class="card border-0 shadow-sm h-100 overflow-hidden rounded-3">
-                    <div class="position-relative" style="height: 240px; background: linear-gradient(135deg, #2eb872 0%, #0ea5e9 100%);">
-                        <div class="h-100 d-flex flex-column align-items-center justify-content-center text-white p-4 text-center">
-                            <i class="bi bi-mortarboard-fill display-2 mb-2"></i>
-                            <span class="badge bg-white text-success fw-bold px-3 py-2 rounded-pill">Học tập mọi lúc mọi nơi</span>
-                        </div>
+                <div class="event-figma-card">
+                    <div class="event-figma-media">
+                        <img src="~/images/default-course.svg" alt="Khám phá các khóa học mới" />
                     </div>
-                    <div class="card-body p-4 d-flex flex-column text-center">
-                        <h4 class="fw-bold mb-2">Khám phá các khóa học mới</h4>
+                    <div class="event-figma-body">
+                        <h4 class="fw-bold mb-2 fs-5" style="color: var(--pub-heading);">Khám phá các khóa học mới</h4>
                         <p class="fst-italic text-muted small mb-3">Học tập không giới hạn mỗi ngày</p>
-                        <p class="text-secondary mb-4">
+                        <p class="text-secondary small text-start mb-4" style="line-height: 1.65;">
                             Hàng trăm lớp học tương tác trực tuyến với đa dạng chủ đề từ lập trình, thiết kế, ngoại ngữ
                             đến kỹ năng mềm cùng các giảng viên tận tâm.
                         </p>
                         <div class="mt-auto">
-                            <a href="/default/courses" class="btn btn-outline-success rounded-pill px-4 fw-semibold">
-                                <i class="bi bi-collection-play me-1"></i>Xem danh sách lớp
+                            <a href="/default/courses" class="btn btn-public-outline px-4">
+                                Xem danh sách lớp
                             </a>
                         </div>
                     </div>

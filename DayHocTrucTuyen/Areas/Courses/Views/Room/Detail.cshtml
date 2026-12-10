@@ -4,6 +4,7 @@
     var user = Model.NguoiDungHienTai;
     ViewData["Title"] = lop.TenLop;
     ViewData["PageTitle"] = lop.TenLop;
+    ViewData["CourseCoverCanLeave"] = Model.LaHocVien && !Model.LaChuLop;
 }
 
 @section SubHeader {
@@ -68,38 +69,38 @@
         }
         else
         {
-            <!-- Khung Bài đăng mới (New Postbox) -->
+            <!-- Khung Bài đăng mới (Figma Màn 17: New Postbox + nút Cyan toàn chiều rộng) -->
             <div class="app-card mb-3">
-                <div class="widget-heading">Bài đăng mới</div>
+                <div class="widget-heading">Bài Đăng Mới</div>
                 <div class="new-postbox">
-                    <div class="flex-shrink-0">
-                        <span class="user-avatar-wrap @user.LayKhungAvatarCssClass()">
-                            <img src="@user.LayUrlAvatar()" alt="@user.HoTen" width="44" height="44" class="rounded-circle object-fit-cover" />
-                        </span>
-                    </div>
-                    <form id="formCreatePost" action="/courses/post/createPost" method="post" enctype="multipart/form-data" class="flex-grow-1">
+                    <form id="formCreatePost" action="/courses/post/createPost" method="post" enctype="multipart/form-data" class="w-100">
                         @Html.AntiForgeryToken()
                         <input type="hidden" name="MaLop" value="@lop.MaLop" />
-                        <textarea name="NoiDung"
-                                  rows="3"
-                                  maxlength="4000"
-                                  class="form-control mb-2"
-                                  placeholder="@($"{user.Ten} ơi, bạn đang có ý tưởng gì?")"></textarea>
 
-                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
-                            <div class="d-flex align-items-center gap-2 small">
-                                <span class="text-muted fw-semibold">Đính kèm:</span>
-                                <label class="btn btn-sm btn-outline-secondary mb-0">
-                                    <i class="bi bi-paperclip me-1"></i>Chọn tệp (tối đa @Model.GioiHanUploadMb MB)
-                                    <input type="file" name="DinhKemFile" id="newPostAttachmentInput" class="d-none" />
-                                </label>
-                                <span id="newPostAttachmentLabel" class="text-primary fw-semibold text-truncate" style="max-width: 190px;"></span>
-                            </div>
-
-                            <button type="submit" id="btnCreatePost" class="btn btn-primary btn-sm fw-bold px-4">
-                                <i class="bi bi-send-fill me-1"></i>Đăng bài
-                            </button>
+                        <div class="d-flex align-items-start gap-3 mb-3">
+                            <span class="user-avatar-wrap @user.LayKhungAvatarCssClass() flex-shrink-0">
+                                <img src="@user.LayUrlAvatar()" alt="@user.HoTen" width="44" height="44" class="rounded-circle object-fit-cover" />
+                            </span>
+                            <textarea name="NoiDung"
+                                      rows="2"
+                                      maxlength="4000"
+                                      class="form-control border-0 bg-transparent px-1"
+                                      style="resize: none; box-shadow: none;"
+                                      placeholder="@($"{user.Ten} ơi, bạn đang có ý tưởng gì?")"></textarea>
                         </div>
+
+                        <div class="d-flex flex-wrap align-items-center gap-2 small text-muted mb-3">
+                            <span class="fw-semibold">Đính kèm:</span>
+                            <label class="btn btn-sm btn-link text-secondary p-1 mb-0" title="Đính kèm tệp (tối đa @Model.GioiHanUploadMb MB)">
+                                <i class="bi bi-file-earmark-text fs-5"></i>
+                                <input type="file" name="DinhKemFile" id="newPostAttachmentInput" class="d-none" />
+                            </label>
+                            <span id="newPostAttachmentLabel" class="text-primary fw-semibold text-truncate" style="max-width: 240px;"></span>
+                        </div>
+
+                        <button type="submit" id="btnCreatePost" class="btn btn-cyan-app w-100 py-2">
+                            Đăng bài
+                        </button>
                     </form>
                 </div>
             </div>

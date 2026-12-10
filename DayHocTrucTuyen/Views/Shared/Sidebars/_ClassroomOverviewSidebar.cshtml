@@ -21,10 +21,11 @@
         {
             foreach (var tb in Model.HoatDongGanDay)
             {
-                <li>
-                    <a class="widget-nav-link d-block" href="@(tb.LienKet ?? "#")">
-                        <div class="fw-semibold">@tb.TieuDe</div>
-                        <div class="small text-muted">@tb.NoiDung</div>
+                <li class="pb-2 border-bottom">
+                    <a class="widget-nav-link d-block py-1" href="@(tb.LienKet ?? "#")">
+                        <div class="fw-semibold text-dark small">@tb.TieuDe</div>
+                        <div class="small text-muted" style="font-size: 0.74rem;">@tb.ThoiGian.ToLocalTime().ToString("dd/MM/yyyy")</div>
+                        <div class="small fw-medium text-truncate" style="color: var(--app-primary); font-size: 0.8rem;">@tb.NoiDung</div>
                     </a>
                 </li>
             }
