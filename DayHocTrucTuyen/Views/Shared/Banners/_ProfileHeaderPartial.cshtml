@@ -5,7 +5,7 @@
 
 <div class="profile-header-card">
     <div class="profile-cover-box">
-        <img class="cover-img" src="@u.LayUrlAnhBia()" alt="Ảnh bìa" />
+        <img id="profileCoverImg" class="cover-img" src="@u.LayUrlAnhBia()" alt="Ảnh bìa" />
         <div class="profile-cover-actions">
             @if (Model.ShowWalletControls)
             {
@@ -16,20 +16,55 @@
                     <button type="button" class="btn btn-sm btn-light" data-bs-toggle="modal" data-bs-target="#withdrawRequestModal" title="Rút tiền"><i class="bi bi-cash-coin"></i></button>
                 }
             }
+            @if (Model.IsOwnProfile && Model.ShowEditMediaControls)
+            {
+                <button type="button" class="btn btn-sm btn-light fw-semibold shadow-sm" data-bs-toggle="modal" data-bs-target="#changeBgModal" title="Đổi ảnh bìa">
+                    <i class="bi bi-camera-fill me-1"></i>Đổi ảnh bìa
+                </button>
+            }
             @if (!Model.IsOwnProfile)
             {
-                <button type="button" class="btn btn-sm @(Model.DaYeuThich ? "btn-danger" : "btn-light")" data-like-profile="@u.MaNd" title="Yêu thích trang cá nhân"><i class="bi bi-heart-fill"></i></button>
+                <a href="/user/mess?to=@u.MaNd" class="btn btn-sm btn-light fw-semibold shadow-sm" title="Nhắn tin trực tiếp">
+                    <i class="bi bi-chat-dots-fill me-1"></i>Nhắn tin
+                </a>
+                <button type="button"
+                        id="btnLikeProfile"
+                        class="btn btn-sm @(Model.DaYeuThich ? "btn-danger" : "btn-light") fw-semibold shadow-sm"
+                        data-like-profile="@u.MaNd"
+                        data-liked="@(Model.DaYeuThich ? "true" : "false")"
+                        title="@(Model.DaYeuThich ? "Bỏ yêu thích trang cá nhân" : "Yêu thích trang cá nhân")">
+                    <i class="bi @(Model.DaYeuThich ? "bi-heart-fill" : "bi-heart") me-1"></i>
+                    <span class="like-btn-label">@(Model.DaYeuThich ? "Đã yêu thích" : "Yêu thích")</span>
+                </button>
             }
         </div>
     </div>
 
     <div class="profile-summary-bar">
         <div class="profile-identity-block">
-            <span class="user-avatar-wrap @u.LayKhungAvatarCssClass()">
-                <img class="profile-avatar-lg" src="@u.LayUrlAvatar()" alt="@u.HoTen" />
+            <span class="user-avatar-wrap @u.LayKhungAvatarCssClass() position-relative">
+                <img id="profileAvatarImg" class="profile-avatar-lg" src="@u.LayUrlAvatar()" alt="@u.HoTen" />
+                @if (Model.IsOwnProfile && Model.ShowEditMediaControls)
+                {
+                    <button type="button"
+                            class="profile-avatar-edit-btn"
+                            data-bs-toggle="modal"
+                            data-bs-target="#changeAvtModal"
+                            title="Đổi ảnh đại diện">
+                        <i class="bi bi-camera-fill"></i>
+                    </button>
+                }
             </span>
             <div class="pb-2">
-                <div class="fw-bold fs-5 text-dark">@u.HoTen</div>
+                <div class="fw-bold fs-5 text-dark d-flex align-items-center gap-2 flex-wrap">
+                    <span>@u.HoTen</span>
+                    @if (u.DangCoGoiNangCapHieuLuc() && u.TrangThaiNangCap?.MaGoiNavigation != null)
+                    {
+                        <span class="badge rounded-pill @u.TrangThaiNangCap.MaGoiNavigation.LayMauHeaderCss() small">
+                            <i class="bi bi-gem me-1"></i>@u.TrangThaiNangCap.MaGoiNavigation.TenGoi
+                        </span>
+                    }
+                </div>
                 <div class="small text-muted">@Model.TenVaiTro</div>
             </div>
         </div>
@@ -39,6 +74,17 @@
             <div class="text-end">
                 <div class="small text-muted">Số dư ví</div>
                 <div class="fw-bold text-success">@Model.SoDuViFormatted</div>
+            </div>
+        }
+        else if (Model.IsOwnProfile && Model.ShowEditMediaControls)
+        {
+            <div class="d-flex align-items-center gap-2 mt-2 mt-md-0">
+                <a href="/account/Upgrade" class="btn btn-sm btn-outline-warning text-dark fw-semibold">
+                    <i class="bi bi-gem me-1"></i>Nâng cấp tài khoản
+                </a>
+                <a href="/profile/edit" class="btn btn-sm btn-primary-app fw-semibold">
+                    <i class="bi bi-pencil-square me-1"></i>Chỉnh sửa thông tin
+                </a>
             </div>
         }
     </div>

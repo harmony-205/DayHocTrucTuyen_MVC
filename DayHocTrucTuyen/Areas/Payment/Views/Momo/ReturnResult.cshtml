@@ -1,0 +1,53 @@
+@model MomoReturnResultVM
+
+<div class="container py-4" style="max-width: 640px;">
+    <div class="app-card p-4 p-md-5 text-center">
+        <div class="mb-3">
+            @if (Model.Success)
+            {
+                <span class="rounded-circle bg-success-subtle text-success d-inline-flex align-items-center justify-content-center" style="width: 72px; height: 72px; font-size: 2.2rem;">
+                    <i class="bi bi-check-circle-fill"></i>
+                </span>
+            }
+            else
+            {
+                <span class="rounded-circle bg-danger-subtle text-danger d-inline-flex align-items-center justify-content-center" style="width: 72px; height: 72px; font-size: 2.2rem;">
+                    <i class="bi bi-x-circle-fill"></i>
+                </span>
+            }
+        </div>
+
+        <h4 class="fw-bold text-dark mb-2">@(Model.Success ? "Thanh toán thành công!" : "Thanh toán chưa hoàn tất")</h4>
+        <p class="text-muted small mb-4">@Model.Message</p>
+
+        @if (!string.IsNullOrWhiteSpace(Model.OrderId))
+        {
+            <div class="p-3 rounded bg-light border text-start small mb-4">
+                <div class="d-flex justify-content-between mb-1">
+                    <span class="text-muted">Mã đơn hàng:</span>
+                    <strong class="font-monospace">@Model.OrderId</strong>
+                </div>
+                @if (Model.Amount > 0)
+                {
+                    <div class="d-flex justify-content-between mb-1">
+                        <span class="text-muted">Số tiền:</span>
+                        <strong class="text-success">@Model.AmountFormatted</strong>
+                    </div>
+                }
+                <div class="d-flex justify-content-between">
+                    <span class="text-muted">Mã trạng thái MoMo:</span>
+                    <strong>@Model.ResultCode</strong>
+                </div>
+            </div>
+        }
+
+        <div class="d-flex justify-content-center flex-wrap gap-2">
+            <a href="/user/manage/Index" class="btn btn-primary-app px-4 fw-semibold">
+                <i class="bi bi-wallet2 me-1"></i>Về Trung tâm cá nhân & Ví
+            </a>
+            <a href="/account/Upgrade" class="btn btn-outline-secondary px-4 fw-semibold">
+                <i class="bi bi-gem me-1"></i>Xem gói nâng cấp
+            </a>
+        </div>
+    </div>
+</div>

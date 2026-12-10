@@ -1,0 +1,161 @@
+@model ProfileEditVM
+@{
+    Layout = "_AppLayout";
+    var dob = Model.NgaySinh ?? new DateTime(2005, 1, 1);
+    var currentYear = DateTime.Today.Year;
+}
+
+<div class="container py-2" style="max-width: 1120px;">
+    <div class="row g-4">
+        <!-- CỘT TRÁI (4 cột): Thẻ giới thiệu hồ sơ & vai trò (Prototype Màn 13) -->
+        <div class="col-lg-4">
+            <div class="app-card p-4 text-center">
+                <div class="mb-3">
+                    <span class="user-avatar-wrap @Model.AvatarFrameCss">
+                        <img src="@Model.AvatarUrl" alt="@Model.HoTenHienTai" class="profile-avatar-lg" style="width: 128px; height: 128px;" />
+                    </span>
+                </div>
+                <h5 class="fw-bold text-dark mb-1">@Model.HoTenHienTai</h5>
+                <div class="text-muted small mb-3">@Model.TenVaiTro</div>
+                <div class="small text-muted mb-3">
+                    <i class="bi bi-envelope me-1"></i>@Model.Email
+                </div>
+
+                <hr class="my-3" />
+
+                <div class="text-start">
+                    <div class="fw-bold small text-uppercase text-muted mb-2">Giới thiệu</div>
+                    <p class="small text-secondary mb-3">@Model.MoTaVaiTro</p>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <a href="/profile/info/@Model.MaNd" class="btn btn-outline-secondary btn-sm fw-semibold">
+                        <i class="bi bi-arrow-left me-1"></i>Quay lại trang cá nhân
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- CỘT PHẢI (8 cột): Form Frm Update User (Prototype Màn 13) -->
+        <div class="col-lg-8">
+            <div class="app-card">
+                <div class="widget-heading">
+                    <span><i class="bi bi-pencil-square me-2 text-primary"></i>Chỉnh sửa thông tin</span>
+                    <span class="small text-muted fw-normal">UID: @Model.MaNd</span>
+                </div>
+
+                <div class="p-4">
+                    <form id="frmUpdateUser" action="/profile/setUpdate" method="post" novalidate>
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="MaNd" />
+
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger small"></div>
+
+                        <!-- Nhóm 1: Thông tin cá nhân -->
+                        <div class="edit-section-heading">
+                            <i class="bi bi-person-lines-fill"></i>Thông tin cá nhân
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label asp-for="HoLot" class="form-label small fw-semibold">Họ lót</label>
+                                <input asp-for="HoLot" class="form-control" placeholder="Nhập họ lót..." />
+                                <span asp-validation-for="HoLot" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Ten" class="form-label small fw-semibold">Tên <span class="text-danger">*</span></label>
+                                <input asp-for="Ten" class="form-control" placeholder="Nhập tên..." required />
+                                <span asp-validation-for="Ten" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Ngày sinh * theo thiết kế Ngày / Tháng / Năm (Màn 13) -->
+                            <div class="col-md-7">
+                                <label class="form-label small fw-semibold">Ngày sinh <span class="text-danger">*</span></label>
+                                <div class="row g-2">
+                                    <div class="col-4">
+                                        <select id="dobDay" class="form-select" aria-label="Ngày sinh">
+                                            @for (int d = 1; d <= 31; d++)
+                                            {
+                                                <option value="@d" selected="@(dob.Day == d ? "selected" : null)">Ngày @d</option>
+                                            }
+                                        </select>
+                                    </div>
+                                    <div class="col-4">
+                                        <select id="dobMonth" class="form-select" aria-label="Tháng sinh">
+                                            @for (int m = 1; m <= 12; m++)
+                                            {
+                                                <option value="@m" selected="@(dob.Month == m ? "selected" : null)">Tháng @m</option>
+                                            }
+                                        </select>
+                                    </div>
+                                    <div class="col-4">
+                                        <select id="dobYear" class="form-select" aria-label="Năm sinh">
+                                            @for (int y = currentYear; y >= 1950; y--)
+                                            {
+                                                <option value="@y" selected="@(dob.Year == y ? "selected" : null)">Năm @y</option>
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                                <input type="hidden" id="ngaySinhHidden" name="NgaySinh" value="@dob.ToString("yyyy-MM-dd")" />
+                                <span asp-validation-for="NgaySinh" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-5">
+                                <label asp-for="GioiTinh" class="form-label small fw-semibold">Giới tính <span class="text-danger">*</span></label>
+                                <select asp-for="GioiTinh" class="form-select" required>
+                                    <option value="Nam">Nam</option>
+                                    <option value="Nữ">Nữ</option>
+                                    <option value="Khác">Khác</option>
+                                </select>
+                                <span asp-validation-for="GioiTinh" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <!-- Nhóm 2: Thông tin bổ sung -->
+                        <div class="edit-section-heading">
+                            <i class="bi bi-card-text"></i>Thông tin bổ sung
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="Sdt" class="form-label small fw-semibold">SĐT <span class="text-danger">*</span></label>
+                                <input asp-for="Sdt" class="form-control" placeholder="0356568538" required />
+                                <span asp-validation-for="Sdt" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="BiDanh" class="form-label small fw-semibold">Bí danh</label>
+                                <input asp-for="BiDanh" class="form-control" placeholder="@Model.MaNd" />
+                                <div class="form-text">Đường dẫn rút gọn: <code>/profile/info/@(string.IsNullOrWhiteSpace(Model.BiDanh) ? Model.MaNd : Model.BiDanh)</code></div>
+                                <span asp-validation-for="BiDanh" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-12">
+                                <label asp-for="MoTa" class="form-label small fw-semibold">Mô tả</label>
+                                <textarea asp-for="MoTa" class="form-control" rows="4" maxlength="500" placeholder="Nhập mô tả..."></textarea>
+                                <span asp-validation-for="MoTa" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 pt-3 border-top">
+                            <span class="small text-muted"><span class="text-danger">(*)</span> là bắt buộc nhập</span>
+                            <div class="d-flex gap-2">
+                                <a href="/profile/info/@Model.MaNd" class="btn btn-light px-4">Hủy</a>
+                                <button type="submit" class="btn btn-primary-app px-4 fw-semibold">
+                                    <i class="bi bi-check2-circle me-1"></i>Lưu lại
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/profile-page.js" asp-append-version="true"></script>
+}

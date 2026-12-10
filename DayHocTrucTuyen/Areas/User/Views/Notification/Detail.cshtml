@@ -1,0 +1,89 @@
+@model NotificationDetailVM
+@{
+    var banner = new BannerHeaderVM
+    {
+        Title = "Thông báo",
+        Subtitle = "Xem tất cả thông báo của bạn ở đây !"
+    };
+}
+
+@section SubHeader {
+    <partial name="Banners/_SubBannerPurplePartial" model="banner" />
+}
+
+<div class="container py-2" style="max-width: 1240px;">
+    <form id="notiAntiforgeryForm" class="d-none">
+        @Html.AntiForgeryToken()
+    </form>
+
+    <div class="row g-4">
+        <!-- CỘT CHÍNH (9 cột): Danh sách thông báo (Prototype Màn 14) -->
+        <div class="col-lg-9">
+            <div class="app-card">
+                <div class="widget-heading">
+                    <span class="d-flex align-items-center gap-2">
+                        <i class="bi bi-bell-fill text-primary"></i>
+                        <span>Thông báo mới</span>
+                        <span id="notiUnreadCounterPill" class="badge rounded-pill bg-danger @(Model.SoChuaDoc == 0 ? "d-none" : "")">
+                            @Model.SoChuaDoc chưa đọc
+                        </span>
+                    </span>
+                    @if (Model.SoChuaDoc > 0)
+                    {
+                        <button type="button" id="btnMarkAllRead" class="btn btn-sm btn-outline-primary fw-semibold">
+                            <i class="bi bi-check2-all me-1"></i>Đánh dấu tất cả đã đọc
+                        </button>
+                    }
+                </div>
+
+                <div class="list-group list-group-flush" id="notificationList">
+                    @if (Model.DanhSach.Count == 0)
+                    {
+                        <div class="p-5 text-center text-muted">
+                            <i class="bi bi-bell-slash fs-1 d-block mb-2 opacity-50"></i>
+                            <div class="fw-semibold">Bạn chưa có thông báo nào!</div>
+                            <div class="small">Các thông báo bài đăng mới, bài thi, giao dịch ví sẽ hiển thị tại đây.</div>
+                        </div>
+                    }
+                    else
+                    {
+                        @foreach (var item in Model.DanhSach)
+                        {
+                            <a href="@item.LienKet"
+                               class="list-group-item list-group-item-action p-3 d-flex align-items-start gap-3 notification-row @(!item.DaXem ? "bg-primary-subtle bg-opacity-10" : "")"
+                               data-noti-id="@item.MaTb"
+                               data-noti-read="@(item.DaXem ? "true" : "false")">
+                                <span class="rounded-circle d-inline-flex align-items-center justify-content-center flex-shrink-0 @item.BadgeColorClass"
+                                      style="width: 44px; height: 44px; font-size: 1.15rem;">
+                                    <i class="bi @item.IconClass"></i>
+                                </span>
+                                <div class="flex-grow-1 min-w-0">
+                                    <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+                                        <span class="fw-bold text-dark">@item.TieuDe</span>
+                                        <span class="small text-muted flex-shrink-0" title="@item.ThoiGian.ToString("dd/MM/yyyy HH:mm")">
+                                            @item.ThoiGianTuongDoi
+                                        </span>
+                                    </div>
+                                    <div class="small text-secondary">@item.NoiDung</div>
+                                </div>
+                                @if (!item.DaXem)
+                                {
+                                    <span class="noti-unread-dot rounded-circle bg-primary flex-shrink-0 mt-2" style="width: 9px; height: 9px;" title="Chưa đọc"></span>
+                                }
+                            </a>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- CỘT PHẢI (3 cột): Liên kết nhanh (Prototype Màn 14) -->
+        <div class="col-lg-3">
+            <partial name="Sidebars/_QuickLinksWidget" />
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/user-notification.js" asp-append-version="true"></script>
+}

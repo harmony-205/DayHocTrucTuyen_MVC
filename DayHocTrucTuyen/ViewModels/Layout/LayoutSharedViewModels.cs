@@ -37,6 +37,7 @@ public class ProfileHeaderVM
     public string TenVaiTro { get; set; } = "Học sinh";
     public string SoDuViFormatted { get; set; } = "0 VNĐ";
     public bool ShowWalletControls { get; set; }
+    public bool ShowEditMediaControls { get; set; }
     public bool IsOwnProfile { get; set; }
     public bool DaYeuThich { get; set; }
 }

@@ -88,6 +88,30 @@ public partial class DayHocTrucTuyenContext
         return TangMaDinhDang(maxCode, "BC", 6);
     }
 
+    public async Task<string> SinhMaYeuThichMoiAsync()
+    {
+        var maxCode = await ThichTrangs
+            .Where(t => t.MaYt.StartsWith("YT"))
+            .Select(t => t.MaYt)
+            .OrderByDescending(code => code.Length)
+            .ThenByDescending(code => code)
+            .FirstOrDefaultAsync();
+
+        return TangMaDinhDang(maxCode, "YT", 6);
+    }
+
+    public async Task<string> SinhMaXemTrangMoiAsync()
+    {
+        var maxCode = await XemTrangs
+            .Where(x => x.MaXt.StartsWith("XT"))
+            .Select(x => x.MaXt)
+            .OrderByDescending(code => code.Length)
+            .ThenByDescending(code => code)
+            .FirstOrDefaultAsync();
+
+        return TangMaDinhDang(maxCode, "XT", 6);
+    }
+
     public static string TangMaDinhDang(string? maHienTai, string tienTo, int doDaiSo)
     {
         if (string.IsNullOrWhiteSpace(maHienTai) || maHienTai.Length <= tienTo.Length)

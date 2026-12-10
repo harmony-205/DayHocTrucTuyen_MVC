@@ -84,3 +84,32 @@ public class GoogleLoginRequestVM
     public string? IdToken { get; set; }
     public string? ReturnUrl { get; set; }
 }
+
+public class AccountUpgradeVM
+{
+    public string MaNd { get; set; } = string.Empty;
+    public string HoTen { get; set; } = string.Empty;
+    public decimal SoDuVi { get; set; }
+    public string SoDuViFormatted { get; set; } = "0 VNĐ";
+    public bool CoGoiHieuLuc { get; set; }
+    public string? MaGoiHienTai { get; set; }
+    public string? TenGoiHienTai { get; set; }
+    public DateTime? NgayHetHanHienTai { get; set; }
+    public List<UpgradePackageItemVM> DanhSachGoi { get; set; } = new();
+}
+
+public class UpgradePackageItemVM
+{
+    public string MaGoi { get; set; } = string.Empty;
+    public string TenGoi { get; set; } = string.Empty;
+    public string TieuDePhu { get; set; } = string.Empty;
+    public string MoTaNgan { get; set; } = string.Empty;
+    public decimal GiaTien { get; set; }
+    public string GiaTienFormatted { get; set; } = string.Empty;
+    public int HieuLucThang { get; set; }
+    public string HieuLucFormatted { get; set; } = string.Empty;
+    public string MauHeaderCss { get; set; } = "pricing-bg-blue";
+    public bool LaGoiDangDung { get; set; }
+    public bool DuSoDuVi { get; set; }
+    public List<string> DacQuyen { get; set; } = new();
+}

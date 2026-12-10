@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using System.Security.Cryptography;
+using DayHocTrucTuyen.CustomAuthorization;
 using DayHocTrucTuyen.Models;
 using DayHocTrucTuyen.Models.Entities;
 using DayHocTrucTuyen.Services;
@@ -409,5 +410,184 @@ public class AccountController : Controller
         ViewData["ReturnUrl"] = returnUrl;
         ViewData["PageTitle"] = "Không có quyền truy cập (403)";
         return View();
+    }
+
+    // ==================== 4. MÀN 11: NÂNG CẤP TÀI KHOẢN (Vip / SVip / Premium) ====================
+
+    [Authorize]
+    [HttpGet("Upgrade")]
+    public async Task<IActionResult> Upgrade()
+    {
+        var maNd = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrWhiteSpace(maNd))
+            return Challenge();
+
+        var user = await _context.NguoiDungs
+            .AsNoTracking()
+            .Include(u => u.ViNguoiDung)
+            .Include(u => u.TrangThaiNangCap)
+                .ThenInclude(t => t!.MaGoiNavigation)
+            .FirstOrDefaultAsync(u => u.MaNd == maNd);
+
+        if (user == null)
+            return NotFound();
+
+        var packages = await _context.GoiNangCaps
+            .AsNoTracking()
+            .OrderBy(g => g.GiaTien)
+            .ToListAsync();
+
+        var soDu = user.ViNguoiDung?.SoDu ?? 0m;
+        var coGoiHieuLuc = user.DangCoGoiNangCapHieuLuc();
+        var maGoiHienTai = coGoiHieuLuc ? user.TrangThaiNangCap?.MaGoi : null;
+
+        var vm = new AccountUpgradeVM
+        {
+            MaNd = user.MaNd,
+            HoTen = user.HoTen,
+            SoDuVi = soDu,
+            SoDuViFormatted = NguoiDung.DinhDangTienTe(soDu),
+            CoGoiHieuLuc = coGoiHieuLuc,
+            MaGoiHienTai = maGoiHienTai,
+            TenGoiHienTai = coGoiHieuLuc ? user.TrangThaiNangCap?.MaGoiNavigation?.TenGoi : null,
+            NgayHetHanHienTai = coGoiHieuLuc ? user.NgayHetHanGoiNangCap() : null,
+            DanhSachGoi = packages.Select(g =>
+            {
+                var isPremium = g.MaGoi.Equals("PRE", StringComparison.OrdinalIgnoreCase)
+                    || g.MaGoi.Equals("PREMIUM", StringComparison.OrdinalIgnoreCase);
+
+                var features = string.IsNullOrWhiteSpace(g.MoTa)
+                    ? new List<string>()
+                    : g.MoTa.Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList();
+
+                return new UpgradePackageItemVM
+                {
+                    MaGoi = g.MaGoi,
+                    TenGoi = g.TenGoi,
+                    TieuDePhu = g.LayTieuDePhu(),
+                    MoTaNgan = isPremium
+                        ? "Bạn nhận được toàn bộ đặc quyền đối với gói nâng cấp này."
+                        : "Đến với gói nâng cấp này, bạn được mở một số chức năng sau.",
+                    GiaTien = g.GiaTien,
+                    GiaTienFormatted = g.DinhDangGiaTien(),
+                    HieuLucThang = g.HieuLuc,
+                    HieuLucFormatted = g.DinhDangHieuLuc(),
+                    MauHeaderCss = g.LayMauHeaderCss(),
+                    LaGoiDangDung = coGoiHieuLuc && string.Equals(maGoiHienTai, g.MaGoi, StringComparison.OrdinalIgnoreCase),
+                    DuSoDuVi = user.ViNguoiDung?.DuSoDu(g.GiaTien) == true,
+                    DacQuyen = features
+                };
+            }).ToList()
+        };
+
+        ViewData["PageTitle"] = "Nâng cấp tài khoản";
+        return View("Upgrade", vm);
+    }
+
+    [RequirePermission(PermissionCodes.PaymentsUse)]
+    [HttpPost("Upgrade")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> UpgradeWithWallet(string? maGoi)
+    {
+        var maNd = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrWhiteSpace(maNd))
+            return Challenge();
+
+        var isAjax = Request?.Headers != null
+            && (string.Equals(Request.Headers["X-Requested-With"], "XMLHttpRequest", StringComparison.OrdinalIgnoreCase)
+                || Request.Headers.Accept.Any(a => a != null && a.Contains("application/json", StringComparison.OrdinalIgnoreCase)));
+
+        if (string.IsNullOrWhiteSpace(maGoi))
+            return RespondUpgradeResult(isAjax, false, "Vui lòng chọn gói nâng cấp hợp lệ.");
+
+        var normalizedCode = maGoi.Trim().ToUpperInvariant();
+        var goi = await _context.GoiNangCaps
+            .FirstOrDefaultAsync(g => g.MaGoi.ToUpper() == normalizedCode);
+
+        if (goi == null)
+            return RespondUpgradeResult(isAjax, false, "Không tìm thấy gói nâng cấp bạn đã chọn.");
+
+        var user = await _context.NguoiDungs
+            .Include(u => u.ViNguoiDung)
+            .Include(u => u.TrangThaiNangCap)
+            .FirstOrDefaultAsync(u => u.MaNd == maNd);
+
+        if (user == null || !user.TrangThai)
+            return Forbid();
+
+        var vi = user.ViNguoiDung;
+        if (vi == null || !vi.TrangThai)
+            return RespondUpgradeResult(isAjax, false, "Ví điện tử của bạn hiện chưa kích hoạt hoặc đang bị khóa.");
+
+        if (!vi.DuSoDu(goi.GiaTien))
+        {
+            return RespondUpgradeResult(
+                isAjax,
+                false,
+                $"Số dư ví hiện tại ({vi.DinhDangSoDu()}) không đủ để mua gói {goi.TenGoi} ({goi.DinhDangGiaTien()}). Vui lòng nạp thêm tiền vào ví.");
+        }
+
+        var now = DateTime.Now;
+        var lichSu = vi.TruTien(goi.GiaTien, $"Nâng cấp tài khoản với gói: {goi.TenGoi}", now);
+        _context.LichSuGiaoDichs.Add(lichSu);
+
+        if (user.TrangThaiNangCap == null)
+        {
+            _context.TrangThaiNangCaps.Add(new TrangThaiNangCap
+            {
+                MaNd = user.MaNd,
+                MaGoi = goi.MaGoi,
+                NgayDangKy = now
+            });
+        }
+        else
+        {
+            user.TrangThaiNangCap.MaGoi = goi.MaGoi;
+            user.TrangThaiNangCap.NgayDangKy = now;
+        }
+
+        var maTb = await _context.SinhMaThongBaoMoiAsync();
+        _context.ThongBaos.Add(new ThongBao
+        {
+            MaTb = maTb,
+            MaNd = user.MaNd,
+            ThoiGian = now,
+            LoaiTb = "UPGRADE",
+            TieuDe = $"Nâng cấp gói {goi.TenGoi} thành công",
+            NoiDung = $"Tài khoản đã được kích hoạt gói {goi.TenGoi} ({goi.DinhDangHieuLuc()}) với phí {goi.DinhDangGiaTien()}.",
+            TrangThai = false,
+            LienKet = $"/profile/info/{user.MaNd}"
+        });
+
+        await _context.SaveChangesAsync();
+
+        var successMsg = $"Chúc mừng! Bạn đã nâng cấp thành công gói {goi.TenGoi} ({goi.DinhDangHieuLuc()}). Số dư còn lại: {vi.DinhDangSoDu()}.";
+        return RespondUpgradeResult(isAjax, true, successMsg, vi.DinhDangSoDu(), goi.TenGoi, now.AddMonths(goi.HieuLuc).ToString("dd/MM/yyyy"));
+    }
+
+    private IActionResult RespondUpgradeResult(
+        bool isAjax,
+        bool success,
+        string message,
+        string? newBalance = null,
+        string? packageName = null,
+        string? expiryDate = null)
+    {
+        if (isAjax)
+        {
+            return Json(new
+            {
+                success,
+                message,
+                newBalance,
+                packageName,
+                expiryDate
+            });
+        }
+
+        if (TempData != null)
+            TempData[success ? "UpgradeSuccess" : "UpgradeError"] = message;
+
+        return Redirect("/account/Upgrade");
     }
 }

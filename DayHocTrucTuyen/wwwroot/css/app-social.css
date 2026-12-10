@@ -316,6 +316,148 @@ body.app-layout-body {
     margin: 0 auto;
 }
 
+/* Profile Screens (Screens 12 & 13) & Upgrade Screen (Screen 11) */
+.btn-primary-app {
+    background: var(--app-primary);
+    border-color: var(--app-primary);
+    color: #ffffff;
+}
+
+.btn-primary-app:hover {
+    background: var(--app-primary-hover);
+    border-color: var(--app-primary-hover);
+    color: #ffffff;
+}
+
+.profile-avatar-edit-btn {
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    background: var(--app-topbar-bg);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.92rem;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.profile-avatar-edit-btn:hover {
+    background: var(--app-primary);
+    transform: scale(1.06);
+}
+
+.profile-detail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.profile-detail-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--app-border);
+}
+
+.profile-detail-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.profile-detail-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: rgba(250, 99, 66, 0.1);
+    color: var(--app-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1rem;
+}
+
+.profile-detail-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--app-muted);
+    margin-bottom: 2px;
+}
+
+.profile-detail-value {
+    font-size: 0.96rem;
+    font-weight: 500;
+    color: var(--app-heading);
+    word-break: break-word;
+}
+
+.edit-section-heading {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--app-heading);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+    border-bottom: 2px solid var(--app-border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.edit-section-heading i {
+    color: var(--app-primary);
+}
+
+.pricing-card {
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.pricing-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(30, 41, 59, 0.12);
+}
+
+.pricing-card.is-current-plan {
+    border: 2px solid var(--app-primary);
+}
+
+.pricing-price-amount {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--app-heading);
+    line-height: 1.15;
+}
+
+.pricing-feature-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pricing-feature-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.92rem;
+    color: var(--app-text);
+}
+
+.pricing-feature-list li i {
+    color: #22c55e;
+    margin-top: 2px;
+    flex-shrink: 0;
 /* ==================== CLASSROOM & FEED STYLES (SCREENS 15 -> 18) ==================== */
 
 /* Màn 15: Horizontal Classroom Item Card (1010.9 x 144.6) */

@@ -1,0 +1,249 @@
+@model UserManageIndexVM
+@{
+    var u = Model.NguoiDung;
+}
+
+@section SubHeader {
+    <div class="container-fluid px-3 pt-3" style="max-width: 1440px;">
+        <partial name="Banners/_ProfileHeaderPartial" model="Model.Header" />
+    </div>
+}
+
+<div class="container-fluid px-0">
+    @if (TempData["WalletSuccess"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i>@TempData["WalletSuccess"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
+        </div>
+    }
+    @if (TempData["WalletError"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>@TempData["WalletError"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
+        </div>
+    }
+    <div id="manageLiveAlert" class="alert d-none shadow-sm" role="alert"></div>
+
+    <div class="row g-4">
+        <!-- CỘT CHÍNH (9 cột): Biểu đồ thu/chi 12 tháng ECharts & Bảng lịch sử giao dịch (Màn 10) -->
+        <div class="col-lg-9">
+            <!-- 1. Thống kê chi tiết — Biểu đồ đường ECharts 12 tháng -->
+            <div class="app-card">
+                <div class="widget-heading">
+                    <span><i class="bi bi-graph-up-arrow me-2 text-primary"></i>Thống kê chi tiết</span>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="badge bg-success-subtle text-success border border-success-subtle" id="chartTotalInBadge">Thu: 0 VNĐ</span>
+                        <span class="badge bg-danger-subtle text-danger border border-danger-subtle" id="chartTotalOutBadge">Chi: 0 VNĐ</span>
+                        <select id="transYearSelect" class="form-select form-select-sm" style="width: auto;" aria-label="Chọn năm thống kê">
+                            @foreach (var y in Model.DanhSachNam)
+                            {
+                                <option value="@y" selected="@(y == Model.NamHienTai ? "selected" : null)">Năm @y</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="p-3 p-md-4">
+                    <div id="transHistoryChart" style="width: 100%; height: 340px;"></div>
+                </div>
+            </div>
+
+            <!-- 2. Lịch sử giao dịch — Bootstrap Table -->
+            <div class="app-card">
+                <div class="widget-heading">
+                    <span><i class="bi bi-clock-history me-2 text-primary"></i>Lịch sử giao dịch</span>
+                    <div class="d-flex align-items-center gap-2">
+                        <button type="button" class="btn btn-sm btn-success fw-semibold" data-bs-toggle="modal" data-bs-target="#depositMomoModal">
+                            <i class="bi bi-plus-circle me-1"></i>Nạp tiền MoMo
+                        </button>
+                        @if (u.LaGiaoVien || u.LaAdmin)
+                        {
+                            <button type="button" class="btn btn-sm btn-outline-primary fw-semibold" data-bs-toggle="modal" data-bs-target="#withdrawRequestModal">
+                                <i class="bi bi-cash-coin me-1"></i>Rút tiền
+                            </button>
+                        }
+                    </div>
+                </div>
+                <div class="p-3 p-md-4">
+                    <table id="transHisTable"
+                           class="table table-hover align-middle"
+                           data-toggle="table"
+                           data-url="/user/manage/getTransHisTable"
+                           data-side-pagination="server"
+                           data-pagination="true"
+                           data-search="true"
+                           data-show-refresh="true"
+                           data-show-columns="true"
+                           data-page-size="10"
+                           data-page-list="[5, 10, 20, 50]"
+                           data-sort-name="thoiGian"
+                           data-sort-order="desc"
+                           data-locale="vi-VN">
+                        <thead class="table-light">
+                            <tr>
+                                <th data-field="thoiGian" data-sortable="true" data-width="180">Thời gian</th>
+                                <th data-field="soTienFormatted" data-sortable="true" data-sort-name="soTien" data-formatter="window.dhtTransAmountFormatter" data-width="150">Biến động</th>
+                                <th data-field="soDuFormatted" data-sortable="true" data-sort-name="soDu" data-width="150">Số dư</th>
+                                <th data-field="ghiChu" data-sortable="true">Ghi chú</th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- CỘT PHẢI (3 cột): Thống kê Yêu thích/Ghé thăm & Yêu cầu rút tiền gần đây -->
+        <div class="col-lg-3">
+            <partial name="Sidebars/_ProfileStatsWidget" model="Model.Stats" />
+
+            <div class="sidebar-widget">
+                <div class="widget-heading">Ví điện tử</div>
+                <div class="p-3">
+                    <div class="small text-muted mb-1">Số dư khả dụng</div>
+                    <div id="sidebarWalletBalance" class="fs-4 fw-bold text-success mb-3">@Model.SoDuViFormatted</div>
+                    <div class="d-grid gap-2">
+                        <button type="button" class="btn btn-primary-app btn-sm fw-semibold" data-bs-toggle="modal" data-bs-target="#depositMomoModal">
+                            <i class="bi bi-credit-card-2-front me-1"></i>Nạp tiền qua MoMo
+                        </button>
+                        <a href="/account/Upgrade" class="btn btn-outline-warning text-dark btn-sm fw-semibold">
+                            <i class="bi bi-gem me-1"></i>Nâng cấp tài khoản
+                        </a>
+                        @if (u.LaGiaoVien || u.LaAdmin)
+                        {
+                            <button type="button" class="btn btn-outline-secondary btn-sm fw-semibold" data-bs-toggle="modal" data-bs-target="#withdrawRequestModal">
+                                <i class="bi bi-cash-coin me-1"></i>Tạo yêu cầu rút tiền
+                            </button>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            @if (u.LaGiaoVien || u.LaAdmin)
+            {
+                <div class="sidebar-widget">
+                    <div class="widget-heading">Yêu cầu rút tiền gần đây</div>
+                    <div class="p-3">
+                        @if (Model.YeuCauRutTienGanDay.Count == 0)
+                        {
+                            <div class="small text-muted text-center py-2">Chưa có yêu cầu rút tiền nào.</div>
+                        }
+                        else
+                        {
+                            <div class="d-flex flex-column gap-2">
+                                @foreach (var yc in Model.YeuCauRutTienGanDay)
+                                {
+                                    var (badgeClass, statusText) = yc.TrangThai switch
+                                    {
+                                        1 => ("bg-success", "Đã chuyển"),
+                                        2 => ("bg-danger", "Từ chối"),
+                                        _ => ("bg-warning text-dark", "Chờ duyệt")
+                                    };
+                                    <div class="p-2 rounded border bg-light small">
+                                        <div class="d-flex justify-content-between align-items-center mb-1">
+                                            <strong>@NguoiDung.DinhDangTienTe(yc.SoTien)</strong>
+                                            <span class="badge @badgeClass">@statusText</span>
+                                        </div>
+                                        <div class="text-muted" style="font-size: 0.78rem;">@yc.LoaiThanhToan • @yc.SoTaiKhoan</div>
+                                        <div class="text-muted" style="font-size: 0.75rem;">@yc.ThoiGian.ToString("dd/MM/yyyy HH:mm")</div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- MODAL 1: Nạp tiền qua MoMo (#depositMomoModal — khớp nút trong _ProfileHeaderPartial) -->
+<div class="modal fade" id="depositMomoModal" tabindex="-1" aria-labelledby="depositMomoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form action="/payment/momo/Pay" method="post">
+                @Html.AntiForgeryToken()
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="depositMomoModalLabel">
+                        <i class="bi bi-credit-card-2-front me-2 text-danger"></i>Nạp tiền vào ví qua MoMo
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="depositAmountInput" class="form-label small fw-semibold">Số tiền muốn nạp (VNĐ) *</label>
+                        <input id="depositAmountInput" name="amount" type="number" class="form-control form-control-lg fw-bold" min="10000" max="50000000" step="1000" value="50000" required />
+                        <div class="form-text">Tối thiểu 10.000 VNĐ, tối đa 50.000.000 VNĐ mỗi lần nạp.</div>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2 mb-2">
+                        <button type="button" class="btn btn-sm btn-outline-secondary deposit-preset-btn" data-amount="10000">10.000đ</button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary deposit-preset-btn" data-amount="50000">50.000đ</button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary deposit-preset-btn" data-amount="100000">100.000đ</button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary deposit-preset-btn" data-amount="200000">200.000đ</button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary deposit-preset-btn" data-amount="500000">500.000đ</button>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-danger fw-semibold">
+                        <i class="bi bi-wallet2 me-1"></i>Tiếp tục tới MoMo
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL 2: Tạo yêu cầu rút tiền (#withdrawRequestModal — dành cho Giáo viên/Admin) -->
+@if (u.LaGiaoVien || u.LaAdmin)
+{
+    <div class="modal fade" id="withdrawRequestModal" tabindex="-1" aria-labelledby="withdrawRequestModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form id="frmWithdrawRequest" action="/user/vi/ycRutTien" method="post">
+                    @Html.AntiForgeryToken()
+                    <div class="modal-header">
+                        <h5 class="modal-title fw-bold" id="withdrawRequestModalLabel">
+                            <i class="bi bi-cash-coin me-2 text-success"></i>Yêu cầu rút tiền doanh thu
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="alert alert-info small py-2 mb-3">
+                            <i class="bi bi-info-circle me-1"></i>
+                            Số dư ví hiện tại: <strong id="modalWithdrawBalance">@Model.SoDuViFormatted</strong>. Số tiền rút sẽ được tạm giữ ngay và tự động hoàn lại nếu yêu cầu bị từ chối.
+                        </div>
+                        <div class="mb-3">
+                            <label for="withdrawMethod" class="form-label small fw-semibold">Phương thức nhận tiền *</label>
+                            <select id="withdrawMethod" name="LoaiThanhToan" class="form-select" required>
+                                <option value="MoMo">Ví MoMo</option>
+                                <option value="Ngân hàng">Chuyển khoản Ngân hàng</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="withdrawAccount" class="form-label small fw-semibold">Số điện thoại MoMo / Số tài khoản *</label>
+                            <input id="withdrawAccount" name="SoTaiKhoan" type="text" class="form-control" minlength="8" maxlength="50" placeholder="VD: 0356568538" required />
+                        </div>
+                        <div class="mb-3">
+                            <label for="withdrawAmount" class="form-label small fw-semibold">Số tiền rút (VNĐ) *</label>
+                            <input id="withdrawAmount" name="SoTien" type="number" class="form-control" min="10000" max="50000000" step="1000" placeholder="Tối thiểu 10.000 VNĐ" required />
+                        </div>
+                        <div class="mb-2">
+                            <label for="withdrawNote" class="form-label small fw-semibold">Ghi chú (Tên ngân hàng / Chủ tài khoản)</label>
+                            <textarea id="withdrawNote" name="GhiChu" class="form-control form-control-sm" rows="2" maxlength="500" placeholder="VD: Vietcombank - Nguyễn Văn A"></textarea>
+                        </div>
+                        <div id="withdrawFeedback" class="alert d-none small mt-3 mb-0"></div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Hủy</button>
+                        <button type="submit" class="btn btn-primary-app fw-semibold">Gửi yêu cầu rút tiền</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <script src="~/js/user-manage.js" asp-append-version="true"></script>
+}

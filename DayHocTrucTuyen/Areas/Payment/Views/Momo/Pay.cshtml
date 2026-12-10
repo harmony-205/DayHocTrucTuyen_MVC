@@ -1,0 +1,58 @@
+@model MomoPayVM
+@{
+    var banner = new BannerHeaderVM
+    {
+        Title = "Nạp tiền vào Ví",
+        Subtitle = "Nạp tiền nhanh chóng qua cổng thanh toán MoMo (ký bảo mật HMAC-SHA256 & xử lý tự động qua Webhook IPN)."
+    };
+}
+
+@section SubHeader {
+    <partial name="Banners/_SubBannerPurplePartial" model="banner" />
+}
+
+<div class="container py-3" style="max-width: 720px;">
+    <div class="app-card">
+        <div class="widget-heading">
+            <span><i class="bi bi-wallet2 me-2 text-danger"></i>Khởi tạo giao dịch nạp ví MoMo</span>
+            <span class="badge bg-success-subtle text-success border border-success-subtle">Số dư: @Model.SoDuFormatted</span>
+        </div>
+        <div class="p-4">
+            @if (!Model.IsMomoConfigured && Model.IsDevelopment)
+            {
+                <div class="alert alert-info small mb-4">
+                    <i class="bi bi-code-slash me-1"></i>
+                    <strong>Chế độ Development Fallback:</strong> Do chưa cấu hình khóa MoMo thật trong <code>appsettings.json</code>, hệ thống sẽ chuyển sang màn hình mô phỏng MoMo Sandbox kèm chữ ký <strong>HMAC-SHA256</strong> thật để bạn test luồng IPN <code>/payment/momo/SavePay</code> ngay tại local.
+                </div>
+            }
+
+            <form action="/payment/momo/Pay" method="post">
+                @Html.AntiForgeryToken()
+                <div class="mb-3">
+                    <label for="momoAmountInput" class="form-label fw-semibold">Nhập số tiền cần nạp (VNĐ) *</label>
+                    <input id="momoAmountInput" name="amount" type="number" class="form-control form-control-lg fw-bold"
+                           min="10000" max="50000000" step="1000" value="@Model.SuggestedAmount" required />
+                    <div class="form-text">Hỗ trợ từ 10.000 VNĐ đến 50.000.000 VNĐ.</div>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                    @foreach (var preset in new[] { 10_000, 30_000, 50_000, 100_000, 200_000, 500_000 })
+                    {
+                        <button type="button" class="btn btn-sm btn-outline-secondary" onclick="document.getElementById('momoAmountInput').value='@preset'">
+                            @NguoiDung.DinhDangTienTe(preset)
+                        </button>
+                    }
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <a href="/user/manage/Index" class="btn btn-light">
+                        <i class="bi bi-arrow-left me-1"></i>Quay lại Trung tâm cá nhân
+                    </a>
+                    <button type="submit" class="btn btn-danger px-4 fw-semibold">
+                        <i class="bi bi-credit-card-2-front me-1"></i>Thanh toán MoMo
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
