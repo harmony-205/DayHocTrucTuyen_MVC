@@ -35,80 +35,78 @@
 
                     <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small"></div>
 
-                    <!-- Ảnh bìa lớp học -->
+                    <!-- Ảnh bìa lớp học (Figma Màn 18) -->
                     <div class="mb-3">
-                        <label class="form-label fw-semibold">Ảnh bìa lớp học</label>
                         <img id="editCoverPreviewImg" src="@lop.LayUrlAnhBia()" alt="@lop.TenLop" class="edit-room-cover-preview mb-2" />
-                        <div class="d-flex flex-wrap align-items-center gap-2">
-                            <label class="btn btn-sm btn-outline-primary mb-0">
-                                <i class="bi bi-image me-1"></i>Chọn ảnh bìa mới
+                        <div class="d-flex flex-wrap align-items-center gap-2 mt-1">
+                            <label class="small text-muted d-inline-flex align-items-center gap-2 mb-0" style="cursor: pointer;">
+                                <i class="bi bi-camera-fill fs-6 text-dark"></i>
+                                <span id="editCoverFileName">Chưa có ảnh nào được chọn</span>
                                 <input type="file" asp-for="ImgBiaFile" id="editCoverFileInput" class="d-none" accept=".jpg,.jpeg,.png,.webp,.gif,.svg" />
                             </label>
-                            <span id="editCoverFileName" class="small text-muted">Chưa có ảnh nào được chọn</span>
                         </div>
                         <span asp-validation-for="ImgBiaFile" class="text-danger small"></span>
                     </div>
 
                     <!-- Tên lớp -->
                     <div class="mb-3">
-                        <label asp-for="TenLop" class="form-label fw-semibold">Tên lớp <span class="text-danger">*</span></label>
-                        <input asp-for="TenLop" class="form-control" maxlength="150" required />
+                        <label asp-for="TenLop" class="form-label small fw-semibold">Tên Lớp <span class="text-danger">*</span></label>
+                        <input asp-for="TenLop" class="form-control figma-soft-input" maxlength="150" required />
                         <span asp-validation-for="TenLop" class="text-danger small"></span>
                     </div>
 
-                    <!-- Bí danh & Giá Tiền -->
-                    <div class="row g-3 mb-3">
-                        <div class="col-md-6">
-                            <label asp-for="BiDanh" class="form-label fw-semibold">Bí danh <span class="text-danger">*</span></label>
-                            <div class="input-group">
-                                <input asp-for="BiDanh" id="editRoomBiDanh" class="form-control" maxlength="50" required />
-                                <button type="button" class="btn btn-outline-secondary" data-gen-alias="#editRoomBiDanh" title="Sinh bí danh ngẫu nhiên xxx-xxx-xxx">
-                                    <i class="bi bi-shuffle"></i>
-                                </button>
-                            </div>
-                            <span asp-validation-for="BiDanh" class="text-danger small"></span>
+                    <!-- Bí danh -->
+                    <div class="mb-3">
+                        <label asp-for="BiDanh" class="form-label small fw-semibold">Bí Danh <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <input asp-for="BiDanh" id="editRoomBiDanh" class="form-control figma-soft-input" maxlength="50" required />
+                            <button type="button" class="btn btn-outline-secondary" data-gen-alias="#editRoomBiDanh" title="Sinh bí danh ngẫu nhiên xxx-xxx-xxx">
+                                <i class="bi bi-shuffle"></i>
+                            </button>
                         </div>
+                        <span asp-validation-for="BiDanh" class="text-danger small"></span>
+                    </div>
 
-                        <div class="col-md-6">
-                            <label asp-for="GiaTien" class="form-label fw-semibold">Giá Tiền (VNĐ)</label>
-                            <input asp-for="GiaTien" type="number" min="0" step="1000" class="form-control" id="editRoomGiaTien" />
-                            <span asp-validation-for="GiaTien" class="text-danger small"></span>
-                        </div>
+                    <!-- Giá Tiền -->
+                    <div class="mb-3">
+                        <label asp-for="GiaTien" class="form-label small fw-semibold">Giá Tiền</label>
+                        <input asp-for="GiaTien" type="number" min="0" step="1000" class="form-control figma-soft-input" id="editRoomGiaTien" />
+                        <span asp-validation-for="GiaTien" class="text-danger small"></span>
                     </div>
 
                     <!-- Mô Tả -->
                     <div class="mb-3">
-                        <label asp-for="MoTa" class="form-label fw-semibold">Mô Tả</label>
-                        <textarea asp-for="MoTa" rows="4" maxlength="1000" class="form-control" placeholder="Mô tả nội dung khóa học..."></textarea>
+                        <label asp-for="MoTa" class="form-label small fw-semibold">Mô Tả</label>
+                        <textarea asp-for="MoTa" rows="4" maxlength="1000" class="form-control figma-soft-input" placeholder="Mô tả nội dung khóa học..."></textarea>
                         <span asp-validation-for="MoTa" class="text-danger small"></span>
                     </div>
 
                     <!-- Thẻ (Tag Chips) -->
                     <div class="mb-4">
-                        <label class="form-label fw-semibold d-block">Thẻ</label>
-                        <div class="tag-selector-grid">
-                            @foreach (var tag in Model.DanhSachTag)
-                            {
-                                var checkId = $"edit_tag_{tag.MaTag}";
-                                var isChecked = selectedSet.Contains(tag.MaTag);
-                                <input type="checkbox"
-                                       class="btn-check"
-                                       name="SelectedTagIds"
-                                       value="@tag.MaTag"
-                                       id="@checkId"
-                                       autocomplete="off"
-                                       @(isChecked ? "checked" : "") />
-                                <label class="tag-check-label" for="@checkId">@tag.TenTag</label>
-                            }
+                        <label class="form-label small fw-semibold d-block">Thẻ</label>
+                        <div class="p-3 rounded" style="background: var(--app-input-bg); border: 1px solid #dfe6ee;">
+                            <div class="tag-selector-grid">
+                                @foreach (var tag in Model.DanhSachTag)
+                                {
+                                    var checkId = $"edit_tag_{tag.MaTag}";
+                                    var isChecked = selectedSet.Contains(tag.MaTag);
+                                    <input type="checkbox"
+                                           class="btn-check"
+                                           name="SelectedTagIds"
+                                           value="@tag.MaTag"
+                                           id="@checkId"
+                                           autocomplete="off"
+                                           @(isChecked ? "checked" : "") />
+                                    <label class="tag-check-label" for="@checkId">@tag.TenTag</label>
+                                }
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Nút Hủy & Lưu lại -->
+                    <!-- Nút Hủy & Lưu lại (Figma Pill Buttons) -->
                     <div class="d-flex justify-content-end gap-2 pt-3 border-top">
-                        <a href="/courses/room/detail/@lop.BiDanh" class="btn btn-light px-4">Hủy</a>
-                        <button type="submit" class="btn btn-primary fw-bold px-4">
-                            <i class="bi bi-floppy-fill me-1"></i>Lưu lại
-                        </button>
+                        <a href="/courses/room/detail/@lop.BiDanh" class="btn btn-pill-muted">Hủy</a>
+                        <button type="submit" class="btn btn-pill-coral">Lưu lại</button>
                     </div>
                 </form>
             </div>

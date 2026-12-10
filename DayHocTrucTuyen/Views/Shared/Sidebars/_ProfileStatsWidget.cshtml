@@ -1,20 +1,26 @@
 @model ProfileStatsWidgetVM
 
 <div class="sidebar-widget">
-    <div class="widget-heading">Thống kê</div>
+    <div class="widget-heading">Thống Kê</div>
     <div class="p-3">
-        <ul class="nav nav-pills nav-fill mb-3" role="tablist">
-            <li class="nav-item"><button class="nav-link active py-1" data-bs-toggle="pill" data-bs-target="#statLike" type="button">Yêu thích</button></li>
-            <li class="nav-item"><button class="nav-link py-1" data-bs-toggle="pill" data-bs-target="#statView" type="button">Ghé thăm</button></li>
+        <ul class="nav nav-pills nav-fill profile-stats-pills mb-3" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#statLike" type="button">Yêu Thích</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#statView" type="button">Ghé Thăm</button></li>
         </ul>
-        <div class="tab-content text-center">
+        <div class="tab-content text-center py-2">
             <div class="tab-pane fade show active" id="statLike">
-                <div id="statLikeCount" class="fs-3 fw-bold">@Model.TongLuotThich</div>
-                <div id="statLikeRecentText" class="small text-muted">@Model.LuotThichTuanNay lượt yêu thích gần đây</div>
+                <div class="d-inline-flex align-items-center gap-2 fs-4 fw-semibold text-dark mb-1">
+                    <i class="bi bi-heart text-muted fs-5"></i>
+                    <span id="statLikeCount">@Model.TongLuotThich</span>
+                </div>
+                <div id="statLikeRecentText" class="small" style="color: var(--app-primary);">@Model.LuotThichTuanNay Lượt Yêu Thích Gần Đây</div>
             </div>
             <div class="tab-pane fade" id="statView">
-                <div id="statViewCount" class="fs-3 fw-bold">@Model.TongLuotGheTham</div>
-                <div id="statViewRecentText" class="small text-muted">@Model.LuotGheThamTuanNay lượt ghé thăm gần đây</div>
+                <div class="d-inline-flex align-items-center gap-2 fs-4 fw-semibold text-dark mb-1">
+                    <i class="bi bi-eye text-muted fs-5"></i>
+                    <span id="statViewCount">@Model.TongLuotGheTham</span>
+                </div>
+                <div id="statViewRecentText" class="small" style="color: var(--app-primary);">@Model.LuotGheThamTuanNay Lượt Ghé Thăm Gần Đây</div>
             </div>
         </div>
     </div>

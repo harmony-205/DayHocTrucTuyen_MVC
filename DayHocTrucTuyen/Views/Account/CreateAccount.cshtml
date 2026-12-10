@@ -6,8 +6,8 @@
 
 <div class="auth-card">
     <div class="auth-card-header">
-        <h2><i class="bi bi-person-plus-fill text-danger"></i>Đăng ký</h2>
-        <p>Đăng ký ngay chỉ với vài thao tác đơn giản</p>
+        <h2><i class="bi bi-key"></i>Đăng Ký</h2>
+        <p>Đăng Ký Ngay Chỉ Với Vài Thao Tác Đơn Giản</p>
     </div>
 
     <div asp-validation-summary="ModelOnly" class="alert alert-danger small py-2" role="alert"></div>
@@ -15,42 +15,37 @@
     <form action="/account/createAccount" method="post" novalidate>
         @Html.AntiForgeryToken()
 
-        <div class="form-floating mb-2">
-            <input asp-for="HoLot" class="form-control" id="lblholotCreate" placeholder="Họ lót" />
-            <label for="lblholotCreate">Họ lót</label>
-            <span asp-validation-for="HoLot" class="text-danger small"></span>
+        <div class="mb-2 pb-1">
+            <input asp-for="HoLot" class="form-control auth-pill-input" id="lblholotCreate" placeholder="Họ Lót" aria-label="Họ lót" />
+            <span asp-validation-for="HoLot" class="auth-field-error"></span>
         </div>
 
-        <div class="form-floating mb-2">
-            <input asp-for="Ten" class="form-control" id="lbltenCreate" placeholder="Tên" />
-            <label for="lbltenCreate">Tên</label>
-            <span asp-validation-for="Ten" class="text-danger small"></span>
+        <div class="mb-2 pb-1">
+            <input asp-for="Ten" class="form-control auth-pill-input" id="lbltenCreate" placeholder="Tên" aria-label="Tên" />
+            <span asp-validation-for="Ten" class="auth-field-error"></span>
         </div>
 
-        <div class="form-floating mb-2">
-            <input asp-for="Email" class="form-control" id="regEmailInput" placeholder="Email" autocomplete="email" />
-            <label for="regEmailInput">Email</label>
-            <div id="regEmailFeedback" class="form-text"></div>
-            <span asp-validation-for="Email" class="text-danger small"></span>
+        <div class="mb-2 pb-1">
+            <input asp-for="Email" class="form-control auth-pill-input" id="regEmailInput" placeholder="Email" autocomplete="email" aria-label="Email" />
+            <div id="regEmailFeedback" class="small px-3 mt-1 text-white"></div>
+            <span asp-validation-for="Email" class="auth-field-error"></span>
         </div>
 
-        <div class="form-floating mb-2">
-            <input asp-for="MatKhau" class="form-control" id="lblpassCreate" placeholder="Mật khẩu" autocomplete="new-password" />
-            <label for="lblpassCreate">Mật khẩu</label>
-            <span asp-validation-for="MatKhau" class="text-danger small"></span>
+        <div class="mb-2 pb-1">
+            <input asp-for="MatKhau" class="form-control auth-pill-input" id="lblpassCreate" placeholder="Mật Khẩu" autocomplete="new-password" aria-label="Mật khẩu" />
+            <span asp-validation-for="MatKhau" class="auth-field-error"></span>
         </div>
 
-        <div class="form-floating mb-3">
-            <input asp-for="NhapLaiMatKhau" class="form-control" id="lblnhaplaiCreate" placeholder="Nhập lại mật khẩu" autocomplete="new-password" />
-            <label for="lblnhaplaiCreate">Nhập lại mật khẩu</label>
-            <span asp-validation-for="NhapLaiMatKhau" class="text-danger small"></span>
+        <div class="mb-3">
+            <input asp-for="NhapLaiMatKhau" class="form-control auth-pill-input" id="lblnhaplaiCreate" placeholder="Nhập Lại Mật Khẩu" autocomplete="new-password" aria-label="Nhập lại mật khẩu" />
+            <span asp-validation-for="NhapLaiMatKhau" class="auth-field-error"></span>
         </div>
 
-        <button type="submit" class="btn btn-auth-primary">Đăng ký</button>
+        <button type="submit" class="btn btn-auth-primary">Đăng Ký</button>
     </form>
 
     <div class="text-center small mt-4">
-        Đã có tài khoản? <a href="/account/getLogin" class="text-danger fw-semibold">Đăng nhập ngay!</a>
+        Đã Có Tài Khoản? <a href="/account/getLogin" class="auth-link-white fw-semibold">Đăng Nhập Ngay!</a>
     </div>
 </div>
 

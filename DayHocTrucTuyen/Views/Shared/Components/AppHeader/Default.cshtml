@@ -4,27 +4,26 @@
 }
 
 <header id="appHeaderRoot" class="app-topbar" data-authenticated="@(Model.IsAuthenticated ? "true" : "false")">
-    <!-- Brand Logo (208.9x40) -->
-    <a href="/" class="app-brand-wrapper">
-        <img src="~/images/logo.svg" alt="Logo" width="38" height="38" />
-        <span>Dạy Học Trực Tuyến</span>
+    <!-- Brand Logo (Triangle mark — Figma Screens 9-18) -->
+    <a href="/" class="app-brand-wrapper" title="Dạy Học Trực Tuyến">
+        <img src="~/images/logo.svg" alt="Logo" width="34" height="34" />
     </a>
 
-    <!-- Dynamic Page Title -->
-    <div class="app-page-title d-none d-md-block">
+    <!-- Dynamic Uppercase Page Title -->
+    <div class="app-page-title d-none d-md-inline-flex">
         @pageTitle
     </div>
 
-    <!-- Header Utility Icons (4 cụm icon 50x64 kèm badge) -->
+    <!-- Header Utility Icons (4 cụm icon với badge màu chuẩn Figma: tím / cam-đỏ / cyan) -->
     @if (Model.IsAuthenticated)
     {
         <div class="app-utility-icons">
             <!-- 1. Danh sách lớp học -->
             <a href="/courses/room" class="app-util-btn" title="Danh sách lớp học của bạn">
-                <i class="bi bi-journal-bookmark-fill"></i>
+                <i class="bi bi-people-fill"></i>
                 @if (Model.SoLopHoatDong > 0)
                 {
-                    <span class="app-util-badge">@Model.SoLopHoatDong</span>
+                    <span class="app-util-badge badge-purple">@Model.SoLopHoatDong</span>
                 }
             </a>
 
@@ -32,7 +31,7 @@
             <div class="dropdown">
                 <a href="#" class="app-util-btn" data-bs-toggle="dropdown" aria-expanded="false" title="Thông báo">
                     <i class="bi bi-bell-fill"></i>
-                    <span id="unreadNotiBadge" class="app-util-badge @(Model.SoThongBaoChuaDoc == 0 ? "d-none" : "")">
+                    <span id="unreadNotiBadge" class="app-util-badge badge-coral @(Model.SoThongBaoChuaDoc == 0 ? "d-none" : "")">
                         @Model.SoThongBaoChuaDoc
                     </span>
                 </a>
@@ -63,14 +62,14 @@
             <!-- 3. Tin nhắn trực tuyến SignalR -->
             <a href="/user/mess" class="app-util-btn" title="Tin nhắn">
                 <i class="bi bi-chat-dots-fill"></i>
-                <span id="unreadMsgBadge" class="app-util-badge @(Model.SoTinNhanChuaDoc == 0 ? "d-none" : "")">
+                <span id="unreadMsgBadge" class="app-util-badge badge-cyan @(Model.SoTinNhanChuaDoc == 0 ? "d-none" : "")">
                     @Model.SoTinNhanChuaDoc
                 </span>
             </a>
 
-            <!-- 4. Lối tắt Trung tâm cá nhân / Quản trị -->
+            <!-- 4. Trợ giúp / Trung tâm cá nhân -->
             <a href="@(Model.LaAdmin ? "/admin/user/List" : "/user/manage/Index")" class="app-util-btn" title="@(Model.LaAdmin ? "Trang quản lý Admin" : "Trung tâm cá nhân")">
-                <i class="bi @(Model.LaAdmin ? "bi-shield-lock-fill" : "bi-grid-fill")"></i>
+                <i class="bi bi-question-circle-fill"></i>
             </a>
         </div>
 

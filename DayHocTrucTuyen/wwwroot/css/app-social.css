@@ -1,4 +1,4 @@
-/* App / Classroom / Dashboard Layout Styles — Screens 9 to 18 */
+/* App / Classroom / Dashboard Layout Styles — Figma Screens 9 to 18 */
 body.app-layout-body {
     background-color: var(--app-bg);
     padding-top: 66px;
@@ -7,7 +7,7 @@ body.app-layout-body {
     flex-direction: column;
 }
 
-/* Fixed Responsive Topbar (1440x66 from Figma) */
+/* ==================== FIXED TOPBAR (Figma #434A65, 66px) ==================== */
 .app-topbar {
     position: fixed;
     top: 0;
@@ -19,19 +19,19 @@ body.app-layout-body {
     z-index: 1035;
     display: flex;
     align-items: center;
-    padding: 0 20px;
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+    padding: 0 24px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.16);
 }
 
 .app-brand-wrapper {
-    width: 215px;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 10px;
     color: #ffffff;
     font-weight: 700;
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     flex-shrink: 0;
+    margin-right: 16px;
 }
 
 .app-brand-wrapper:hover {
@@ -39,31 +39,36 @@ body.app-layout-body {
 }
 
 .app-page-title {
-    font-size: 1.02rem;
+    font-size: 0.86rem;
     font-weight: 600;
-    color: #f8fafc;
-    padding: 0 18px;
-    border-left: 1px solid rgba(255, 255, 255, 0.14);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #f1f5f9;
+    padding: 0 24px 0 80px;
+    border-right: 1px solid rgba(255, 255, 255, 0.14);
+    height: 100%;
+    display: inline-flex;
+    align-items: center;
     white-space: nowrap;
 }
 
 .app-utility-icons {
     display: flex;
     align-items: center;
-    gap: 4px;
-    margin-left: 8px;
+    gap: 6px;
+    margin-left: 16px;
 }
 
 .app-util-btn {
     position: relative;
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
     border-radius: 8px;
-    color: rgba(255, 255, 255, 0.85);
+    color: rgba(255, 255, 255, 0.7);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.18rem;
+    font-size: 1.12rem;
 }
 
 .app-util-btn:hover {
@@ -73,10 +78,10 @@ body.app-layout-body {
 
 .app-util-badge {
     position: absolute;
-    top: 6px;
-    right: 6px;
-    min-width: 17px;
-    height: 17px;
+    top: 4px;
+    right: 3px;
+    min-width: 18px;
+    height: 18px;
     padding: 0 4px;
     border-radius: 50px;
     background: var(--app-primary);
@@ -88,6 +93,10 @@ body.app-layout-body {
     justify-content: center;
 }
 
+.app-util-badge.badge-purple { background: var(--app-purple); }
+.app-util-badge.badge-coral { background: var(--app-primary); }
+.app-util-badge.badge-cyan { background: var(--app-cyan); }
+
 .app-user-menu {
     margin-left: auto;
     display: flex;
@@ -98,45 +107,66 @@ body.app-layout-body {
 }
 
 .app-user-name {
-    font-size: 0.92rem;
+    font-size: 0.88rem;
     font-weight: 500;
     color: #f1f5f9;
 }
 
-/* Sub-Header S1: Purple Banner (Screens 11, 14, 15) */
+/* ==================== SUB-HEADER S1: SLATE-NAVY BANNER (Figma Screens 11, 14, 15) ==================== */
 .app-sub-banner-purple {
-    background: linear-gradient(135deg, #5b3cc4 0%, #7c5dfa 60%, #4e54c8 100%);
+    background: var(--app-subbanner-bg);
     color: #ffffff;
-    padding: 36px 16px 28px;
+    padding: 36px 16px 0;
     text-align: center;
+    overflow: hidden;
 }
 
 .app-sub-banner-purple h2 {
-    font-size: 2rem;
-    font-weight: 700;
-    margin-bottom: 8px;
+    font-size: 2.15rem;
+    font-weight: 500;
+    margin-bottom: 10px;
+    color: #ffffff;
 }
 
 .app-sub-banner-purple p {
-    max-width: 640px;
-    margin: 0 auto;
-    color: rgba(255, 255, 255, 0.9);
-    font-size: 0.95rem;
+    max-width: 660px;
+    margin: 0 auto 24px;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 0.92rem;
+    line-height: 1.6;
 }
 
-/* Sub-Header S2: Profile Cover Header (Screens 10, 12 — 1430x391) */
+.sub-banner-motif-row {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 28px;
+    padding-top: 4px;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 2.35rem;
+    line-height: 1;
+}
+
+.sub-banner-motif-row i {
+    display: inline-block;
+    transform: translateY(6px);
+    opacity: 0.9;
+}
+
+/* ==================== SUB-HEADER S2: PROFILE COVER HEADER (Figma Screens 10, 12) ==================== */
 .profile-header-card {
     background: var(--app-card-bg);
     border-radius: var(--app-radius);
     box-shadow: var(--app-shadow);
     overflow: hidden;
     margin-bottom: 20px;
+    border: 1px solid var(--app-border);
 }
 
 .profile-cover-box {
     position: relative;
-    height: 280px;
-    background: linear-gradient(120deg, #334155, #1e293b);
+    height: 290px;
+    background: linear-gradient(120deg, #1d4ed8, #0284c7);
     overflow: hidden;
 }
 
@@ -146,18 +176,62 @@ body.app-layout-body {
     object-fit: cover;
 }
 
+.profile-cover-top-actions {
+    position: absolute;
+    right: 20px;
+    top: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 3;
+}
+
 .profile-cover-actions {
     position: absolute;
     right: 20px;
     bottom: 16px;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
+    z-index: 3;
 }
 
+.profile-wallet-pill-group {
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(6px);
+    border-radius: 50px;
+    padding: 5px 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-wallet-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    font-weight: 700;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+    transition: transform 0.15s ease;
+}
+
+.btn-wallet-circle:hover {
+    transform: scale(1.07);
+    color: #ffffff;
+}
+
+.btn-wallet-circle.deposit-red { background: #ff002b; }
+.btn-wallet-circle.withdraw-purple { background: #8b5cf6; }
+
 .profile-summary-bar {
-    min-height: 68px;
-    padding: 12px 24px;
+    min-height: 76px;
+    padding: 12px 28px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -168,30 +242,30 @@ body.app-layout-body {
 .profile-identity-block {
     display: flex;
     align-items: flex-end;
-    gap: 18px;
-    margin-top: -75px;
+    gap: 20px;
+    margin-top: -86px;
     z-index: 2;
 }
 
 .profile-avatar-lg {
-    width: 145px;
-    height: 145px;
+    width: 148px;
+    height: 148px;
     border-radius: 50%;
     border: 4px solid #ffffff;
     background: #ffffff;
     object-fit: cover;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
 }
 
-/* Sub-Header S3: Course Cover Section (Screens 16, 17, 18 — 1440x180) */
+/* ==================== SUB-HEADER S3: COURSE COVER BANNER (Figma Screens 16, 17, 18) ==================== */
 .course-cover-banner {
     position: relative;
-    height: 180px;
-    background: linear-gradient(120deg, #1e3a8a 0%, #3b82f6 55%, #0ea5e9 100%);
+    height: 185px;
+    background: linear-gradient(120deg, #0a3bd6 0%, #2186f8 55%, #38bdf8 100%);
     color: #ffffff;
     overflow: hidden;
     display: flex;
-    align-items: flex-end;
+    align-items: center;
 }
 
 .course-cover-banner img.course-cover-img {
@@ -200,7 +274,7 @@ body.app-layout-body {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 0.38;
+    opacity: 0.72;
 }
 
 .course-cover-overlay {
@@ -208,10 +282,28 @@ body.app-layout-body {
     z-index: 2;
     width: 100%;
     padding: 20px 28px;
-    background: linear-gradient(to top, rgba(15, 23, 42, 0.78), transparent);
+    background: linear-gradient(90deg, rgba(10, 35, 110, 0.65) 0%, rgba(15, 23, 42, 0.12) 60%, rgba(10, 35, 110, 0.35) 100%);
 }
 
-/* Content Cards & Sidebar Widgets (337.5px width in col-lg-3) */
+.course-cover-title {
+    font-size: 1.95rem;
+    font-weight: 500;
+    color: #38e8ff;
+    margin-bottom: 4px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.course-cover-tag {
+    display: inline-block;
+    background: #7750f8;
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 3px;
+}
+
+/* ==================== CONTENT CARDS & SIDEBAR WIDGETS ==================== */
 .app-card,
 .sidebar-widget {
     background: var(--app-card-bg);
@@ -225,7 +317,7 @@ body.app-layout-body {
     position: relative;
     padding: 14px 20px;
     border-bottom: 1px solid var(--app-border);
-    font-size: 0.96rem;
+    font-size: 0.94rem;
     font-weight: 700;
     color: var(--app-heading);
     display: flex;
@@ -237,9 +329,9 @@ body.app-layout-body {
     content: "";
     position: absolute;
     left: 0;
-    top: 15px;
+    top: 14px;
     width: 3px;
-    height: 18px;
+    height: 20px;
     background: var(--app-primary);
     border-radius: 0 3px 3px 0;
 }
@@ -260,21 +352,21 @@ body.app-layout-body {
     gap: 10px;
     padding: 8px 10px;
     border-radius: 6px;
-    color: var(--app-text);
-    font-size: 0.92rem;
+    color: #6b7280;
+    font-size: 0.9rem;
     font-weight: 500;
 }
 
 .widget-nav-link i {
     font-size: 1rem;
-    color: var(--app-muted);
+    color: #9ca3af;
     width: 20px;
     text-align: center;
 }
 
 .widget-nav-link:hover,
 .widget-nav-link.active {
-    background: rgba(250, 99, 66, 0.1);
+    background: rgba(250, 99, 66, 0.08);
     color: var(--app-primary);
 }
 
@@ -283,40 +375,29 @@ body.app-layout-body {
     color: var(--app-primary);
 }
 
-/* Pricing Cards (Screen 11) */
-.pricing-card {
-    background: #ffffff;
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: var(--app-shadow);
-    border: 1px solid var(--app-border);
-    height: 100%;
+/* Profile Stats Split Pill Tabs (Figma Màn 10 & 12) */
+.profile-stats-pills {
+    background: #edf2f7;
+    border-radius: 50px;
+    padding: 3px;
     display: flex;
-    flex-direction: column;
+    gap: 4px;
 }
 
-.pricing-ribbon {
-    padding: 6px 12px;
-    text-align: center;
-    color: #ffffff;
-    font-size: 0.82rem;
+.profile-stats-pills .nav-link {
+    border-radius: 50px;
+    font-size: 0.84rem;
     font-weight: 600;
+    color: #64748b;
+    padding: 6px 12px;
 }
 
-.pricing-bg-blue { background: #008dcd; }
-.pricing-bg-purple { background: #7750f8; }
-.pricing-bg-red { background: #fa6342; }
-
-/* Main Container Flex Push Footer */
-.app-main-wrapper {
-    flex: 1;
-    padding: 24px 12px;
-    max-width: 1440px;
-    width: 100%;
-    margin: 0 auto;
+.profile-stats-pills .nav-link.active {
+    background: var(--app-primary);
+    color: #ffffff;
 }
 
-/* Profile Screens (Screens 12 & 13) & Upgrade Screen (Screen 11) */
+/* ==================== BUTTONS & INPUTS (Figma Pill Coral & Cyan) ==================== */
 .btn-primary-app {
     background: var(--app-primary);
     border-color: var(--app-primary);
@@ -329,6 +410,146 @@ body.app-layout-body {
     color: #ffffff;
 }
 
+.btn-pill-coral {
+    background: var(--app-primary);
+    border: none;
+    color: #ffffff;
+    border-radius: 50px;
+    padding: 8px 26px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.btn-pill-coral:hover {
+    background: var(--app-primary-hover);
+    color: #ffffff;
+}
+
+.btn-pill-muted {
+    background: #848ca0;
+    border: none;
+    color: #ffffff;
+    border-radius: 50px;
+    padding: 8px 26px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.btn-pill-muted:hover {
+    background: #6f778b;
+    color: #ffffff;
+}
+
+.btn-cyan-app {
+    background: var(--app-cyan);
+    border: none;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.btn-cyan-app:hover {
+    background: var(--app-cyan-hover);
+    color: #ffffff;
+}
+
+.figma-soft-input {
+    background-color: var(--app-input-bg);
+    border: 1px solid #dfe6ee;
+    border-radius: 5px;
+    padding: 10px 14px;
+    font-size: 0.92rem;
+    color: #334155;
+}
+
+.figma-soft-input:focus {
+    background-color: #ffffff;
+    border-color: var(--app-secondary);
+    box-shadow: 0 0 0 3px rgba(0, 141, 205, 0.14);
+}
+
+/* ==================== PRICING CARDS (Figma Screen 11) ==================== */
+.pricing-card {
+    background: #ffffff;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+    border: 1px solid #eef2f6;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.pricing-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.12);
+}
+
+.pricing-card.is-current-plan {
+    box-shadow: 0 0 0 2px var(--app-primary), 0 10px 28px rgba(250, 99, 66, 0.15);
+}
+
+.pricing-ribbon {
+    padding: 7px 14px;
+    text-align: center;
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.pricing-bg-blue { background: #14c6d8; }
+.pricing-bg-purple { background: #7750f8; }
+.pricing-bg-red { background: #e84c3d; }
+
+.pricing-price-amount {
+    font-size: 2.05rem;
+    font-weight: 800;
+    color: #2c3545;
+    line-height: 1.15;
+}
+
+.pricing-duration-sup {
+    font-size: 0.78rem;
+    font-weight: 600;
+    font-style: italic;
+    color: var(--app-primary);
+    vertical-align: super;
+    margin-left: 4px;
+}
+
+.pricing-feature-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.pricing-feature-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.88rem;
+    color: #6b7280;
+}
+
+.pricing-feature-list li i {
+    color: var(--app-primary);
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+/* ==================== MAIN CONTAINER ==================== */
+.app-main-wrapper {
+    flex: 1;
+    padding: 22px 12px 32px;
+    max-width: 1430px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* ==================== PROFILE SCREENS (Figma Screens 12 & 13) ==================== */
 .profile-avatar-edit-btn {
     position: absolute;
     right: 6px;
@@ -356,150 +577,129 @@ body.app-layout-body {
 .profile-detail-list {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 0;
 }
 
 .profile-detail-item {
     display: flex;
     align-items: flex-start;
     gap: 14px;
-    padding-bottom: 12px;
-    border-bottom: 1px dashed var(--app-border);
+    padding: 14px 4px;
+    border-bottom: 1px solid #eff3f8;
 }
 
 .profile-detail-item:last-child {
     border-bottom: none;
-    padding-bottom: 0;
+    padding-bottom: 4px;
 }
 
 .profile-detail-icon {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
     border-radius: 8px;
-    background: rgba(250, 99, 66, 0.1);
+    background: rgba(250, 99, 66, 0.08);
     color: var(--app-primary);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    font-size: 1rem;
+    font-size: 0.95rem;
 }
 
 .profile-detail-label {
-    font-size: 0.78rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    color: var(--app-muted);
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #333645;
     margin-bottom: 2px;
 }
 
 .profile-detail-value {
-    font-size: 0.96rem;
-    font-weight: 500;
-    color: var(--app-heading);
+    font-size: 0.88rem;
+    font-weight: 400;
+    color: #7b8399;
     word-break: break-word;
 }
 
 .edit-section-heading {
-    font-size: 0.95rem;
+    font-size: 1rem;
     font-weight: 700;
-    color: var(--app-heading);
-    padding-bottom: 8px;
-    margin-bottom: 16px;
-    border-bottom: 2px solid var(--app-border);
+    color: #0084ff;
+    margin-bottom: 14px;
     display: flex;
     align-items: center;
     gap: 8px;
 }
 
 .edit-section-heading i {
-    color: var(--app-primary);
+    color: #0084ff;
 }
 
-.pricing-card {
-    transition: transform 0.22s ease, box-shadow 0.22s ease;
-}
+/* ==================== CLASSROOM & FEED STYLES (Figma Screens 15 -> 18) ==================== */
 
-.pricing-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 28px rgba(30, 41, 59, 0.12);
-}
-
-.pricing-card.is-current-plan {
-    border: 2px solid var(--app-primary);
-}
-
-.pricing-price-amount {
-    font-size: 2rem;
-    font-weight: 800;
-    color: var(--app-heading);
-    line-height: 1.15;
-}
-
-.pricing-feature-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.pricing-feature-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    font-size: 0.92rem;
-    color: var(--app-text);
-}
-
-.pricing-feature-list li i {
-    color: #22c55e;
-    margin-top: 2px;
-    flex-shrink: 0;
-/* ==================== CLASSROOM & FEED STYLES (SCREENS 15 -> 18) ==================== */
-
-/* Màn 15: Horizontal Classroom Item Card (1010.9 x 144.6) */
+/* Màn 15: Horizontal Classroom Item Card */
 .classroom-item-card {
     display: flex;
-    gap: 16px;
-    padding: 16px;
-    border: 1px solid var(--app-border);
-    border-radius: 10px;
+    gap: 18px;
+    padding: 18px;
+    border: 1px solid #eaeef5;
+    border-radius: 8px;
     background: #ffffff;
     transition: box-shadow 0.2s ease, transform 0.15s ease;
     margin-bottom: 14px;
 }
 
 .classroom-item-card:hover {
-    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
     transform: translateY(-1px);
 }
 
 .classroom-item-cover {
-    width: 150px;
-    height: 96px;
-    border-radius: 8px;
+    width: 148px;
+    height: 86px;
+    border-radius: 6px;
     object-fit: cover;
     flex-shrink: 0;
-    background: #f1f5f9;
+    background: #e2e8f0;
 }
 
 .classroom-tag-chip {
     display: inline-flex;
     align-items: center;
-    padding: 3px 10px;
+    padding: 4px 12px;
     border-radius: 50px;
-    background: rgba(250, 99, 66, 0.1);
-    color: var(--app-primary);
-    font-size: 0.76rem;
+    background: var(--app-mint-chip);
+    color: #0f5132;
+    font-size: 0.74rem;
     font-weight: 600;
 }
 
-/* Màn 16 & 17: Suggested Courses Carousel ("Dành cho bạn") */
+.classroom-search-pill {
+    position: relative;
+    max-width: 520px;
+    width: 100%;
+}
+
+.classroom-search-pill input {
+    height: 38px;
+    border-radius: 6px;
+    padding-right: 72px;
+    border: 1px solid #d5dde7;
+    font-size: 0.88rem;
+}
+
+.classroom-search-pill .search-inline-btns {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+/* Màn 16 & 17: Suggested Courses Carousel ("Dành cho bạn" — Title Overlaid on Cover + Cyan CTA) */
 .suggested-carousel-section {
-    max-width: 1440px;
+    max-width: 1430px;
     width: 100%;
     margin: 0 auto 24px;
     padding: 0 12px;
@@ -509,39 +709,86 @@ body.app-layout-body {
     display: flex;
     gap: 16px;
     overflow-x: auto;
-    padding: 8px 2px 14px;
+    padding: 8px 2px 12px;
     scroll-behavior: smooth;
 }
 
 .suggested-course-card {
-    min-width: 245px;
-    max-width: 245px;
-    border: 1px solid var(--app-border);
-    border-radius: 10px;
+    min-width: 215px;
+    max-width: 215px;
+    border: 1px solid #e6ecf5;
+    border-radius: 6px;
     background: #ffffff;
     overflow: hidden;
     flex-shrink: 0;
     display: flex;
     flex-direction: column;
-    transition: box-shadow 0.2s ease;
+    transition: box-shadow 0.2s ease, transform 0.15s ease;
 }
 
 .suggested-course-card:hover {
-    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.09);
+    transform: translateY(-2px);
+}
+
+.suggested-course-media {
+    position: relative;
+    height: 112px;
+    overflow: hidden;
+    display: block;
 }
 
 .suggested-course-thumb {
     width: 100%;
-    height: 118px;
+    height: 100%;
     object-fit: cover;
-    background: #e2e8f0;
+    display: block;
+}
+
+.suggested-course-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(15, 23, 42, 0.28), rgba(15, 23, 42, 0.45));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 8px;
+    text-align: center;
+}
+
+.suggested-course-overlay-title {
+    color: #38e8ff;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+    line-height: 1.25;
+}
+
+.suggested-course-overlay-tags {
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+}
+
+.suggested-overlay-tag {
+    background: rgba(119, 80, 248, 0.92);
+    color: #ffffff;
+    font-size: 0.65rem;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 3px;
 }
 
 /* Màn 17: New Postbox & Feed Post Cards */
 .new-postbox {
     display: flex;
     gap: 14px;
-    padding: 18px;
+    padding: 18px 20px;
 }
 
 .feed-post-card {
@@ -610,10 +857,10 @@ body.app-layout-body {
 /* Màn 18: Tag Chips Selector & Cover Upload Preview */
 .edit-room-cover-preview {
     width: 100%;
-    height: 185px;
-    border-radius: 10px;
+    height: 250px;
+    border-radius: 6px;
     object-fit: cover;
-    border: 1px dashed #cbd5e1;
+    border: 1px solid #dce3eb;
     background: #f8fafc;
 }
 
@@ -626,20 +873,27 @@ body.app-layout-body {
 .tag-check-label {
     cursor: pointer;
     user-select: none;
-    padding: 6px 14px;
+    padding: 5px 13px;
     border-radius: 50px;
     border: 1px solid #cbd5e1;
     background: #ffffff;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     font-weight: 500;
     color: #475569;
     transition: all 0.15s ease;
 }
 
 .btn-check:checked + .tag-check-label {
-    background: var(--app-primary);
-    border-color: var(--app-primary);
-    color: #ffffff;
+    background: var(--app-mint-chip);
+    border-color: #3dc98d;
+    color: #0f5132;
+    font-weight: 600;
+}
+
+@media (max-width: 991.98px) {
+    .app-page-title {
+        padding: 0 14px;
+    }
 }
 
 @media (max-width: 576px) {

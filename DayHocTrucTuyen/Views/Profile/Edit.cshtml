@@ -58,23 +58,23 @@
 
                         <div class="row g-3 mb-4">
                             <div class="col-md-6">
-                                <label asp-for="HoLot" class="form-label small fw-semibold">Họ lót</label>
-                                <input asp-for="HoLot" class="form-control" placeholder="Nhập họ lót..." />
+                                <label asp-for="HoLot" class="form-label small fw-semibold">Họ Lót</label>
+                                <input asp-for="HoLot" class="form-control figma-soft-input" placeholder="Nhập họ lót..." />
                                 <span asp-validation-for="HoLot" class="text-danger small"></span>
                             </div>
 
                             <div class="col-md-6">
                                 <label asp-for="Ten" class="form-label small fw-semibold">Tên <span class="text-danger">*</span></label>
-                                <input asp-for="Ten" class="form-control" placeholder="Nhập tên..." required />
+                                <input asp-for="Ten" class="form-control figma-soft-input" placeholder="Nhập tên..." required />
                                 <span asp-validation-for="Ten" class="text-danger small"></span>
                             </div>
 
                             <!-- Ngày sinh * theo thiết kế Ngày / Tháng / Năm (Màn 13) -->
                             <div class="col-md-7">
-                                <label class="form-label small fw-semibold">Ngày sinh <span class="text-danger">*</span></label>
+                                <label class="form-label small fw-semibold">Ngày Sinh <span class="text-danger">*</span></label>
                                 <div class="row g-2">
                                     <div class="col-4">
-                                        <select id="dobDay" class="form-select" aria-label="Ngày sinh">
+                                        <select id="dobDay" class="form-select figma-soft-input" aria-label="Ngày sinh">
                                             @for (int d = 1; d <= 31; d++)
                                             {
                                                 <option value="@d" selected="@(dob.Day == d ? "selected" : null)">Ngày @d</option>
@@ -82,7 +82,7 @@
                                         </select>
                                     </div>
                                     <div class="col-4">
-                                        <select id="dobMonth" class="form-select" aria-label="Tháng sinh">
+                                        <select id="dobMonth" class="form-select figma-soft-input" aria-label="Tháng sinh">
                                             @for (int m = 1; m <= 12; m++)
                                             {
                                                 <option value="@m" selected="@(dob.Month == m ? "selected" : null)">Tháng @m</option>
@@ -90,7 +90,7 @@
                                         </select>
                                     </div>
                                     <div class="col-4">
-                                        <select id="dobYear" class="form-select" aria-label="Năm sinh">
+                                        <select id="dobYear" class="form-select figma-soft-input" aria-label="Năm sinh">
                                             @for (int y = currentYear; y >= 1950; y--)
                                             {
                                                 <option value="@y" selected="@(dob.Year == y ? "selected" : null)">Năm @y</option>
@@ -103,8 +103,8 @@
                             </div>
 
                             <div class="col-md-5">
-                                <label asp-for="GioiTinh" class="form-label small fw-semibold">Giới tính <span class="text-danger">*</span></label>
-                                <select asp-for="GioiTinh" class="form-select" required>
+                                <label asp-for="GioiTinh" class="form-label small fw-semibold">Giới Tính <span class="text-danger">*</span></label>
+                                <select asp-for="GioiTinh" class="form-select figma-soft-input" required>
                                     <option value="Nam">Nam</option>
                                     <option value="Nữ">Nữ</option>
                                     <option value="Khác">Khác</option>
@@ -121,20 +121,20 @@
                         <div class="row g-3 mb-3">
                             <div class="col-md-6">
                                 <label asp-for="Sdt" class="form-label small fw-semibold">SĐT <span class="text-danger">*</span></label>
-                                <input asp-for="Sdt" class="form-control" placeholder="0356568538" required />
+                                <input asp-for="Sdt" class="form-control figma-soft-input" placeholder="0356568538" required />
                                 <span asp-validation-for="Sdt" class="text-danger small"></span>
                             </div>
 
                             <div class="col-md-6">
-                                <label asp-for="BiDanh" class="form-label small fw-semibold">Bí danh</label>
-                                <input asp-for="BiDanh" class="form-control" placeholder="@Model.MaNd" />
+                                <label asp-for="BiDanh" class="form-label small fw-semibold">Bí Danh</label>
+                                <input asp-for="BiDanh" class="form-control figma-soft-input" placeholder="@Model.MaNd" />
                                 <div class="form-text">Đường dẫn rút gọn: <code>/profile/info/@(string.IsNullOrWhiteSpace(Model.BiDanh) ? Model.MaNd : Model.BiDanh)</code></div>
                                 <span asp-validation-for="BiDanh" class="text-danger small"></span>
                             </div>
 
                             <div class="col-12">
-                                <label asp-for="MoTa" class="form-label small fw-semibold">Mô tả</label>
-                                <textarea asp-for="MoTa" class="form-control" rows="4" maxlength="500" placeholder="Nhập mô tả..."></textarea>
+                                <label asp-for="MoTa" class="form-label small fw-semibold">Mô Tả</label>
+                                <textarea asp-for="MoTa" class="form-control figma-soft-input" rows="4" maxlength="500" placeholder="Nhập mô tả..."></textarea>
                                 <span asp-validation-for="MoTa" class="text-danger small"></span>
                             </div>
                         </div>
@@ -142,10 +142,8 @@
                         <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 pt-3 border-top">
                             <span class="small text-muted"><span class="text-danger">(*)</span> là bắt buộc nhập</span>
                             <div class="d-flex gap-2">
-                                <a href="/profile/info/@Model.MaNd" class="btn btn-light px-4">Hủy</a>
-                                <button type="submit" class="btn btn-primary-app px-4 fw-semibold">
-                                    <i class="bi bi-check2-circle me-1"></i>Lưu lại
-                                </button>
+                                <a href="/profile/info/@Model.MaNd" class="btn btn-pill-muted">Hủy</a>
+                                <button type="submit" class="btn btn-pill-coral">Lưu lại</button>
                             </div>
                         </div>
                     </form>

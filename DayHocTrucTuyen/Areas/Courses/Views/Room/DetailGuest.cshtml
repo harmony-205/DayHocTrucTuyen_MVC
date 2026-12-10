@@ -3,6 +3,7 @@
     var lop = Model.LopHoc;
     ViewData["Title"] = lop.TenLop;
     ViewData["PageTitle"] = lop.TenLop;
+    ViewData["CourseCoverIsGuest"] = true;
 }
 
 @section SubHeader {
@@ -81,11 +82,11 @@
         @Html.AntiForgeryToken()
         <input type="hidden" name="id" value="@lop.MaLop" />
         <button type="submit"
-                class="btn btn-primary btn-lg fw-bold px-5"
+                class="btn btn-pill-coral px-5 py-2 shadow-sm"
                 data-join-price="@lop.GiaTien"
                 data-join-price-label="@lop.DinhDangGiaTien()"
                 @(lop.TrangThai ? "" : "disabled")>
-            <i class="bi bi-door-open-fill me-2"></i>Tham gia lớp
+            <i class="bi bi-door-open-fill me-2"></i>Tham Gia Ngay (@lop.DinhDangGiaTien())
         </button>
     </form>
 </div>

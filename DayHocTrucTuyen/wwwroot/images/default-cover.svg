@@ -1,12 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 400" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMid slice">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1440" y2="400" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#1E293B"/>
-      <stop offset="0.5" stop-color="#334155"/>
-      <stop offset="1" stop-color="#0F766E"/>
+    <linearGradient id="oceanBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#172554"/>
+      <stop offset="45%" stop-color="#1d4ed8"/>
+      <stop offset="80%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="lightBeam" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  <rect width="1440" height="400" fill="url(#bg)"/>
-  <circle cx="1220" cy="80" r="180" fill="#FFFFFF" fill-opacity="0.05"/>
-  <circle cx="240" cy="340" r="220" fill="#FA6342" fill-opacity="0.12"/>
+  <rect width="1440" height="360" fill="url(#oceanBg)"/>
+  <polygon points="820,0 1280,0 1050,360 560,360" fill="url(#lightBeam)"/>
+  <polygon points="240,0 560,0 380,360 110,360" fill="url(#lightBeam)" opacity="0.65"/>
+  <!-- Architectural window frame motif (matching Figma aquarium/window aesthetic) -->
+  <g stroke="#1e3a8a" stroke-opacity="0.45" stroke-width="10" fill="none">
+    <line x1="220" y1="0" x2="220" y2="360"/>
+    <line x1="560" y1="0" x2="560" y2="360"/>
+    <line x1="900" y1="0" x2="900" y2="360"/>
+    <line x1="1220" y1="0" x2="1220" y2="360"/>
+    <line x1="0" y1="220" x2="1440" y2="220" stroke-width="6"/>
+  </g>
+  <g fill="#7dd3fc" fill-opacity="0.35">
+    <circle cx="990" cy="115" r="6"/><circle cx="1025" cy="95" r="4"/>
+    <circle cx="1140" cy="180" r="8"/><circle cx="430" cy="140" r="5"/>
+    <circle cx="670" cy="90" r="7"/><circle cx="1290" cy="145" r="6"/>
+  </g>
 </svg>

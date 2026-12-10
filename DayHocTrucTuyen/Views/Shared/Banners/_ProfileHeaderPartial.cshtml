@@ -6,30 +6,44 @@
 <div class="profile-header-card">
     <div class="profile-cover-box">
         <img id="profileCoverImg" class="cover-img" src="@u.LayUrlAnhBia()" alt="Ảnh bìa" />
+
+        @if (Model.ShowWalletControls)
+        {
+            <!-- Nút Nâng cấp tài khoản màu cam bo tròn góc trên phải (Figma Màn 10) -->
+            <div class="profile-cover-top-actions">
+                <a href="/account/Upgrade" class="btn btn-pill-coral btn-sm shadow-sm">Nâng cấp tài khoản</a>
+            </div>
+        }
+
         <div class="profile-cover-actions">
             @if (Model.ShowWalletControls)
             {
-                <a href="/account/Upgrade" class="btn btn-sm btn-warning fw-semibold">Nâng cấp tài khoản</a>
-                <button type="button" class="btn btn-sm btn-light" data-bs-toggle="modal" data-bs-target="#depositMomoModal" title="Nạp tiền qua MoMo"><i class="bi bi-credit-card-2-front"></i></button>
-                @if (u.LaGiaoVien)
-                {
-                    <button type="button" class="btn btn-sm btn-light" data-bs-toggle="modal" data-bs-target="#withdrawRequestModal" title="Rút tiền"><i class="bi bi-cash-coin"></i></button>
-                }
+                <div class="profile-wallet-pill-group">
+                    <button type="button" class="btn-wallet-circle deposit-red" data-bs-toggle="modal" data-bs-target="#depositMomoModal" title="Nạp tiền qua MoMo">
+                        <i class="bi bi-currency-dollar"></i>
+                    </button>
+                    @if (u.LaGiaoVien || u.LaAdmin)
+                    {
+                        <button type="button" class="btn-wallet-circle withdraw-purple" data-bs-toggle="modal" data-bs-target="#withdrawRequestModal" title="Yêu cầu rút tiền">
+                            <i class="bi bi-cash-stack"></i>
+                        </button>
+                    }
+                </div>
             }
             @if (Model.IsOwnProfile && Model.ShowEditMediaControls)
             {
-                <button type="button" class="btn btn-sm btn-light fw-semibold shadow-sm" data-bs-toggle="modal" data-bs-target="#changeBgModal" title="Đổi ảnh bìa">
+                <button type="button" class="btn btn-sm btn-light rounded-pill px-3 fw-semibold shadow-sm" data-bs-toggle="modal" data-bs-target="#changeBgModal" title="Đổi ảnh bìa">
                     <i class="bi bi-camera-fill me-1"></i>Đổi ảnh bìa
                 </button>
             }
             @if (!Model.IsOwnProfile)
             {
-                <a href="/user/mess?to=@u.MaNd" class="btn btn-sm btn-light fw-semibold shadow-sm" title="Nhắn tin trực tiếp">
+                <a href="/user/mess?to=@u.MaNd" class="btn btn-sm btn-light rounded-pill px-3 fw-semibold shadow-sm" title="Nhắn tin trực tiếp">
                     <i class="bi bi-chat-dots-fill me-1"></i>Nhắn tin
                 </a>
                 <button type="button"
                         id="btnLikeProfile"
-                        class="btn btn-sm @(Model.DaYeuThich ? "btn-danger" : "btn-light") fw-semibold shadow-sm"
+                        class="btn btn-sm rounded-pill px-3 @(Model.DaYeuThich ? "btn-danger" : "btn-light") fw-semibold shadow-sm"
                         data-like-profile="@u.MaNd"
                         data-liked="@(Model.DaYeuThich ? "true" : "false")"
                         title="@(Model.DaYeuThich ? "Bỏ yêu thích trang cá nhân" : "Yêu thích trang cá nhân")">
@@ -55,7 +69,7 @@
                     </button>
                 }
             </span>
-            <div class="pb-2">
+            <div class="pb-1">
                 <div class="fw-bold fs-5 text-dark d-flex align-items-center gap-2 flex-wrap">
                     <span>@u.HoTen</span>
                     @if (u.DangCoGoiNangCapHieuLuc() && u.TrangThaiNangCap?.MaGoiNavigation != null)
@@ -71,18 +85,18 @@
 
         @if (Model.ShowWalletControls)
         {
-            <div class="text-end">
-                <div class="small text-muted">Số dư ví</div>
-                <div class="fw-bold text-success">@Model.SoDuViFormatted</div>
+            <div class="text-end ms-auto">
+                <div class="small fw-semibold text-dark">Số dư ví</div>
+                <div class="fw-bold" style="color: var(--app-primary);">@Model.SoDuViFormatted</div>
             </div>
         }
         else if (Model.IsOwnProfile && Model.ShowEditMediaControls)
         {
-            <div class="d-flex align-items-center gap-2 mt-2 mt-md-0">
-                <a href="/account/Upgrade" class="btn btn-sm btn-outline-warning text-dark fw-semibold">
-                    <i class="bi bi-gem me-1"></i>Nâng cấp tài khoản
+            <div class="d-flex align-items-center gap-2 mt-2 mt-md-0 ms-auto">
+                <a href="/account/Upgrade" class="btn btn-sm btn-outline-secondary rounded-pill px-3 fw-semibold">
+                    <i class="bi bi-gem me-1 text-warning"></i>Nâng cấp
                 </a>
-                <a href="/profile/edit" class="btn btn-sm btn-primary-app fw-semibold">
+                <a href="/profile/edit" class="btn btn-sm btn-pill-coral">
                     <i class="bi bi-pencil-square me-1"></i>Chỉnh sửa thông tin
                 </a>
             </div>

@@ -6,55 +6,65 @@
     </a>
 
     <div class="flex-grow-1 min-w-0 d-flex flex-column justify-content-between">
-        <div>
-            <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-1">
-                <div class="d-flex flex-wrap align-items-center gap-2">
-                    <h5 class="fw-bold mb-0">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+            <div class="min-w-0">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                    <h6 class="fw-bold mb-0">
                         <a href="/courses/room/detail/@Model.BiDanh" class="text-dark text-decoration-none">@Model.TenLop</a>
-                    </h5>
-                    <span class="badge @(Model.LaMienPhi ? "bg-success-subtle text-success" : "bg-warning-subtle text-dark")">
-                        @Model.GiaTienFormatted
-                    </span>
+                    </h6>
+                    @if (!Model.LaMienPhi)
+                    {
+                        <span class="badge bg-warning-subtle text-dark">@Model.GiaTienFormatted</span>
+                    }
                     @if (!Model.TrangThai)
                     {
                         <span class="badge bg-danger">Tạm khóa</span>
                     }
                 </div>
 
+                <p class="small text-muted mb-2" style="display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;">
+                    @Model.MoTa
+                </p>
+
+                <div class="d-flex flex-wrap align-items-center gap-2 small text-muted mb-2">
+                    <span class="user-avatar-wrap @Model.AvatarFrameGiaoVien">
+                        <img src="@Model.AvatarGiaoVien" alt="@Model.TenGiaoVien" width="24" height="24" class="rounded-circle object-fit-cover border" />
+                    </span>
+                    <a href="/profile/info/@Model.MaGiaoVien" class="text-decoration-underline text-muted">@Model.TenGiaoVien</a>
+                    <span>là giáo viên</span>
+                    <span class="ms-1"><i class="bi bi-clock me-1"></i>Ngày @Model.NgayHienThi.ToString("dd") tháng @Model.NgayHienThi.ToString("MM") năm @Model.NgayHienThi.ToString("yyyy")</span>
+                </div>
+            </div>
+
+            <!-- Cột phải trong thẻ (Mint Tag Chips + Trạng thái thành viên + Chỉnh sửa) khớp Figma Màn 15 -->
+            <div class="text-end d-flex flex-column align-items-end gap-2">
+                <div class="d-flex flex-wrap justify-content-end gap-1">
+                    @foreach (var tag in Model.Tags.Take(3))
+                    {
+                        <span class="classroom-tag-chip">@tag</span>
+                    }
+                </div>
+
+                <div class="small fw-medium" style="color: var(--app-cyan);">
+                    @(Model.SoThanhVien == 0 ? "Chưa có thành viên nào !" : $"{Model.SoThanhVien} thành viên")
+                </div>
+
                 @if (Model.LaChuLop)
                 {
-                    <a href="/courses/room/edit/@Model.MaLop" class="btn btn-sm btn-outline-primary fw-semibold">
+                    <a href="/courses/room/edit/@Model.MaLop" class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-0 small fw-semibold">
                         <i class="bi bi-pencil-square me-1"></i>Chỉnh sửa
                     </a>
                 }
             </div>
-
-            <p class="small text-muted mb-2" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">
-                @Model.MoTa
-            </p>
         </div>
 
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-1 border-top">
-            <div class="d-flex align-items-center gap-2 small">
-                <span class="user-avatar-wrap @Model.AvatarFrameGiaoVien">
-                    <img src="@Model.AvatarGiaoVien" alt="@Model.TenGiaoVien" width="28" height="28" class="rounded-circle object-fit-cover" />
-                </span>
-                <a href="/profile/info/@Model.MaGiaoVien" class="fw-semibold text-dark text-decoration-none">@Model.TenGiaoVien</a>
-                <span class="text-muted">@Model.VaiTroNhan</span>
-                <span class="text-muted d-none d-md-inline">• Ngày @Model.NgayHienThi.ToString("dd") tháng @Model.NgayHienThi.ToString("MM") năm @Model.NgayHienThi.ToString("yyyy")</span>
-            </div>
-
-            <div class="d-flex flex-wrap align-items-center gap-2">
-                @foreach (var tag in Model.Tags.Take(3))
-                {
-                    <span class="classroom-tag-chip">@tag</span>
-                }
-                <span class="small text-muted ms-1" title="Lượt cảm xúc"><i class="bi bi-heart me-1"></i>@Model.SoCamXuc</span>
-                <span class="small text-muted" title="Số bài đăng"><i class="bi bi-file-earmark-post me-1"></i>@Model.SoBaiDang</span>
-                <span class="small text-muted" title="Thành viên">
-                    <i class="bi bi-people me-1"></i>@(Model.SoThanhVien == 0 ? "Chưa có thành viên nào !" : $"{Model.SoThanhVien}")
-                </span>
-            </div>
+        <div class="d-flex align-items-center gap-3 small text-muted pt-1">
+            <span title="Cảm xúc"><i class="bi bi-heart-fill me-1 opacity-75"></i>@Model.SoCamXuc</span>
+            <span title="Bài đăng"><i class="bi bi-chat-dots-fill me-1 opacity-75"></i>@Model.SoBaiDang</span>
+            <span title="Thành viên"><i class="bi bi-people-fill me-1 opacity-75"></i>@Model.SoThanhVien</span>
+            <a href="#" class="text-muted" data-copy-link="@($"{Context.Request.Scheme}://{Context.Request.Host}/courses/room/detail/{Model.BiDanh}")" title="Sao chép liên kết lớp">
+                <i class="bi bi-link-45deg fs-6"></i>
+            </a>
         </div>
     </div>
 </div>

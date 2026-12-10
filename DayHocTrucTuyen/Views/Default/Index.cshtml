@@ -3,10 +3,10 @@
     ViewData["Title"] = "Trang chủ";
     var tagIcons = new[]
     {
-        "bi-globe2 text-primary", "bi-filetype-cs text-purple", "bi-database text-success",
-        "bi-hdd-network text-danger", "bi-diagram-3 text-warning", "bi-filetype-html text-danger",
-        "bi-filetype-css text-info", "bi-filetype-js text-warning", "bi-shield-lock text-success",
-        "bi-cpu text-primary", "bi-filetype-php text-indigo", "bi-code-slash text-secondary"
+        "bi-code-square text-warning", "bi-braces-asterisk text-primary", "bi-database-fill text-danger",
+        "bi-grid-1x2-fill text-purple", "bi-graph-up text-info", "bi-filetype-html text-danger",
+        "bi-filetype-css text-info", "bi-list-ul text-primary", "bi-envelope-lock text-warning",
+        "bi-cpu-fill text-danger", "bi-music-note-beamed text-danger", "bi-code-slash text-info"
     };
 }
 
@@ -14,21 +14,14 @@
     <section class="public-hero">
         <div class="container">
             <div class="col-lg-8">
-                <h1>Học tập hôm nay,<br />Vững bước tương lai</h1>
-                <p class="lead mb-4 opacity-90">
-                    Nền tảng Dạy Học Trực Tuyến tích hợp lớp học thông minh, phòng thi trắc nghiệm tính giờ,
-                    trò chuyện thời gian thực và thanh toán tiện lợi.
+                <h1>Học hôm nay,<br />Dẫn đầu ngày mai</h1>
+                <p class="hero-subtitle">
+                    Chúng tôi có những giảng viên đầy chuyên môn và tâm huyết với nghề nhà giáo.
                 </p>
                 <div class="d-flex flex-wrap gap-3">
-                    <a href="/default/courses" class="btn btn-lg btn-success rounded-pill px-4 fw-semibold">Khám phá khóa học</a>
-                    @if (User.Identity?.IsAuthenticated != true)
-                    {
-                        <a href="/account/createAccount" class="btn btn-lg btn-outline-light rounded-pill px-4 fw-semibold">Đăng ký miễn phí</a>
-                    }
-                    else
-                    {
-                        <a href="/courses/room" class="btn btn-lg btn-outline-light rounded-pill px-4 fw-semibold">Lớp học của tôi</a>
-                    }
+                    <a href="@(User.Identity?.IsAuthenticated == true ? "/courses/room" : "/default/courses")" class="btn-hero-outline">
+                        Bắt đầu ngay
+                    </a>
                 </div>
             </div>
         </div>
@@ -55,13 +48,9 @@
 <!-- Why Us Section -->
 <partial name="_WhyUsSectionPartial" />
 
-<!-- Features / Topics Tag Grid -->
-<section class="py-5 bg-light">
+<!-- Features / Topics Tag Grid (Figma Màn 4: 4 cột nền trắng viền mảnh) -->
+<section class="py-4 bg-white">
     <div class="container">
-        <div class="mb-4">
-            <span class="text-uppercase small fw-bold text-success">Chủ đề nổi bật</span>
-            <h2 class="fw-bold mt-1" style="color: var(--pub-heading);">Khám phá theo lĩnh vực</h2>
-        </div>
         <div class="row g-3">
             @for (int i = 0; i < Model.DanhSachTag.Count; i++)
             {
@@ -78,15 +67,12 @@
     </div>
 </section>
 
-<!-- Popular Courses Section -->
+<!-- Popular Courses Section (Figma Màn 4) -->
 <section class="py-5 bg-white">
     <div class="container">
-        <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
-            <div>
-                <span class="text-uppercase small fw-bold text-success">Khóa học</span>
-                <h2 class="fw-bold mt-1 mb-0" style="color: var(--pub-heading);">Các khóa học phổ biến</h2>
-            </div>
-            <a href="/default/courses" class="btn btn-outline-success rounded-pill px-4">Xem tất cả <i class="bi bi-arrow-right ms-1"></i></a>
+        <div class="mb-4">
+            <div class="pub-section-eyebrow">Khóa học</div>
+            <h2 class="pub-section-title mb-0">Các khóa học phổ biến</h2>
         </div>
 
         @if (Model.KhoaHocPhoBien.Count == 0)

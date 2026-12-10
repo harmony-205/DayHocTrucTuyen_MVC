@@ -1,23 +1,23 @@
 @model PublicCourseCardVM
 
 <div class="public-course-card">
-    <a href="/courses/room/detail/@Model.BiDanh" class="d-block overflow-hidden">
+    <a href="/courses/room/detail/@Model.BiDanh" class="public-course-media">
+        <span class="course-corner-ribbon @(Model.LaMienPhi ? "" : "is-paid")">@Model.GiaTienFormatted</span>
         <img src="@Model.ImgBia" alt="@Model.TenLop" class="public-course-thumb" />
     </a>
     <div class="public-course-body">
-        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-            <div class="d-flex flex-wrap gap-1">
-                @foreach (var tag in Model.Tags.Take(2))
-                {
-                    <a href="/default/courses?tag=@Uri.EscapeDataString(tag)" class="course-tag-pill">@tag</a>
-                }
-            </div>
-            <span class="course-price-text text-nowrap @(Model.LaMienPhi ? "text-success" : "text-danger")">
-                @Model.GiaTienFormatted
-            </span>
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            @if (Model.Tags.Count > 0)
+            {
+                <a href="/default/courses?tag=@Uri.EscapeDataString(Model.Tags[0])" class="course-tag-pill">@Model.Tags[0]</a>
+            }
+            @if (Model.Tags.Count > 1)
+            {
+                <a href="/default/courses?tag=@Uri.EscapeDataString(Model.Tags[1])" class="course-tag-pill ms-auto">@Model.Tags[1]</a>
+            }
         </div>
 
-        <h5 class="fw-bold mb-2">
+        <h5 class="fw-bold mb-2 fs-6">
             <a href="/courses/room/detail/@Model.BiDanh" class="text-dark">@Model.TenLop</a>
         </h5>
 
@@ -27,12 +27,12 @@
 
         <div class="course-instructor-bar">
             <div class="d-flex align-items-center gap-2">
-                <img src="@Model.AvatarGiaoVien" alt="@Model.TenGiaoVien" width="36" height="36" class="rounded-circle object-fit-cover" />
-                <span class="small fw-semibold text-dark">@Model.TenGiaoVien</span>
+                <img src="@Model.AvatarGiaoVien" alt="@Model.TenGiaoVien" width="32" height="32" class="rounded-circle object-fit-cover border" />
+                <span class="course-instructor-name">@Model.TenGiaoVien</span>
             </div>
             <div class="small text-muted d-flex align-items-center gap-3">
-                <span title="Số học viên"><i class="bi bi-people me-1"></i>@Model.SoThanhVien</span>
-                <span title="Lượt quan tâm"><i class="bi bi-eye me-1"></i>@Model.SoLuotTruyCap</span>
+                <span title="Số học viên"><i class="bi bi-person me-1"></i>@Model.SoThanhVien</span>
+                <span title="Lượt quan tâm"><i class="bi bi-heart me-1"></i>@Model.SoLuotTruyCap</span>
             </div>
         </div>
     </div>

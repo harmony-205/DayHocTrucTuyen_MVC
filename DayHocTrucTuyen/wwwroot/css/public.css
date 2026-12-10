@@ -1,8 +1,8 @@
-/* Public Layout Styles — Screens 4, 5, 6, 7, 8 */
+/* Public Layout Styles — Figma Sky Blue Theme (Screens 4, 5, 6, 7, 8) */
 .public-header {
     height: 73px;
     background: #ffffff;
-    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
     position: sticky;
     top: 0;
     z-index: 1030;
@@ -14,9 +14,9 @@
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    font-size: 1.35rem;
+    font-size: 1.25rem;
     font-weight: 700;
-    color: var(--pub-primary);
+    color: #1e293b;
 }
 
 .public-nav-list {
@@ -25,15 +25,15 @@
     list-style: none;
     margin: 0;
     padding: 0;
-    gap: 6px;
+    gap: 4px;
 }
 
 .public-nav-link {
-    padding: 8px 16px;
+    padding: 8px 15px;
     font-weight: 500;
-    color: var(--pub-heading);
+    color: #37423b;
     border-radius: 6px;
-    font-size: 0.96rem;
+    font-size: 0.94rem;
 }
 
 .public-nav-link:hover,
@@ -41,47 +41,80 @@
     color: var(--pub-primary);
 }
 
+.public-user-link {
+    color: var(--pub-primary);
+    font-weight: 500;
+    font-size: 0.94rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 10px;
+}
+
+.public-user-link:hover {
+    color: var(--pub-primary-hover);
+}
+
 .btn-public-cta {
     background: var(--pub-primary);
     color: #ffffff;
     border-radius: 50px;
-    padding: 8px 22px;
-    font-weight: 600;
+    padding: 8px 24px;
+    font-weight: 500;
     font-size: 0.92rem;
+    border: 1px solid var(--pub-primary);
 }
 
 .btn-public-cta:hover {
     background: var(--pub-primary-hover);
+    border-color: var(--pub-primary-hover);
     color: #ffffff;
 }
 
-/* Public Page Banner / Breadcrumbs (Screens 5, 6, 7, 8 — 127px-148px) */
+.btn-public-outline {
+    background: transparent;
+    color: var(--pub-primary);
+    border: 1px solid var(--pub-primary);
+    border-radius: 50px;
+    padding: 8px 24px;
+    font-weight: 500;
+    font-size: 0.92rem;
+}
+
+.btn-public-outline:hover {
+    background: var(--pub-primary);
+    color: #ffffff;
+}
+
+/* Public Page Banner (Screens 5, 6, 7, 8 — Bright Sky Blue #4DC4F9) */
 .public-page-banner {
     background: var(--pub-primary);
     color: #ffffff;
-    padding: 32px 0;
+    padding: 34px 0 36px;
     text-align: center;
 }
 
 .public-page-banner h2 {
-    font-size: 1.95rem;
-    font-weight: 700;
-    margin-bottom: 8px;
+    font-size: 2rem;
+    font-weight: 400;
+    margin-bottom: 10px;
 }
 
 .public-page-banner p {
     margin-bottom: 0;
-    color: rgba(255, 255, 255, 0.92);
-    max-width: 980px;
+    color: rgba(255, 255, 255, 0.95);
+    max-width: 1020px;
     margin-inline: auto;
-    font-size: 0.96rem;
+    font-size: 0.92rem;
+    line-height: 1.6;
 }
 
 /* Hero Section (Screen 4 — Trang chủ) */
 .public-hero {
-    min-height: 540px;
-    background: linear-gradient(90deg, rgba(17, 24, 39, 0.78) 0%, rgba(17, 24, 39, 0.45) 100%),
-                url('/images/default-cover.svg') center/cover no-repeat;
+    min-height: 520px;
+    background:
+        linear-gradient(90deg, rgba(24, 30, 42, 0.72) 0%, rgba(24, 30, 42, 0.48) 55%, rgba(24, 30, 42, 0.56) 100%),
+        url('/images/default-cover.svg') center/cover no-repeat;
     display: flex;
     align-items: center;
     color: #ffffff;
@@ -89,20 +122,73 @@
 }
 
 .public-hero h1 {
-    font-size: 2.75rem;
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.18;
+    margin-bottom: 14px;
+    color: #ffffff;
+}
+
+.public-hero p.hero-subtitle {
+    font-size: 1.22rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.92);
+    margin-bottom: 28px;
+}
+
+.btn-hero-outline {
+    display: inline-block;
+    border: 2px solid #ffffff;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 50px;
+    padding: 10px 34px;
+    font-size: 0.96rem;
+    font-weight: 500;
+}
+
+.btn-hero-outline:hover {
+    background: var(--pub-primary);
+    border-color: var(--pub-primary);
+    color: #ffffff;
+}
+
+/* Section Title Accent (KHÓA HỌC ──── / CÁC KHÓA HỌC PHỔ BIẾN) */
+.pub-section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #94a3b8;
+    margin-bottom: 4px;
+}
+
+.pub-section-eyebrow::after {
+    content: "";
+    width: 110px;
+    height: 1.5px;
+    background: #86e3ce;
+}
+
+.pub-section-title {
+    font-size: 2.1rem;
     font-weight: 800;
-    line-height: 1.2;
-    margin-bottom: 18px;
+    text-transform: uppercase;
+    color: #37423b;
+    letter-spacing: -0.01em;
 }
 
 /* Counts Section */
 .public-counts-section {
     background: #f6f7f6;
-    padding: 40px 0;
+    padding: 44px 0;
 }
 
 .public-stat-number {
-    font-size: 2.6rem;
+    font-size: 2.85rem;
     font-weight: 700;
     color: var(--pub-primary);
     line-height: 1.1;
@@ -112,24 +198,41 @@
 .why-us-content-box {
     background: var(--pub-primary);
     color: #ffffff;
-    border-radius: 8px;
-    padding: 32px 28px;
+    border-radius: 6px;
+    padding: 34px 30px;
     height: 100%;
+}
+
+.why-us-btn-soft {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    border-radius: 50px;
+    padding: 8px 28px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.why-us-btn-soft:hover {
+    background: #ffffff;
+    color: var(--pub-primary);
 }
 
 .why-us-feature-box {
     background: #ffffff;
     border: 1px solid #eef0ef;
-    border-radius: 8px;
-    padding: 32px 22px;
+    border-radius: 4px;
+    padding: 36px 24px;
     text-align: center;
     height: 100%;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .why-us-feature-box:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.05);
 }
 
 .why-us-icon {
@@ -141,11 +244,11 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.75rem;
-    margin-bottom: 18px;
+    font-size: 1.7rem;
+    margin-bottom: 22px;
 }
 
-/* Tag Feature Pill Box (Screen 4) */
+/* Tag Feature Pill Box (Screen 4 — clean white 4-col bordered boxes) */
 .topic-feature-item {
     display: flex;
     align-items: center;
@@ -153,9 +256,10 @@
     padding: 18px 20px;
     border: 1px solid #eef0ef;
     background: #ffffff;
-    border-radius: 6px;
+    border-radius: 4px;
     font-weight: 600;
-    color: var(--pub-heading);
+    font-size: 0.94rem;
+    color: #37423b;
     transition: border-color 0.2s ease, color 0.2s ease;
 }
 
@@ -164,37 +268,60 @@
     color: var(--pub-primary);
 }
 
-/* Course Search Bar (Screen 6 — 864x43.4) */
+/* Course Search Bar (Screen 6 — Pill border, icons inside right end) */
 .public-course-search {
-    max-width: 864px;
-    margin: 28px auto 10px;
+    max-width: 780px;
+    margin: 28px auto 16px;
     position: relative;
 }
 
 .public-course-search input {
-    height: 46px;
+    height: 44px;
     border-radius: 50px;
     padding-left: 24px;
-    padding-right: 92px;
-    border: 1px solid #d1d5db;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    padding-right: 88px;
+    border: 1px solid #94a3b8;
+    font-size: 0.94rem;
+    background: #ffffff;
+}
+
+.public-course-search input:focus {
+    border-color: var(--pub-primary);
+    box-shadow: 0 0 0 3px rgba(77, 196, 249, 0.18);
 }
 
 .public-course-search .search-actions {
     position: absolute;
-    right: 14px;
+    right: 12px;
     top: 50%;
     transform: translateY(-50%);
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
 }
 
-/* Public Course Card (416x471 in Figma) */
+.public-course-search .search-icon-btn {
+    border: none;
+    background: transparent;
+    color: #334155;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.public-course-search .search-icon-btn:hover {
+    color: var(--pub-primary);
+    background: #f1f5f9;
+}
+
+/* Public Course Card (Figma Screens 4 & 6 — Diagonal Top-Right Corner Ribbon + Solid Sky-Blue Tags) */
 .public-course-card {
     background: #ffffff;
     border: 1px solid #eef0ef;
-    border-radius: 8px;
+    border-radius: 6px;
     overflow: hidden;
     height: 100%;
     display: flex;
@@ -205,17 +332,45 @@
 
 .public-course-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.07);
+}
+
+.public-course-media {
+    position: relative;
+    overflow: hidden;
+    display: block;
 }
 
 .public-course-thumb {
-    height: 220px;
+    height: 218px;
     width: 100%;
     object-fit: cover;
+    display: block;
+}
+
+.course-corner-ribbon {
+    position: absolute;
+    top: 18px;
+    right: -34px;
+    width: 130px;
+    padding: 4px 0;
+    text-align: center;
+    transform: rotate(45deg);
+    background: var(--pub-ribbon-free);
+    color: #ffffff;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    z-index: 3;
+}
+
+.course-corner-ribbon.is-paid {
+    background: var(--pub-ribbon-paid);
 }
 
 .public-course-body {
-    padding: 18px;
+    padding: 16px 18px 18px;
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -224,16 +379,15 @@
 .course-tag-pill {
     background: var(--pub-primary);
     color: #ffffff;
-    font-size: 0.78rem;
-    font-weight: 600;
-    padding: 4px 12px;
-    border-radius: 4px;
+    font-size: 0.76rem;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 3px;
 }
 
-.course-price-text {
-    font-weight: 700;
-    color: var(--pub-heading);
-    font-size: 1rem;
+.course-tag-pill:hover {
+    background: var(--pub-primary-hover);
+    color: #ffffff;
 }
 
 .course-instructor-bar {
@@ -243,4 +397,69 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+}
+
+.course-instructor-name {
+    color: var(--pub-primary);
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+/* Events Overlapping Card (Screen 7 — Sự kiện) */
+.event-figma-card {
+    background: transparent;
+    border: none;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.event-figma-media {
+    height: 310px;
+    overflow: hidden;
+    position: relative;
+}
+
+.event-figma-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.event-figma-card:hover .event-figma-media img {
+    transform: scale(1.04);
+}
+
+.event-figma-body {
+    background: #ffffff;
+    margin: -56px 26px 0;
+    padding: 32px 30px 30px;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border-top: 3px solid #ffffff;
+    transition: border-color 0.25s ease;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+.event-figma-card:hover .event-figma-body {
+    border-top-color: var(--pub-primary);
+}
+
+/* Contact Info Icon Circle (Screen 8 — Liên hệ) */
+.contact-icon-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--pub-primary-soft);
+    color: var(--pub-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
 }

@@ -27,13 +27,12 @@
     <div id="manageLiveAlert" class="alert d-none shadow-sm" role="alert"></div>
 
     <div class="row g-4">
-        <!-- CỘT CHÍNH (9 cột): Biểu đồ thu/chi 12 tháng ECharts & Bảng lịch sử giao dịch (Màn 10) -->
+        <!-- CỘT CHÍNH (9 cột): Card thống nhất Biểu đồ thu/chi 12 tháng ECharts & Bảng lịch sử giao dịch (Figma Màn 10) -->
         <div class="col-lg-9">
-            <!-- 1. Thống kê chi tiết — Biểu đồ đường ECharts 12 tháng -->
             <div class="app-card">
                 <div class="widget-heading">
-                    <span><i class="bi bi-graph-up-arrow me-2 text-primary"></i>Thống kê chi tiết</span>
-                    <div class="d-flex align-items-center gap-2">
+                    <span><i class="bi bi-graph-up me-2" style="color: var(--app-primary);"></i>Lịch Sử Giao Dịch</span>
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
                         <span class="badge bg-success-subtle text-success border border-success-subtle" id="chartTotalInBadge">Thu: 0 VNĐ</span>
                         <span class="badge bg-danger-subtle text-danger border border-danger-subtle" id="chartTotalOutBadge">Chi: 0 VNĐ</span>
                         <select id="transYearSelect" class="form-select form-select-sm" style="width: auto;" aria-label="Chọn năm thống kê">
@@ -44,28 +43,25 @@
                         </select>
                     </div>
                 </div>
-                <div class="p-3 p-md-4">
-                    <div id="transHistoryChart" style="width: 100%; height: 340px;"></div>
-                </div>
-            </div>
 
-            <!-- 2. Lịch sử giao dịch — Bootstrap Table -->
-            <div class="app-card">
-                <div class="widget-heading">
-                    <span><i class="bi bi-clock-history me-2 text-primary"></i>Lịch sử giao dịch</span>
-                    <div class="d-flex align-items-center gap-2">
-                        <button type="button" class="btn btn-sm btn-success fw-semibold" data-bs-toggle="modal" data-bs-target="#depositMomoModal">
-                            <i class="bi bi-plus-circle me-1"></i>Nạp tiền MoMo
-                        </button>
-                        @if (u.LaGiaoVien || u.LaAdmin)
-                        {
-                            <button type="button" class="btn btn-sm btn-outline-primary fw-semibold" data-bs-toggle="modal" data-bs-target="#withdrawRequestModal">
-                                <i class="bi bi-cash-coin me-1"></i>Rút tiền
-                            </button>
-                        }
-                    </div>
-                </div>
                 <div class="p-3 p-md-4">
+                    <div id="transHistoryChart" style="width: 100%; height: 320px;"></div>
+
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-4 mb-3 pt-3 border-top">
+                        <h6 class="fw-bold mb-0" style="color: var(--app-primary);">Thống kê chi tiết</h6>
+                        <div class="d-flex align-items-center gap-2">
+                            <button type="button" class="btn btn-sm btn-pill-coral py-1 px-3" data-bs-toggle="modal" data-bs-target="#depositMomoModal">
+                                <i class="bi bi-plus-circle me-1"></i>Nạp tiền MoMo
+                            </button>
+                            @if (u.LaGiaoVien || u.LaAdmin)
+                            {
+                                <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-1 px-3 fw-semibold" data-bs-toggle="modal" data-bs-target="#withdrawRequestModal">
+                                    <i class="bi bi-cash-coin me-1"></i>Rút tiền
+                                </button>
+                            }
+                        </div>
+                    </div>
+
                     <table id="transHisTable"
                            class="table table-hover align-middle"
                            data-toggle="table"
@@ -82,10 +78,10 @@
                            data-locale="vi-VN">
                         <thead class="table-light">
                             <tr>
-                                <th data-field="thoiGian" data-sortable="true" data-width="180">Thời gian</th>
-                                <th data-field="soTienFormatted" data-sortable="true" data-sort-name="soTien" data-formatter="window.dhtTransAmountFormatter" data-width="150">Biến động</th>
-                                <th data-field="soDuFormatted" data-sortable="true" data-sort-name="soDu" data-width="150">Số dư</th>
-                                <th data-field="ghiChu" data-sortable="true">Ghi chú</th>
+                                <th data-field="thoiGian" data-sortable="true" data-width="180">Thời Gian</th>
+                                <th data-field="soTienFormatted" data-sortable="true" data-sort-name="soTien" data-formatter="window.dhtTransAmountFormatter" data-width="150">Số Tiền</th>
+                                <th data-field="soDuFormatted" data-sortable="true" data-sort-name="soDu" data-width="150">Số Dư</th>
+                                <th data-field="ghiChu" data-sortable="true">Ghi Chú</th>
                             </tr>
                         </thead>
                     </table>
