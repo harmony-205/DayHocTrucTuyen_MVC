@@ -26,22 +26,25 @@
 <div class="sidebar-widget">
     <div class="widget-heading">Thao tác</div>
     <ul class="widget-nav-list">
-        @if (Model.LaChuLopHoacAdmin)
+        @if (Model.LaChuLop)
         {
             <li><a class="widget-nav-link" href="/courses/room/edit/@lop.MaLop"><i class="bi bi-pencil-square"></i>Đổi thông tin lớp</a></li>
+        }
+        @if (Model.LaChuLopHoacAdmin)
+        {
             <li><a class="widget-nav-link" href="/courses/exam/List/@lop.MaLop"><i class="bi bi-clipboard-check"></i>Quản lý bài thi</a></li>
-            <li><a class="widget-nav-link" href="/courses/room/getPostAndMemsOfWeek?id=@lop.MaLop"><i class="bi bi-graph-up"></i>Thống kê</a></li>
+            <li><a class="widget-nav-link" href="#" data-room-stats="@lop.MaLop"><i class="bi bi-graph-up"></i>Thống kê</a></li>
         }
         else if (Model.LaThanhVien)
         {
             <li><a class="widget-nav-link" href="/courses/exam/List/@lop.MaLop"><i class="bi bi-clipboard-check"></i>Phòng thi</a></li>
-            <li><a class="widget-nav-link" href="#" data-bs-toggle="modal" data-bs-target="#reportViolationModal"><i class="bi bi-flag"></i>Báo cáo vi phạm</a></li>
+            <li><a class="widget-nav-link" href="#" data-bs-toggle="modal" data-bs-target="#reportViolationModal" data-report-target="/courses/room/detail/@lop.BiDanh"><i class="bi bi-flag"></i>Báo cáo vi phạm</a></li>
             <li><a class="widget-nav-link" href="#" data-bs-toggle="modal" data-bs-target="#ratingCourseModal"><i class="bi bi-star"></i>Đánh giá lớp</a></li>
         }
         <li><a class="widget-nav-link" href="#" data-copy-link="@($"{Context.Request.Scheme}://{Context.Request.Host}/courses/room/detail/{lop.BiDanh}")"><i class="bi bi-share"></i>Chia sẻ lớp học</a></li>
-        @if (Model.LaThanhVien && !Model.LaChuLopHoacAdmin)
+        @if (Model.LaThanhVien && !Model.LaChuLop)
         {
-            <li><a class="widget-nav-link" href="/courses/room/setLeaveRoom?id=@lop.MaLop"><i class="bi bi-door-open"></i>Rời lớp học</a></li>
+            <li><a class="widget-nav-link text-danger" href="#" data-leave-room="@lop.MaLop"><i class="bi bi-door-open text-danger"></i>Rời lớp học</a></li>
         }
         <li><a class="widget-nav-link" href="/account/LogOut"><i class="bi bi-box-arrow-right"></i>Đăng xuất</a></li>
     </ul>

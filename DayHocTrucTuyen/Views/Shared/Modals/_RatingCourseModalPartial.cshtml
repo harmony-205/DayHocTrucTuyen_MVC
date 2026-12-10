@@ -1,0 +1,47 @@
+@model RoomDetailVM
+@{
+    var currentScore = Model.DiemDanhGiaCuaToi ?? 5;
+}
+
+<div class="modal fade" id="ratingCourseModal" tabindex="-1" aria-labelledby="ratingCourseModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <form id="ratingCourseForm" action="/courses/room/Rating" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="MaLop" value="@Model.LopHoc.MaLop" />
+                <div class="modal-header border-bottom">
+                    <h5 class="modal-title fw-bold" id="ratingCourseModalLabel">
+                        <i class="bi bi-star-fill text-warning me-2"></i>Đánh giá lớp: @Model.LopHoc.TenLop
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+
+                <div class="modal-body p-4">
+                    <div class="mb-3 text-center">
+                        <label class="form-label fw-semibold d-block mb-2">Mức độ hài lòng của bạn</label>
+                        <div class="d-inline-flex gap-2 fs-3" id="ratingStarsGroup">
+                            @for (int star = 1; star <= 5; star++)
+                            {
+                                var radioId = $"ratingStar_{star}";
+                                <input type="radio" class="btn-check" name="MucDo" id="@radioId" value="@star" @(currentScore == star ? "checked" : "") />
+                                <label class="btn btn-outline-warning btn-sm px-2 py-1" for="@radioId" title="@star sao">
+                                    @star <i class="bi bi-star-fill"></i>
+                                </label>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="mb-0">
+                        <label class="form-label fw-semibold">Nhận xét chi tiết</label>
+                        <textarea name="GhiChu" class="form-control" rows="3" maxlength="500" placeholder="Chia sẻ cảm nhận của bạn về bài giảng và giảng viên...">@Model.NhanXetDanhGiaCuaToi</textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer border-top">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Đóng</button>
+                    <button type="submit" class="btn btn-primary fw-semibold">Gửi đánh giá</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

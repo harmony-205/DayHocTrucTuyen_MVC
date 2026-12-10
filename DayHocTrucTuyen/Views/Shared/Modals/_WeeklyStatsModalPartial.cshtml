@@ -1,0 +1,43 @@
+@model LopHoc
+
+<div class="modal fade" id="weeklyStatsModal" tabindex="-1" aria-labelledby="weeklyStatsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header border-bottom">
+                <h5 class="modal-title fw-bold" id="weeklyStatsModalLabel">
+                    <i class="bi bi-graph-up-arrow text-primary me-2"></i>Thống kê tuần — @Model.TenLop
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="row g-3 mb-4 text-center">
+                    <div class="col-6 col-md-3">
+                        <div class="p-3 rounded bg-light border">
+                            <div class="small text-muted">Bài đăng 7 ngày</div>
+                            <div class="fs-4 fw-bold text-primary" id="statPostsWeek">0</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="p-3 rounded bg-light border">
+                            <div class="small text-muted">HV mới 7 ngày</div>
+                            <div class="fs-4 fw-bold text-success" id="statMemsWeek">0</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="p-3 rounded bg-light border">
+                            <div class="small text-muted">Tổng thành viên</div>
+                            <div class="fs-4 fw-bold text-dark" id="statTotalMems">0</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="p-3 rounded bg-light border">
+                            <div class="small text-muted">Đánh giá TB</div>
+                            <div class="fs-4 fw-bold text-warning" id="statAvgRating">0.0 ★</div>
+                        </div>
+                    </div>
+                </div>
+                <div id="weeklyStatsChart" style="width: 100%; height: 280px;"></div>
+            </div>
+        </div>
+    </div>
+</div>
