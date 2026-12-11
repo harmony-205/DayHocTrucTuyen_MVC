@@ -1,0 +1,242 @@
+@model ExamListVM
+@{
+    var lop = Model.LopHoc;
+    ViewData["Title"] = $"Phòng thi — {lop.TenLop}";
+    ViewData["PageTitle"] = Model.LaChuLop ? "Quản lý bài thi" : "Phòng thi";
+}
+
+@section SubHeader {
+    <partial name="Banners/_CourseCoverPartial" model="lop" />
+}
+
+@if (TempData["ExamSuccess"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i>@TempData["ExamSuccess"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (TempData["ExamError"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>@TempData["ExamError"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="row g-3">
+    <div class="col-lg-9">
+        <div class="app-card">
+            <div class="widget-heading">
+                <div class="d-flex align-items-center gap-2">
+                    <span>Danh sách phòng thi</span>
+                    <span class="badge bg-light text-dark border">@Model.DanhSachPhongThi.Count phòng</span>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <a href="/courses/room/detail/@lop.BiDanh" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
+                        <i class="bi bi-arrow-left me-1"></i>Về bảng tin lớp
+                    </a>
+                    @if (Model.LaChuLop)
+                    {
+                        <button type="button" class="btn btn-pill-coral btn-sm py-1 px-3" data-bs-toggle="modal" data-bs-target="#createExamModal">
+                            <i class="bi bi-plus-lg me-1"></i>Tạo phòng thi
+                        </button>
+                    }
+                </div>
+            </div>
+
+            <div class="p-3 p-md-4">
+                @if (Model.DanhSachPhongThi.Count == 0)
+                {
+                    <div class="text-center py-5 text-muted">
+                        <i class="bi bi-clipboard2-x fs-1 d-block mb-2 opacity-50"></i>
+                        <div class="fw-semibold">Lớp học này chưa có phòng thi nào!</div>
+                        @if (Model.LaChuLop)
+                        {
+                            <p class="small mt-1 mb-3">Hãy tạo phòng thi trắc nghiệm để đánh giá kết quả học tập của học viên.</p>
+                            <button type="button" class="btn btn-pill-coral btn-sm" data-bs-toggle="modal" data-bs-target="#createExamModal">
+                                <i class="bi bi-plus-lg me-1"></i>Tạo phòng thi đầu tiên
+                            </button>
+                        }
+                    </div>
+                }
+                else
+                {
+                    @foreach (var exam in Model.DanhSachPhongThi)
+                    {
+                        <div class="border rounded-3 p-3 p-md-4 mb-3 bg-white shadow-sm">
+                            <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                                <div>
+                                    <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                                        <h5 class="fw-bold mb-0 text-dark">@exam.TenPhong</h5>
+                                        @if (exam.DangMo)
+                                        {
+                                            <span class="badge bg-success-subtle text-success border border-success-subtle">Đang mở</span>
+                                        }
+                                        else if (exam.ChuaMo)
+                                        {
+                                            <span class="badge bg-info-subtle text-info border border-info-subtle">Sắp mở</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary-subtle text-secondary border">Đã đóng</span>
+                                        }
+
+                                        @if (exam.CoMatKhau)
+                                        {
+                                            <span class="badge bg-warning-subtle text-dark border border-warning-subtle" title="Yêu cầu mật khẩu vào phòng">
+                                                <i class="bi bi-lock-fill me-1"></i>Có mật khẩu
+                                            </span>
+                                        }
+                                        @if (exam.BiCamThi)
+                                        {
+                                            <span class="badge bg-danger"><i class="bi bi-slash-circle me-1"></i>Bị cấm thi</span>
+                                        }
+                                    </div>
+                                    <div class="small text-muted">
+                                        Mã phòng: <code>@exam.MaPhong</code>
+                                        • Mở: <strong>@exam.NgayMo.ToString("dd/MM/yyyy HH:mm")</strong>
+                                        • Đóng: <strong>@exam.NgayDong.ToString("dd/MM/yyyy HH:mm")</strong>
+                                    </div>
+                                </div>
+
+                                @if (Model.LaHocVien && exam.DiemCaoNhat.HasValue)
+                                {
+                                    <div class="text-end">
+                                        <div class="small text-muted">Điểm cao nhất</div>
+                                        <div class="fs-5 fw-bold" style="color: var(--app-primary);">@exam.DiemCaoNhat.Value.ToString("0.##") / 10</div>
+                                    </div>
+                                }
+                            </div>
+
+                            <div class="d-flex flex-wrap align-items-center gap-3 small text-muted mb-3 pt-2 border-top">
+                                <span><i class="bi bi-list-ol me-1 text-primary"></i>@exam.SoCauHoi câu hỏi</span>
+                                <span><i class="bi bi-stopwatch me-1 text-warning"></i>@exam.ThoiLuong phút</span>
+                                <span><i class="bi bi-arrow-repeat me-1 text-info"></i>Tối đa @exam.LuotThi lượt</span>
+                                <span><i class="bi bi-eye me-1 text-secondary"></i>@(exam.XemLai ? "Cho xem lại bài" : "Ẩn chi tiết đáp án")</span>
+                                @if (Model.LaChuLop)
+                                {
+                                    <span><i class="bi bi-check2-square me-1 text-success"></i>@exam.SoLuotNopBai lượt đã nộp</span>
+                                }
+                                else if (Model.LaHocVien)
+                                {
+                                    <span><i class="bi bi-hourglass-split me-1"></i>Còn @exam.SoLuotConLai lượt</span>
+                                }
+                            </div>
+
+                            @if (exam.BiCamThi && !string.IsNullOrWhiteSpace(exam.LyDoCamThi))
+                            {
+                                <div class="alert alert-danger py-2 px-3 small mb-3">
+                                    <strong>Lý do cấm thi:</strong> @exam.LyDoCamThi
+                                </div>
+                            }
+
+                            <div class="d-flex flex-wrap gap-2">
+                                @if (Model.LaChuLop)
+                                {
+                                    <a href="/courses/exam/Manage/@exam.MaPhong" class="btn btn-sm btn-pill-coral py-1 px-3">
+                                        <i class="bi bi-pencil-square me-1"></i>Quản lý đề & câu hỏi
+                                    </a>
+                                    <a href="/courses/exam/getPointExam?id=@exam.MaPhong" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold">
+                                        <i class="bi bi-bar-chart-line me-1"></i>Bảng điểm & Cấm thi
+                                    </a>
+                                }
+                                else if (Model.LaHocVien)
+                                {
+                                    @if (exam.CoLuotDangLam)
+                                    {
+                                        <a href="/courses/exam/workExam?maPhong=@exam.MaPhong&lanThu=@exam.LanDangLam" class="btn btn-sm btn-pill-coral py-1 px-3">
+                                            <i class="bi bi-play-circle-fill me-1"></i>Tiếp tục làm bài (Lượt @exam.LanDangLam)
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <a href="/courses/exam/preExam/@exam.MaPhong" class="btn btn-sm btn-cyan-app rounded-pill px-3 py-1">
+                                            <i class="bi bi-box-arrow-in-right me-1"></i>Vào phòng thi
+                                        </a>
+                                    }
+
+                                    @if (exam.LanThiGanNhatDaNop.HasValue)
+                                    {
+                                        <a href="/courses/exam/viewExam?maPhong=@exam.MaPhong&lanThu=@exam.LanThiGanNhatDaNop" class="btn btn-sm btn-outline-secondary rounded-pill px-3 fw-semibold">
+                                            <i class="bi bi-award me-1"></i>Xem điểm & Bài làm
+                                        </a>
+                                    }
+                                }
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-3">
+        <partial name="Sidebars/_ClassroomRightSidebar" model="Model.Sidebar" />
+    </div>
+</div>
+
+@if (Model.LaChuLop)
+{
+    <!-- Modal Tạo phòng thi mới (POST /courses/exam/createExam) -->
+    <div class="modal fade" id="createExamModal" tabindex="-1" aria-labelledby="createExamModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <form action="/courses/exam/createExam" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="MaLop" value="@lop.MaLop" />
+                    <div class="modal-header border-bottom">
+                        <h5 class="modal-title fw-bold" id="createExamModalLabel">
+                            <i class="bi bi-clipboard2-plus-fill me-2" style="color: var(--app-primary);"></i>Tạo phòng thi mới
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label small fw-semibold">Tên phòng thi <span class="text-danger">*</span></label>
+                                <input type="text" name="TenPhong" class="form-control figma-soft-input" maxlength="150" required placeholder="VD: Kiểm tra giữa kỳ chương 1" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Thời gian mở <span class="text-danger">*</span></label>
+                                <input type="datetime-local" name="NgayMo" class="form-control figma-soft-input" value="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")" required />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Thời gian đóng <span class="text-danger">*</span></label>
+                                <input type="datetime-local" name="NgayDong" class="form-control figma-soft-input" value="@DateTime.Now.AddDays(7).ToString("yyyy-MM-ddTHH:mm")" required />
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-semibold">Thời lượng (phút) <span class="text-danger">*</span></label>
+                                <input type="number" name="ThoiLuong" class="form-control figma-soft-input" min="1" max="360" value="30" required />
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-semibold">Số lượt thi <span class="text-danger">*</span></label>
+                                <input type="number" name="LuotThi" class="form-control figma-soft-input" min="1" max="100" value="1" required />
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-semibold">Mật khẩu phòng (tùy chọn)</label>
+                                <input type="text" name="MatKhau" class="form-control figma-soft-input" maxlength="50" placeholder="Để trống nếu mở tự do" />
+                            </div>
+                            <div class="col-12">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" name="XemLai" id="createExamXemLai" value="true" checked />
+                                    <label class="form-check-label small fw-semibold" for="createExamXemLai">Cho phép học viên xem lại đáp án & lời giải sau khi nộp bài</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-top">
+                        <button type="button" class="btn btn-pill-muted" data-bs-dismiss="modal">Hủy</button>
+                        <button type="submit" class="btn btn-pill-coral">Tạo phòng thi</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+}
+
+<partial name="Modals/_WeeklyStatsModalPartial" model="lop" />
+
+@section Scripts {
+    <script src="~/js/classroom-feed.js" asp-append-version="true"></script>
+}
