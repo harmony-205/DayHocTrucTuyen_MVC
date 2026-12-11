@@ -1,0 +1,115 @@
+@model AdminGiveMoneyPageVM
+
+<div class="container-fluid px-0">
+    <form id="adminAntiforgeryForm" class="d-none">
+        @Html.AntiForgeryToken()
+    </form>
+
+    <div id="adminLiveAlert" class="alert d-none shadow-sm" role="alert"></div>
+
+    <div class="row g-4">
+        <div class="col-lg-9">
+            <div class="row g-3 mb-3">
+                <div class="col-6 col-md-3">
+                    <div class="app-card p-3 mb-0 text-center">
+                        <div class="small text-muted">Chờ chuyển tiền</div>
+                        <div class="fs-4 fw-bold text-warning">@Model.DangChoXuLy</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="app-card p-3 mb-0 text-center">
+                        <div class="small text-muted">Tổng chờ duyệt</div>
+                        <div class="fs-5 fw-bold text-primary pt-1">@Model.TongTienChoDuyetFormatted</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="app-card p-3 mb-0 text-center">
+                        <div class="small text-muted">Đã chuyển khoản</div>
+                        <div class="fs-4 fw-bold text-success">@Model.DaChuyenTien</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="app-card p-3 mb-0 text-center">
+                        <div class="small text-muted">Từ chối & hoàn tiền</div>
+                        <div class="fs-4 fw-bold text-danger">@Model.DaTuChoiHoanTien</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="app-card p-3 p-md-4">
+                <div id="adminGiveMoneyToolbar" class="d-flex flex-wrap align-items-center gap-2">
+                    <select id="filterGiveMoneyStatus" class="form-select form-select-sm" style="width: auto;" aria-label="Lọc trạng thái rút tiền">
+                        <option value="0" selected>Đang chờ xử lý</option>
+                        <option value="1">Đã chuyển tiền</option>
+                        <option value="2">Từ chối & hoàn tiền</option>
+                        <option value="all">Tất cả yêu cầu</option>
+                    </select>
+                </div>
+
+                <table id="adminGiveMoneyTable"
+                       class="table table-bordered table-hover align-middle text-center"
+                       data-toggle="table"
+                       data-url="/admin/user/getGiveMoney"
+                       data-toolbar="#adminGiveMoneyToolbar"
+                       data-side-pagination="server"
+                       data-pagination="true"
+                       data-search="true"
+                       data-show-refresh="true"
+                       data-show-columns="true"
+                       data-page-size="10"
+                       data-sort-name="thoiGian"
+                       data-sort-order="desc"
+                       data-query-params="window.dhtAdminGiveMoneyQueryParams">
+                    <thead class="table-light">
+                        <tr>
+                            <th data-field="maNd" data-sortable="true" data-width="95">Mã ND</th>
+                            <th data-field="hoTen">Người yêu cầu</th>
+                            <th data-field="thoiGian" data-sortable="true" data-width="140">Thời gian</th>
+                            <th data-field="loaiThanhToan" data-width="110">Kênh nhận</th>
+                            <th data-field="soTaiKhoan" data-width="130">Số tài khoản</th>
+                            <th data-field="soTienFormatted" data-sortable="true" data-sort-name="soTien" data-width="130">Số tiền</th>
+                            <th data-field="trangThaiText" data-formatter="window.dhtAdminGiveMoneyStatusFormatter" data-width="135">Trạng thái</th>
+                            <th data-field="maNd" data-formatter="window.dhtAdminGiveMoneyActionsFormatter" data-width="135">Thao tác</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+        </div>
+
+        <div class="col-lg-3">
+            <partial name="Sidebars/_AdminQuickActionsSidebar" />
+        </div>
+    </div>
+</div>
+
+<!-- Modal từ chối rút tiền & tự động hoàn tiền về ví -->
+<div class="modal fade" id="rejectWithdrawModal" tabindex="-1" aria-labelledby="rejectWithdrawModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form id="frmRejectWithdraw">
+                <input type="hidden" id="rejectWithdrawMaNd" />
+                <input type="hidden" id="rejectWithdrawTime" />
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="rejectWithdrawModalLabel"><i class="bi bi-arrow-counterclockwise text-danger me-2"></i>Từ chối rút tiền & Hoàn tiền ví</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-warning small py-2 mb-3">
+                        <i class="bi bi-info-circle-fill me-1"></i>
+                        Khi từ chối yêu cầu của <strong id="rejectWithdrawUser"></strong> (<strong id="rejectWithdrawAmount"></strong>), hệ thống sẽ <strong>tự động cộng hoàn tiền vào ví</strong>, ghi nhận lịch sử giao dịch và gửi thông báo cho người dùng.
+                    </div>
+                    <label for="rejectWithdrawReason" class="form-label small fw-semibold">Lý do từ chối *</label>
+                    <textarea id="rejectWithdrawReason" class="form-control" rows="3" maxlength="500" placeholder="VD: Số tài khoản nhận tiền không trùng khớp..." required></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-danger fw-semibold">Từ chối & Hoàn tiền</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/admin-pages.js" asp-append-version="true"></script>
+}

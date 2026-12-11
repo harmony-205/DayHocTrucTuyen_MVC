@@ -1,0 +1,98 @@
+@model AdminReportPageVM
+
+<div class="container-fluid px-0">
+    <form id="adminAntiforgeryForm" class="d-none">
+        @Html.AntiForgeryToken()
+    </form>
+
+    <div id="adminLiveAlert" class="alert d-none shadow-sm" role="alert"></div>
+
+    <div class="row g-4">
+        <div class="col-lg-9">
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <div class="app-card p-3 mb-0 text-center">
+                        <div class="small text-muted">Tổng báo cáo đang lưu</div>
+                        <div class="fs-4 fw-bold text-danger">@Model.TongBaoCao</div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="app-card p-3 mb-0 text-center">
+                        <div class="small text-muted">Báo cáo trong 7 ngày qua</div>
+                        <div class="fs-4 fw-bold text-warning">@Model.BaoCaoTuanNay</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="app-card p-3 p-md-4">
+                <table id="adminReportsTable"
+                       class="table table-bordered table-hover align-middle text-center"
+                       data-toggle="table"
+                       data-url="/admin/room/getReport"
+                       data-side-pagination="server"
+                       data-pagination="true"
+                       data-search="true"
+                       data-show-refresh="true"
+                       data-show-columns="true"
+                       data-page-size="10"
+                       data-sort-name="thoiGian"
+                       data-sort-order="desc">
+                    <thead class="table-light">
+                        <tr>
+                            <th data-field="maBaoCao" data-sortable="true" data-width="110">Mã BC</th>
+                            <th data-field="nguoiGui" data-width="150">Người gửi</th>
+                            <th data-field="thoiGian" data-sortable="true" data-width="140">Thời gian</th>
+                            <th data-field="chiMuc" data-sortable="true" data-width="160">Chỉ mục / Đối tượng</th>
+                            <th data-field="noiDung">Nội dung báo cáo</th>
+                            <th data-field="maBaoCao" data-formatter="window.dhtAdminReportActionsFormatter" data-width="135">Thao tác</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+        </div>
+
+        <div class="col-lg-3">
+            <partial name="Sidebars/_AdminQuickActionsSidebar" />
+        </div>
+    </div>
+</div>
+
+<!-- Modal gửi thông báo phản hồi / cảnh cáo tới người dùng -->
+<div class="modal fade" id="adminSendNotiModal" tabindex="-1" aria-labelledby="adminSendNotiModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form id="frmAdminSendNoti">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="adminSendNotiModalLabel"><i class="bi bi-megaphone-fill text-primary me-2"></i>Gửi thông báo tới người dùng</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="sendNotiMaNd" class="form-label small fw-semibold">Mã người nhận (UID) *</label>
+                        <input id="sendNotiMaNd" type="text" class="form-control" required placeholder="VD: U000003" />
+                    </div>
+                    <div class="mb-3">
+                        <label for="sendNotiTitle" class="form-label small fw-semibold">Tiêu đề thông báo *</label>
+                        <input id="sendNotiTitle" type="text" class="form-control" maxlength="200" required placeholder="VD: Phản hồi báo cáo vi phạm" />
+                    </div>
+                    <div class="mb-3">
+                        <label for="sendNotiBody" class="form-label small fw-semibold">Nội dung *</label>
+                        <textarea id="sendNotiBody" class="form-control" rows="3" maxlength="1000" required placeholder="Nhập nội dung phản hồi hoặc cảnh cáo..."></textarea>
+                    </div>
+                    <div class="mb-2">
+                        <label for="sendNotiLink" class="form-label small fw-semibold">Liên kết điều hướng (tùy chọn)</label>
+                        <input id="sendNotiLink" type="text" class="form-control form-control-sm" maxlength="300" placeholder="/user/notification/Detail" />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary-app fw-semibold">Gửi thông báo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/admin-pages.js" asp-append-version="true"></script>
+}

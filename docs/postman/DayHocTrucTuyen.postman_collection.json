@@ -1,0 +1,783 @@
+{
+  "info": {
+    "_postman_id": "4c6a8d21-5b11-48f8-9a91-4d8a81020261",
+    "name": "DayHocTrucTuyen API & RBAC Test Suite",
+    "description": "Bộ kiểm thử API cho hệ thống Dạy Học Trực Tuyến (ASP.NET Core 9 MVC + RBAC động) kèm Test Scripts pm.test kiểm tra HTTP Status Code, JSON Schema và thời gian phản hồi dưới 500ms.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Health & Public API",
+      "item": [
+        {
+          "name": "GET /health",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code là 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Thời gian phản hồi dưới 500ms', function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(500);",
+                  "});",
+                  "pm.test('Đúng JSON Schema healthcheck', function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.have.property('status', 'Healthy');",
+                  "    pm.expect(json).to.have.property('service', 'DayHocTrucTuyen');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/health"
+          }
+        },
+        {
+          "name": "GET /swagger/v1/swagger.json",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code là 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Thời gian phản hồi dưới 500ms', function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(500);",
+                  "});",
+                  "pm.test('OpenAPI JSON hợp lệ', function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.have.property('openapi');",
+                  "    pm.expect(json).to.have.property('paths');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/swagger/v1/swagger.json"
+          }
+        },
+        {
+          "name": "GET /default/courses (Phân trang JSON)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code là 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Thời gian phản hồi dưới 500ms', function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(500);",
+                  "});",
+                  "pm.test('Trả về JSON object hợp lệ', function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.be.an('object');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/default/courses?offset=0&limit=5"
+          }
+        },
+        {
+          "name": "GET /account/ktEmail (Email đã tồn tại)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code là 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Thời gian phản hồi dưới 500ms', function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(500);",
+                  "});",
+                  "pm.test('Trả về exists = true đúng schema', function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.have.property('exists', true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/account/ktEmail?email={{adminEmail}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Authentication & 401/Cookie Flow",
+      "item": [
+        {
+          "name": "POST /account/loginWithGoogle (Token sai -> 401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code là 401 Unauthorized', function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});",
+                  "pm.test('Thời gian phản hồi dưới 500ms', function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(500);",
+                  "});",
+                  "pm.test('Đúng JSON Schema lỗi xác thực', function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.have.property('success', false);",
+                  "    pm.expect(json).to.have.property('message');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "accessToken",
+                  "value": "invalid-google-token",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/account/loginWithGoogle"
+          }
+        },
+        {
+          "name": "GET /account/getLogin (Lấy AntiForgeryToken)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code là 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Thời gian phản hồi dưới 500ms', function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(500);",
+                  "});",
+                  "const html = pm.response.text();",
+                  "const match = html.match(/name=\"__RequestVerificationToken\"[^>]*value=\"([^\"]+)\"/i);",
+                  "pm.test('Trích xuất được __RequestVerificationToken', function () {",
+                  "    pm.expect(match).to.not.be.null;",
+                  "    pm.environment.set('csrfToken', match[1]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/account/getLogin"
+          }
+        },
+        {
+          "name": "POST /account/getLogin (Đăng nhập Admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Đăng nhập thành công (200 hoặc 302)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 302]);",
+                  "});",
+                  "pm.test('Thời gian phản hồi dưới 500ms', function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(500);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "Email",
+                  "value": "{{adminEmail}}",
+                  "type": "text"
+                },
+                {
+                  "key": "MatKhau",
+                  "value": "{{defaultPassword}}",
+                  "type": "text"
+                },
+                {
+                  "key": "RememberMe",
+                  "value": "false",
+                  "type": "text"
+                },
+                {
+                  "key": "__RequestVerificationToken",
+                  "value": "{{csrfToken}}",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/account/getLogin"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Profile, Wallet & Chat APIs",
+      "item": [
+        {
+          "name": "GET /profile/info/{{targetUserId}} (200 OK)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code là 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Thời gian phản hồi dưới 500ms', function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(500);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/profile/info/{{targetUserId}}"
+          }
+        },
+        {
+          "name": "GET /profile/info/U999999 (404 Not Found)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code là 404 Not Found', function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "pm.test('Thời gian phản hồi dưới 500ms', function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(500);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/profile/info/U999999"
+          }
+        },
+        {
+          "name": "GET /user/vi/checkSoDu",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code là 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Thời gian phản hồi dưới 500ms', function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(500);",
+                  "});",
+                  "pm.test('Đúng JSON Schema số dư ví', function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.have.property('success', true);",
+                  "    pm.expect(json).to.have.property('soDu');",
+                  "    pm.expect(json).to.have.property('soDuFormatted');",
+                  "    pm.expect(json).to.have.property('trangThai');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/user/vi/checkSoDu"
+          }
+        },
+        {
+          "name": "GET /user/manage/getTransHisTable",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code là 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Thời gian phản hồi dưới 500ms', function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(500);",
+                  "});",
+                  "pm.test('Đúng JSON Schema Bootstrap Table', function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.have.property('total');",
+                  "    pm.expect(json.rows).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/user/manage/getTransHisTable?offset=0&limit=10"
+          }
+        },
+        {
+          "name": "GET /user/manage/getTransHisOfYear (Biểu đồ 12 tháng)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code là 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Thời gian phản hồi dưới 500ms', function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(500);",
+                  "});",
+                  "pm.test('Đúng JSON Schema ECharts 12 tháng', function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.labels).to.have.lengthOf(12);",
+                  "    pm.expect(json.thuVao).to.have.lengthOf(12);",
+                  "    pm.expect(json.chiRa).to.have.lengthOf(12);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/user/manage/getTransHisOfYear?year=2026"
+          }
+        },
+        {
+          "name": "GET /user/mess/getAllTinChuaXem",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code là 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Thời gian phản hồi dưới 500ms', function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(500);",
+                  "});",
+                  "pm.test('Đúng JSON Schema tin chưa xem', function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.have.property('success', true);",
+                  "    pm.expect(json).to.have.property('total');",
+                  "    pm.expect(json.bySender).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/user/mess/getAllTinChuaXem"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Payment MoMo IPN Security",
+      "item": [
+        {
+          "name": "POST /payment/momo/SavePay (Sai chữ ký HMAC -> 400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code là 400 Bad Request', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test('Thời gian phản hồi dưới 500ms', function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(500);",
+                  "});",
+                  "pm.test('Từ chối chữ ký HMAC giả mạo với resultCode = 99', function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.have.property('resultCode', 99);",
+                  "    pm.expect(json).to.have.property('message');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"partnerCode\": \"MOMO_SANDBOX_PARTNER_CODE\",\n  \"orderId\": \"DEP_U000003_POSTMAN_FAKE\",\n  \"requestId\": \"req-fake\",\n  \"amount\": 100000,\n  \"orderInfo\": \"Test forged signature\",\n  \"orderType\": \"momo_wallet\",\n  \"transId\": 999999,\n  \"resultCode\": 0,\n  \"message\": \"Success\",\n  \"payType\": \"qr\",\n  \"responseTime\": 1765350000000,\n  \"extraData\": \"eyJ0eXBlIjoiREVQT1NJVCIsIm1hTmQiOiJVMDAwMDAzIn0=\",\n  \"signature\": \"0000000000000000000000000000000000000000000000000000000000000000\"\n}"
+            },
+            "url": "{{baseUrl}}/payment/momo/SavePay"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Admin RBAC APIs (Admin Allowed - 200)",
+      "item": [
+        {
+          "name": "GET /admin/user/getList (Policy: users.manage)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Admin được phép truy cập (200 OK)', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Thời gian phản hồi dưới 500ms', function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(500);",
+                  "});",
+                  "pm.test('Đúng JSON Schema danh sách người dùng', function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.have.property('total');",
+                  "    pm.expect(json.rows).to.be.an('array');",
+                  "    if (json.rows.length > 0) {",
+                  "        pm.expect(json.rows[0]).to.have.all.keys('maNd', 'imgAvt', 'hoTen', 'email', 'sdt', 'maLoai', 'tenLoai', 'trangThai', 'trangThaiText', 'ngayTao', 'isCurrentUser');",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/admin/user/getList?offset=0&limit=10"
+          }
+        },
+        {
+          "name": "GET /admin/user/getApprove (Policy: users.manage)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Admin được phép truy cập (200 OK)', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Thời gian phản hồi dưới 500ms', function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(500);",
+                  "});",
+                  "pm.test('Đúng JSON Schema danh sách phê duyệt GV', function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.have.property('total');",
+                  "    pm.expect(json.rows).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/admin/user/getApprove?status=all&offset=0&limit=10"
+          }
+        },
+        {
+          "name": "GET /admin/user/getGiveMoney (Policy: payments.approve)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Admin được phép truy cập (200 OK)', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Thời gian phản hồi dưới 500ms', function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(500);",
+                  "});",
+                  "pm.test('Đúng JSON Schema yêu cầu rút tiền', function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.have.property('total');",
+                  "    pm.expect(json.rows).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/admin/user/getGiveMoney?status=all&offset=0&limit=10"
+          }
+        },
+        {
+          "name": "GET /admin/room/getList (Policy: courses.manage)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Admin được phép truy cập (200 OK)', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Thời gian phản hồi dưới 500ms', function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(500);",
+                  "});",
+                  "pm.test('Đúng JSON Schema danh sách lớp học', function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.have.property('total');",
+                  "    pm.expect(json.rows).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/admin/room/getList?offset=0&limit=10"
+          }
+        },
+        {
+          "name": "GET /admin/room/getReport (Policy: reports.manage)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Admin được phép truy cập (200 OK)', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Thời gian phản hồi dưới 500ms', function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(500);",
+                  "});",
+                  "pm.test('Đúng JSON Schema báo cáo vi phạm', function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.have.property('total');",
+                  "    pm.expect(json.rows).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/admin/room/getReport?offset=0&limit=10"
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. RBAC & RLS Negative Tests (Student -> 403 Forbidden)",
+      "item": [
+        {
+          "name": "GET /account/LogOut (Đăng xuất Admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Đăng xuất thành công (200 hoặc 302)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 302]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/account/LogOut"
+          }
+        },
+        {
+          "name": "GET /account/getLogin (Làm mới CSRF Token)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code là 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const html = pm.response.text();",
+                  "const match = html.match(/name=\"__RequestVerificationToken\"[^>]*value=\"([^\"]+)\"/i);",
+                  "if (match) { pm.environment.set('csrfToken', match[1]); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/account/getLogin"
+          }
+        },
+        {
+          "name": "POST /account/getLogin (Đăng nhập Học sinh)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Đăng nhập Học sinh thành công (200 hoặc 302)', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 302]);",
+                  "});",
+                  "pm.test('Thời gian phản hồi dưới 500ms', function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(500);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "Email",
+                  "value": "{{studentEmail}}",
+                  "type": "text"
+                },
+                {
+                  "key": "MatKhau",
+                  "value": "{{defaultPassword}}",
+                  "type": "text"
+                },
+                {
+                  "key": "RememberMe",
+                  "value": "false",
+                  "type": "text"
+                },
+                {
+                  "key": "__RequestVerificationToken",
+                  "value": "{{csrfToken}}",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/account/getLogin"
+          }
+        },
+        {
+          "name": "GET /admin/user/getList (Học sinh bị chặn -> 403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('RBAC chặn Học sinh truy cập Admin (403 Forbidden)', function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});",
+                  "pm.test('Thời gian phản hồi dưới 500ms', function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(500);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/admin/user/getList"
+          }
+        },
+        {
+          "name": "GET /profile/edit/U000001 (RLS chặn sửa hồ sơ người khác -> 403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Row-level Security chặn sửa hồ sơ người khác (403 Forbidden)', function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});",
+                  "pm.test('Thời gian phản hồi dưới 500ms', function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(500);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/profile/edit/U000001"
+          }
+        }
+      ]
+    }
+  ]
+}
