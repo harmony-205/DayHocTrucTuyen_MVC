@@ -33,7 +33,7 @@ dotnet build DayHocTrucTuyen.sln
 dotnet test DayHocTrucTuyen.sln --collect:"XPlat Code Coverage"
 dotnet run --project DayHocTrucTuyen/DayHocTrucTuyen.csproj
 ```
-Truy cập ứng dụng tại `https://localhost:7150` (hoặc HTTP port hiển thị trên console) và tài liệu OpenAPI tại `/swagger`.
+Truy cập ứng dụng tại `https://localhost:7062` (hoặc HTTP `http://localhost:5186` theo `launchSettings.json`) và tài liệu OpenAPI tại `/swagger`.
 
 ### 2. Chạy bằng Docker Compose (App + SQL Server)
 ```bash

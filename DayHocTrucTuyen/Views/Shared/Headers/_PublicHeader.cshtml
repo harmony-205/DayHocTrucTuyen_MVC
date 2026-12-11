@@ -10,45 +10,57 @@
 }
 
 <header class="public-header">
-    <div class="container d-flex align-items-center justify-content-between">
-        <a href="/" class="public-brand" title="Dạy Học Trực Tuyến">
-            <img src="~/images/logo.svg" alt="Logo Dạy Học Trực Tuyến" width="36" height="36" />
-        </a>
+    <nav class="navbar navbar-expand-lg navbar-light w-100 py-2" aria-label="Điều hướng chính">
+        <div class="container">
+            <a href="/" class="public-brand navbar-brand me-3 py-0" title="Dạy Học Trực Tuyến">
+                <img src="~/images/logo.svg" alt="Logo Dạy Học Trực Tuyến" width="36" height="36" />
+            </a>
 
-        <div class="d-flex align-items-center gap-3 ms-auto">
-            <nav class="d-none d-lg-block">
-                <ul class="public-nav-list">
-                    <li><a class="public-nav-link @(Active("index") ? "active" : "")" href="/">Trang chủ</a></li>
-                    <li><a class="public-nav-link @(Active("about") ? "active" : "")" href="/default/about">Thông tin</a></li>
-                    <li><a class="public-nav-link @(Active("courses") ? "active" : "")" href="/default/courses">Khóa học</a></li>
-                    <li><a class="public-nav-link @(Active("events") ? "active" : "")" href="/default/events">Sự kiện</a></li>
-                    <li><a class="public-nav-link @(Active("contact") ? "active" : "")" href="/default/contact">Liên hệ</a></li>
+            <div class="d-flex align-items-center gap-2 order-lg-2 ms-auto ms-lg-3">
+                @if (isAuth)
+                {
+                    <div class="dropdown">
+                        <a href="#" class="public-user-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                            Xin chào, @ten
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+                            <li><a class="dropdown-item" href="/courses/room"><i class="bi bi-journal-bookmark me-2 text-primary"></i>Danh sách lớp học</a></li>
+                            <li><a class="dropdown-item" href="/user/manage/Index"><i class="bi bi-wallet2 me-2 text-success"></i>Trung tâm cá nhân</a></li>
+                            <li><a class="dropdown-item" href="/profile/info/@maNd"><i class="bi bi-person-circle me-2 text-info"></i>Hồ sơ của tôi</a></li>
+                            @if (isAdmin)
+                            {
+                                <li><a class="dropdown-item text-danger" href="/admin/user/List"><i class="bi bi-shield-lock me-2"></i>Trang quản lý</a></li>
+                            }
+                            <li><hr class="dropdown-divider" /></li>
+                            <li><a class="dropdown-item" href="/account/LogOut"><i class="bi bi-box-arrow-right me-2"></i>Đăng xuất</a></li>
+                        </ul>
+                    </div>
+                }
+                else
+                {
+                    <a href="/account/getLogin" class="btn-public-cta text-nowrap">Đăng nhập</a>
+                }
+
+                <button class="navbar-toggler public-navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#publicNavbarCollapse"
+                        aria-controls="publicNavbarCollapse"
+                        aria-expanded="false"
+                        aria-label="Mở menu điều hướng">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+
+            <div class="collapse navbar-collapse order-lg-1 justify-content-lg-end" id="publicNavbarCollapse">
+                <ul class="public-nav-list navbar-nav ms-lg-auto my-2 my-lg-0">
+                    <li class="nav-item"><a class="public-nav-link nav-link @(Active("index") ? "active" : "")" href="/">Trang chủ</a></li>
+                    <li class="nav-item"><a class="public-nav-link nav-link @(Active("about") ? "active" : "")" href="/default/about">Thông tin</a></li>
+                    <li class="nav-item"><a class="public-nav-link nav-link @(Active("courses") ? "active" : "")" href="/default/courses">Khóa học</a></li>
+                    <li class="nav-item"><a class="public-nav-link nav-link @(Active("events") ? "active" : "")" href="/default/events">Sự kiện</a></li>
+                    <li class="nav-item"><a class="public-nav-link nav-link @(Active("contact") ? "active" : "")" href="/default/contact">Liên hệ</a></li>
                 </ul>
-            </nav>
-
-            @if (isAuth)
-            {
-                <div class="dropdown">
-                    <a href="#" class="public-user-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-                        Xin chào, @ten
-                    </a>
-                    <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
-                        <li><a class="dropdown-item" href="/courses/room"><i class="bi bi-journal-bookmark me-2 text-primary"></i>Danh sách lớp học</a></li>
-                        <li><a class="dropdown-item" href="/user/manage/Index"><i class="bi bi-wallet2 me-2 text-success"></i>Trung tâm cá nhân</a></li>
-                        <li><a class="dropdown-item" href="/profile/info/@maNd"><i class="bi bi-person-circle me-2 text-info"></i>Hồ sơ của tôi</a></li>
-                        @if (isAdmin)
-                        {
-                            <li><a class="dropdown-item text-danger" href="/admin/user/List"><i class="bi bi-shield-lock me-2"></i>Trang quản lý</a></li>
-                        }
-                        <li><hr class="dropdown-divider" /></li>
-                        <li><a class="dropdown-item" href="/account/LogOut"><i class="bi bi-box-arrow-right me-2"></i>Đăng xuất</a></li>
-                    </ul>
-                </div>
-            }
-            else
-            {
-                <a href="/account/getLogin" class="btn-public-cta">Đăng nhập</a>
-            }
+            </div>
         </div>
-    </div>
+    </nav>
 </header>

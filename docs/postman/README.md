@@ -14,7 +14,7 @@ Thư mục này chứa bộ Collection và Environment chuẩn Postman v2.1.0 k�
 2. Mở Postman → **Import** cả 2 tệp:
    - `DayHocTrucTuyen.postman_collection.json`
    - `DayHocTrucTuyen.postman_environment.json`
-3. Chọn Environment **DayHocTrucTuyen - Local** (cập nhật `baseUrl` nếu chạy cổng khác `https://localhost:7150`).
+3. Chọn Environment **DayHocTrucTuyen - Local** (cập nhật `baseUrl` nếu chạy cổng khác `https://localhost:7062`).
 4. Trong **Settings → General**, tắt tạm **SSL certificate verification** khi chạy chứng chỉ HTTPS tự ký ở local.
 5. Nhấn **Run collection** (Collection Runner) để chạy tuần tự cả 6 thư mục kiểm thử hoặc chạy qua Newman CLI:
    ```powershell

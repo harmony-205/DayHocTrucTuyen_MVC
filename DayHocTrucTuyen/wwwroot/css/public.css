@@ -1,6 +1,6 @@
 /* Public Layout Styles — Figma Sky Blue Theme (Screens 4, 5, 6, 7, 8) */
 .public-header {
-    height: 73px;
+    min-height: 73px;
     background: #ffffff;
     box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
     position: sticky;
@@ -29,16 +29,44 @@
 }
 
 .public-nav-link {
-    padding: 8px 15px;
+    padding: 8px 15px !important;
     font-weight: 500;
-    color: #37423b;
+    color: #37423b !important;
     border-radius: 6px;
     font-size: 0.94rem;
 }
 
 .public-nav-link:hover,
 .public-nav-link.active {
-    color: var(--pub-primary);
+    color: var(--pub-primary) !important;
+}
+
+.public-navbar-toggler {
+    border: 1px solid #dbe4ee;
+    padding: 5px 9px;
+    border-radius: 8px;
+}
+
+.public-navbar-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(77, 196, 249, 0.25);
+}
+
+@media (max-width: 991.98px) {
+    .public-nav-list {
+        align-items: stretch;
+        padding-top: 10px;
+        border-top: 1px solid #eef2f6;
+        gap: 2px;
+    }
+
+    .public-nav-link {
+        padding: 10px 12px !important;
+    }
+
+    .public-nav-link:hover,
+    .public-nav-link.active {
+        background: var(--pub-primary-soft);
+    }
 }
 
 .public-user-link {

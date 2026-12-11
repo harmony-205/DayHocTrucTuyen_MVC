@@ -145,7 +145,7 @@ public sealed class ExamService : IExamService
         if (studentIds.Count > 0)
         {
             var currentTbCode = await _context.SinhMaThongBaoMoiAsync();
-            var baseUtc = _clock.UtcNow;
+            var baseTime = _clock.Now;
             for (int i = 0; i < studentIds.Count; i++)
             {
                 var tbCode = i == 0
@@ -157,7 +157,7 @@ public sealed class ExamService : IExamService
                 {
                     MaTb = tbCode,
                     MaNd = studentIds[i],
-                    ThoiGian = baseUtc.AddTicks(i),
+                    ThoiGian = baseTime.AddTicks(i),
                     LoaiTb = "EXAM",
                     TieuDe = "Bài thi mới",
                     NoiDung = $"Từ lớp: {lop.TenLop} — {phong.TenPhong}",
@@ -496,7 +496,7 @@ public sealed class ExamService : IExamService
         {
             MaTb = maTb,
             MaNd = input.MaNd,
-            ThoiGian = _clock.UtcNow,
+            ThoiGian = _clock.Now,
             LoaiTb = "EXAM",
             TieuDe = notiTitle,
             NoiDung = notiBody,
