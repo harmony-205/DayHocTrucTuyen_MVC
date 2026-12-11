@@ -16,7 +16,7 @@ Nền tảng **Dạy Học Trực Tuyến tích hợp Mạng xã hội học t�
   - Xác thực **Google OAuth 2.0** xác minh token trực tiếp phía server qua `IHttpClientFactory` (kiểm tra `aud`/`azp` và `email_verified`).
   - **RBAC theo Permission động** (`IPermissionService` + `IMemoryCache`, `PermissionRequirement`, `PermissionHandler`, `PermissionPolicyProvider`) song song với `RolesAuthorizationHandler`.
 - **Real-time:** ASP.NET Core SignalR (`ChatHub` tại `/models/ChatHub`).
-- **Kiểm thử & DevOps:** xUnit + Coverlet (`XPlat Code Coverage`), Multi-stage `Dockerfile` (.NET 9), `docker-compose.yml` (App + SQL Server 2022), GitHub Actions CI/CD.
+- **Kiểm thử & DevOps:** xUnit + **Moq 4.20.72** + Coverlet (`XPlat Code Coverage`), Multi-stage `Dockerfile` (.NET 9), `docker-compose.yml` (App + SQL Server 2022), GitHub Actions CI/CD.
 
 ---
 
@@ -57,3 +57,45 @@ docker compose up -d --build
 ```bash
 docker pull ghcr.io/harmony-205/dayhoctructuyen_mvc:latest
 ```
+
+---
+
+## Kiểm thử tự động (Unit Test với xUnit + Moq) & Code Coverage
+
+Bộ kiểm thử (`DayHocTrucTuyen.Tests`) tuân thủ quy chuẩn **AAA (Arrange–Act–Assert)**, quy ước đặt tên `TenPhuongThuc_DieuKienDauVao_KetQuaMongDoi`, nguyên tắc **F.I.R.S.T**, sử dụng đồng bộ **`[Fact]`**, **`[Theory]` / `[InlineData]`**, kiểm thử biên (**Boundary Testing**), và cô lập phụ thuộc bằng **Moq** (`Mock.Setup`, `Mock.Verify(..., Times.Once)` & `Times.Never`).
+
+### Các Service Interface đã tách phục vụ DI & Mocking
+- `IPermissionService` (`PermissionService`) — kiểm tra quyền RBAC động từ CSDL có cache (`PermissionHandlerMoqTests`).
+- `ICourseService` (`CourseService`) — truy vấn lớp học, phân quyền sở hữu/ghi danh (Row-Level Security), chia doanh thu 90/10.
+- `IExamService` (`ExamService`) — quản lý đề/câu hỏi, khởi tạo/nộp lượt thi, lưu đáp án, cấm thi, xếp loại điểm (`ExamControllerMoqTests`, `ExamAndCourseBusinessLogicTests`).
+- `IDateTimeProvider` (`SystemDateTimeProvider`) — trừu tượng hóa thời gian hệ thống để kiểm thử khung giờ mở/đóng/hết giờ thi ổn định (tránh flaky test).
+
+### Kết quả chạy `dotnet test --collect:"XPlat Code Coverage"`
+
+```bash
+dotnet test DayHocTrucTuyen.sln --collect:"XPlat Code Coverage"
+```
+
+| Chỉ số | Kết quả thực đo |
+|---|---|
+| **Tổng số bài test** | **147 / 147 Passed** (`0 Failed`, `0 Skipped`) |
+| **Build solution** | `0 Warning(s)`, `0 Error(s)` |
+| **Line Coverage (toàn assembly, gồm cả EF Migrations & Razor `.cshtml`)** | **27.64%** (`4,573 / 16,539` dòng) |
+| **Branch Coverage (toàn assembly)** | **29.61%** (`992 / 3,350` nhánh) |
+| **Line Coverage (mã nguồn nghiệp vụ C#, loại trừ Migrations & `.cshtml`)** | **62.58%** (`4,552 / 7,274` dòng) |
+
+#### Độ phủ chi tiết các thành phần cốt lõi (đã tính đủ các phương thức `async`)
+
+| Thành phần | Line Coverage | Branch Coverage | Bộ kiểm thử chính |
+|---|---:|---:|---|
+| `PermissionHandler` | **100.0%** (`16/16`) | **80.0%** (`8/10`) | `PermissionHandlerMoqTests` (Moq `IPermissionService`) |
+| `CourseService` | **95.8%** (`69/72`) | **76.9%** (`20/26`) | `ExamAndCourseBusinessLogicTests`, `ExamControllerTests` |
+| `CauHoiThi` (Entity) | **96.0%** (`24/25`) | **66.7%** (`4/6`) | `DomainAndModelTests`, `ExamAndCourseBusinessLogicTests` |
+| `ViNguoiDung` (Entity) | **92.3%** (`36/39`) | **71.4%** (`10/14`) | `DomainAndModelTests`, `WalletChatMomoTests` |
+| `PermissionService` | **87.8%** (`72/82`) | **84.4%** (`27/32`) | `RbacPermissionTests` |
+| `PhongThi` / `LopHoc` (Entity) | **84.7%** / **84.3%** | **57.9%** / **58.3%** | `DomainAndModelTests`, `ExamControllerTests` |
+| `NguoiDung` (Entity) | **81.7%** (`98/120`) | **66.7%** (`36/54`) | `DomainAndModelTests`, `SecurityUpgradesTests` |
+| `ExamService` | **75.1%** (`277/369`) | **54.2%** (`77/142`) | `ExamAndCourseBusinessLogicTests`, `ExamControllerTests` |
+| `ExamQuestionParser` | **70.8%** (`34/48`) | **85.0%** (`17/20`) | `ExamAndCourseBusinessLogicTests`, `ExamControllerMoqTests` |
+| `ExamController` | **68.0%** (`437/643`) | **49.3%** (`134/272`) | `ExamControllerMoqTests` (Moq cô lập) + `ExamControllerTests` |
+| `GoogleAuthService` / `MomoPaymentService` | **69.2%** / **67.9%** | **53.0%** / **42.1%** | `SecurityUpgradesTests`, `WalletChatMomoTests` |

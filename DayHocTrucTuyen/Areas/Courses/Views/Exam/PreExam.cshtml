@@ -1,0 +1,187 @@
+@model PreExamVM
+@{
+    var lop = Model.LopHoc;
+    var phong = Model.PhongThi;
+    ViewData["Title"] = $"Vào phòng thi — {phong.TenPhong}";
+    ViewData["PageTitle"] = "Chuẩn bị làm bài thi";
+}
+
+@section SubHeader {
+    <partial name="Banners/_CourseCoverPartial" model="lop" />
+}
+
+@if (TempData["ExamError"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>@TempData["ExamError"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="row g-3">
+    <div class="col-lg-9">
+        <div class="app-card">
+            <div class="widget-heading">
+                <span>@phong.TenPhong</span>
+                <a href="/courses/exam/List/@lop.MaLop" class="small text-secondary text-decoration-none fw-semibold">
+                    <i class="bi bi-arrow-left me-1"></i>Danh sách phòng thi
+                </a>
+            </div>
+
+            <div class="p-4">
+                <div class="row g-3 mb-4 text-center">
+                    <div class="col-6 col-md-3">
+                        <div class="p-3 rounded bg-light border">
+                            <div class="small text-muted">Số câu hỏi</div>
+                            <div class="fs-4 fw-bold text-primary">@Model.SoCauHoi</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="p-3 rounded bg-light border">
+                            <div class="small text-muted">Thời lượng</div>
+                            <div class="fs-4 fw-bold text-dark">@phong.ThoiLuong phút</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="p-3 rounded bg-light border">
+                            <div class="small text-muted">Lượt còn lại</div>
+                            <div class="fs-4 fw-bold text-success">@Model.SoLuotConLai / @phong.LuotThi</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="p-3 rounded bg-light border">
+                            <div class="small text-muted">Điểm cao nhất</div>
+                            <div class="fs-4 fw-bold" style="color: var(--app-primary);">
+                                @(Model.DiemCaoNhat.HasValue ? $"{Model.DiemCaoNhat.Value:0.##}/10" : "—")
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="small text-muted mb-4">
+                    <div class="mb-1"><i class="bi bi-calendar-event me-2 text-primary"></i>Thời gian mở: <strong>@phong.NgayMo.ToString("dd/MM/yyyy HH:mm")</strong> — Đóng: <strong>@phong.NgayDong.ToString("dd/MM/yyyy HH:mm")</strong></div>
+                    <div class="mb-1"><i class="bi bi-info-circle me-2 text-info"></i>Đáp án của bạn được hệ thống tự động lưu tức thời sau mỗi lựa chọn. Hết giờ hệ thống sẽ tự động thu bài.</div>
+                    <div><i class="bi bi-eye me-2 text-secondary"></i>Chế độ xem lại bài: <strong>@(phong.XemLai ? "Được xem lại đáp án & lời giải" : "Chỉ hiển thị điểm số")</strong></div>
+                </div>
+
+                @if (Model.BiCamThi)
+                {
+                    <div class="alert alert-danger">
+                        <i class="bi bi-slash-circle-fill me-2"></i>
+                        <strong>Bạn đang bị cấm thi phòng này.</strong>
+                        @if (!string.IsNullOrWhiteSpace(Model.LyDoCamThi))
+                        {
+                            <span> Lý do: @Model.LyDoCamThi</span>
+                        }
+                    </div>
+                }
+                else if (Model.ChuaMo)
+                {
+                    <div class="alert alert-info">
+                        <i class="bi bi-clock-history me-2"></i>Phòng thi chưa tới giờ mở (@phong.NgayMo.ToString("dd/MM/yyyy HH:mm")).
+                    </div>
+                }
+                else if (Model.DaDong)
+                {
+                    <div class="alert alert-secondary">
+                        <i class="bi bi-lock-fill me-2"></i>Phòng thi đã đóng vào lúc @phong.NgayDong.ToString("dd/MM/yyyy HH:mm").
+                    </div>
+                }
+                else if (Model.SoCauHoi == 0)
+                {
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-circle me-2"></i>Giáo viên chưa cập nhật câu hỏi cho phòng thi này.
+                    </div>
+                }
+                else if (Model.CoTheBatDau)
+                {
+                    <form action="/courses/exam/setWorkExam" method="post" class="p-3 rounded border bg-light">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="MaPhong" value="@phong.MaPhong" />
+
+                        @if (phong.CoMatKhau && !Model.LanDangLam.HasValue)
+                        {
+                            <div class="mb-3" style="max-width: 360px;">
+                                <label class="form-label small fw-semibold">Mật khẩu phòng thi <span class="text-danger">*</span></label>
+                                <input type="password" name="MatKhau" class="form-control figma-soft-input bg-white" required placeholder="Nhập mật khẩu giáo viên cung cấp..." />
+                            </div>
+                        }
+
+                        <button type="submit" class="btn btn-pill-coral px-5 py-2">
+                            <i class="bi bi-play-fill me-1"></i>
+                            @(Model.LanDangLam.HasValue ? $"Tiếp tục lượt thi số {Model.LanDangLam}" : "Bắt đầu làm bài ngay")
+                        </button>
+                    </form>
+                }
+                else
+                {
+                    <div class="alert alert-warning">
+                        <i class="bi bi-info-circle me-2"></i>Bạn đã sử dụng hết @phong.LuotThi lượt thi cho phép.
+                    </div>
+                }
+            </div>
+        </div>
+
+        @if (Model.LichSuLamBai.Count > 0)
+        {
+            <div class="app-card">
+                <div class="widget-heading">Lịch sử các lượt làm bài của bạn</div>
+                <div class="p-3 p-md-4 table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Lần thi</th>
+                                <th>Bắt đầu</th>
+                                <th>Kết thúc</th>
+                                <th>Kết quả</th>
+                                <th>Điểm số</th>
+                                <th class="text-end">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var att in Model.LichSuLamBai)
+                            {
+                                <tr>
+                                    <td class="fw-bold">Lần @att.LanThu</td>
+                                    <td class="small">@att.BatDau.ToString("dd/MM/yyyy HH:mm")</td>
+                                    <td class="small">@(att.KetThuc.HasValue ? att.KetThuc.Value.ToString("dd/MM/yyyy HH:mm") : "Đang làm...")</td>
+                                    <td>
+                                        @if (att.DaNopBai)
+                                        {
+                                            <span class="badge bg-success-subtle text-success">@att.SoCauDung / @att.TongSoCau câu đúng</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning text-dark">Đang làm bài</span>
+                                        }
+                                    </td>
+                                    <td class="fw-bold" style="color: var(--app-primary);">
+                                        @(att.DaNopBai ? $"{att.DiemSo:0.##} / 10" : "—")
+                                    </td>
+                                    <td class="text-end">
+                                        @if (att.DaNopBai)
+                                        {
+                                            <a href="/courses/exam/viewExam?maPhong=@phong.MaPhong&lanThu=@att.LanThu" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                                                Xem kết quả
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <a href="/courses/exam/workExam?maPhong=@phong.MaPhong&lanThu=@att.LanThu" class="btn btn-sm btn-pill-coral py-1 px-3">
+                                                Tiếp tục
+                                            </a>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="col-lg-3">
+        <partial name="Sidebars/_ClassroomRightSidebar" model="Model.Sidebar" />
+    </div>
+</div>

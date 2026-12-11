@@ -1,0 +1,180 @@
+@model ViewExamResultVM
+@{
+    var lop = Model.LopHoc;
+    var phong = Model.PhongThi;
+    var duration = Model.KetThuc - Model.BatDau;
+    var durationText = duration.TotalMinutes < 1
+        ? $"{Math.Max(1, (int)duration.TotalSeconds)} giây"
+        : $"{(int)duration.TotalMinutes} phút {duration.Seconds} giây";
+    ViewData["Title"] = $"Kết quả thi — {phong.TenPhong}";
+    ViewData["PageTitle"] = "Kết quả bài thi";
+}
+
+@section SubHeader {
+    <partial name="Banners/_CourseCoverPartial" model="lop" />
+}
+
+@if (TempData["ExamSuccess"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i>@TempData["ExamSuccess"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="row g-3">
+    <div class="col-lg-9">
+        <!-- Thẻ tổng kết điểm số -->
+        <div class="app-card">
+            <div class="widget-heading">
+                <span>Kết quả bài thi: @phong.TenPhong (Lần @Model.LanThu)</span>
+                <span class="small text-muted fw-normal">Thí sinh: <strong>@Model.HocSinh.HoTen</strong></span>
+            </div>
+
+            <div class="p-4">
+                <div class="row g-3 align-items-center text-center">
+                    <div class="col-md-4">
+                        <div class="p-4 rounded-3 border bg-light">
+                            <div class="small text-muted text-uppercase fw-semibold">Điểm đạt được</div>
+                            <div class="display-4 fw-bold my-1" style="color: var(--app-primary);">@Model.DiemSo.ToString("0.##")</div>
+                            <div class="small text-muted">Thang điểm 10</div>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="row g-2">
+                            <div class="col-4">
+                                <div class="p-3 rounded border bg-success-subtle text-success">
+                                    <div class="small">Câu đúng</div>
+                                    <div class="fs-4 fw-bold">@Model.SoCauDung</div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="p-3 rounded border bg-danger-subtle text-danger">
+                                    <div class="small">Câu sai</div>
+                                    <div class="fs-4 fw-bold">@Model.SoCauSai</div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="p-3 rounded border bg-light text-secondary">
+                                    <div class="small">Bỏ trống</div>
+                                    <div class="fs-4 fw-bold">@Model.SoCauBoTrong</div>
+                                </div>
+                            </div>
+                            <div class="col-12 text-start small text-muted pt-2">
+                                <div><i class="bi bi-clock me-1"></i>Bắt đầu: <strong>@Model.BatDau.ToString("dd/MM/yyyy HH:mm:ss")</strong> • Nộp bài: <strong>@Model.KetThuc.ToString("dd/MM/yyyy HH:mm:ss")</strong></div>
+                                <div><i class="bi bi-hourglass-split me-1"></i>Thời gian hoàn thành: <strong>@durationText</strong></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                @if (Model.TatCaLanThi.Count > 1)
+                {
+                    <div class="mt-4 pt-3 border-top d-flex flex-wrap align-items-center gap-2">
+                        <span class="small fw-semibold text-muted me-1">Xem các lượt thi khác:</span>
+                        @foreach (var att in Model.TatCaLanThi)
+                        {
+                            var active = att.LanThu == Model.LanThu;
+                            var link = Model.LaChuLopXem
+                                ? $"/courses/exam/viewExam?maPhong={phong.MaPhong}&lanThu={att.LanThu}&studentId={Model.HocSinh.MaNd}"
+                                : $"/courses/exam/viewExam?maPhong={phong.MaPhong}&lanThu={att.LanThu}";
+                            <a href="@link" class="btn btn-sm rounded-pill @(active ? "btn-pill-coral py-1" : "btn-outline-secondary")">
+                                Lần @att.LanThu (@att.DiemSo.ToString("0.##")đ)
+                            </a>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Chi tiết từng câu hỏi & Lời giải (nếu PhongThi.XemLai == true hoặc Giáo viên chủ lớp xem) -->
+        @if (!Model.ChoPhepXemChiTiet)
+        {
+            <div class="app-card p-4 text-center text-muted">
+                <i class="bi bi-eye-slash fs-2 d-block mb-2"></i>
+                <div class="fw-semibold">Chế độ xem lại đáp án chi tiết đang tắt</div>
+                <p class="small mb-0 mt-1">Giáo viên không bật chế độ xem lại chi tiết đáp án và lời giải cho phòng thi này.</p>
+            </div>
+        }
+        else
+        {
+            <div class="app-card">
+                <div class="widget-heading">Chi tiết bài làm & Lời giải (@Model.ChiTietCauHoi.Count câu)</div>
+                <div class="p-3 p-md-4">
+                    @foreach (var item in Model.ChiTietCauHoi)
+                    {
+                        var correctSet = new HashSet<string>(item.DapAnDung.Split(',', StringSplitOptions.RemoveEmptyEntries), StringComparer.OrdinalIgnoreCase);
+                        var chosenSet = new HashSet<string>((item.DapAnHocSinh ?? string.Empty).Split(',', StringSplitOptions.RemoveEmptyEntries), StringComparer.OrdinalIgnoreCase);
+
+                        <div class="border rounded-3 p-3 mb-3 @(item.TraLoiDung ? "border-success-subtle" : "border-danger-subtle")">
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                <div class="fw-bold text-dark">
+                                    <span class="badge @(item.TraLoiDung ? "bg-success" : "bg-danger") me-2">Câu @item.Stt</span>
+                                    <span style="white-space: pre-line;">@item.Stem</span>
+                                </div>
+                                <span class="badge @(item.TraLoiDung ? "bg-success-subtle text-success" : "bg-danger-subtle text-danger") flex-shrink-0">
+                                    @(item.TraLoiDung ? "Đúng" : (string.IsNullOrWhiteSpace(item.DapAnHocSinh) ? "Bỏ trống" : "Sai"))
+                                </span>
+                            </div>
+
+                            <div class="row g-2 mb-2">
+                                @foreach (var opt in item.Options)
+                                {
+                                    var isCorrectOpt = correctSet.Contains(opt.Key);
+                                    var isChosenOpt = chosenSet.Contains(opt.Key);
+                                    string cls = "bg-light text-dark";
+                                    if (isCorrectOpt) cls = "bg-success-subtle border-success text-success fw-semibold";
+                                    else if (isChosenOpt) cls = "bg-danger-subtle border-danger text-danger fw-semibold";
+
+                                    <div class="col-md-6">
+                                        <div class="p-2 rounded border small @cls">
+                                            <span class="me-1">@opt.Key.</span>@opt.Text
+                                            @if (isCorrectOpt)
+                                            {
+                                                <i class="bi bi-check-circle-fill ms-1" title="Đáp án đúng"></i>
+                                            }
+                                            else if (isChosenOpt)
+                                            {
+                                                <i class="bi bi-x-circle-fill ms-1" title="Bạn đã chọn"></i>
+                                            }
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+
+                            <div class="small text-muted">
+                                Bạn chọn: <strong>@(string.IsNullOrWhiteSpace(item.DapAnHocSinh) ? "Chưa chọn" : item.DapAnHocSinh)</strong>
+                                • Đáp án đúng: <strong class="text-success">@item.DapAnDung</strong>
+                            </div>
+                            @if (!string.IsNullOrWhiteSpace(item.LoiGiai))
+                            {
+                                <div class="mt-2 p-2 px-3 rounded bg-light border small">
+                                    <i class="bi bi-lightbulb-fill text-warning me-1"></i><strong>Lời giải:</strong> @item.LoiGiai
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="col-lg-3">
+        <div class="sidebar-widget">
+            <div class="widget-heading">Điều hướng</div>
+            <ul class="widget-nav-list">
+                @if (Model.LaChuLopXem)
+                {
+                    <li><a class="widget-nav-link" href="/courses/exam/getPointExam?id=@phong.MaPhong"><i class="bi bi-bar-chart-line"></i>Quay lại bảng điểm</a></li>
+                    <li><a class="widget-nav-link" href="/courses/exam/Manage/@phong.MaPhong"><i class="bi bi-pencil-square"></i>Quản lý đề thi</a></li>
+                }
+                else
+                {
+                    <li><a class="widget-nav-link" href="/courses/exam/preExam/@phong.MaPhong"><i class="bi bi-arrow-repeat"></i>Thông tin phòng thi</a></li>
+                }
+                <li><a class="widget-nav-link" href="/courses/exam/List/@lop.MaLop"><i class="bi bi-clipboard-check"></i>Danh sách phòng thi</a></li>
+                <li><a class="widget-nav-link" href="/courses/room/detail/@lop.BiDanh"><i class="bi bi-journal-bookmark"></i>Về bảng tin lớp</a></li>
+            </ul>
+        </div>
+    </div>
+</div>

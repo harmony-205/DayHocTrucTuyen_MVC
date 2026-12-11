@@ -69,6 +69,9 @@ builder.Services.AddHttpClient(MomoPaymentService.HttpClientName, client =>
 {
     client.Timeout = TimeSpan.FromSeconds(15);
 });
+builder.Services.AddSingleton<IDateTimeProvider, SystemDateTimeProvider>();
+builder.Services.AddScoped<ICourseService, CourseService>();
+builder.Services.AddScoped<IExamService, ExamService>();
 builder.Services.AddScoped<IEmailService, EmailService>();
 builder.Services.AddScoped<IGoogleAuthService, GoogleAuthService>();
 builder.Services.AddScoped<IMomoPaymentService, MomoPaymentService>();

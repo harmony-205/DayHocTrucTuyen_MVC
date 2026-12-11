@@ -1,0 +1,119 @@
+@model WorkExamVM
+@{
+    var lop = Model.LopHoc;
+    var phong = Model.PhongThi;
+    ViewData["Title"] = $"Đang làm bài — {phong.TenPhong}";
+    ViewData["PageTitle"] = phong.TenPhong;
+    var answeredInitial = Model.DanhSachCauHoi.Count(q => !string.IsNullOrWhiteSpace(q.DapAnDaChon));
+}
+
+@section SubHeader {
+    <partial name="Banners/_CourseCoverPartial" model="lop" />
+}
+
+<div class="row g-3"
+     id="workExamRoot"
+     data-exam-id="@phong.MaPhong"
+     data-attempt="@Model.LanThu"
+     data-remaining-seconds="@Model.SoGiayConLai"
+     data-total-questions="@Model.DanhSachCauHoi.Count">
+
+    <form id="examEndForm" action="/courses/exam/setEndExam" method="post" class="d-none">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="maPhong" value="@phong.MaPhong" />
+        <input type="hidden" name="lanThu" value="@Model.LanThu" />
+    </form>
+
+    <!-- Cột trái 9/12: Danh sách câu hỏi -->
+    <div class="col-lg-9">
+        @foreach (var q in Model.DanhSachCauHoi)
+        {
+            var selectedKeys = new HashSet<string>(
+                (q.DapAnDaChon ?? string.Empty).Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries),
+                StringComparer.OrdinalIgnoreCase);
+
+            <div class="app-card p-3 p-md-4 mb-3 exam-question-card" id="q-@q.Stt" data-question-stt="@q.Stt" data-multi="@(q.LaChonNhieu ? "true" : "false")">
+                <div class="d-flex align-items-start justify-content-between gap-2 mb-3">
+                    <div class="fw-bold text-dark">
+                        <span class="badge bg-primary me-2">Câu @q.Stt</span>
+                        <span style="white-space: pre-line;">@q.Stem</span>
+                        @if (q.LaChonNhieu)
+                        {
+                            <span class="badge bg-info-subtle text-info ms-2 fw-normal">Chọn nhiều đáp án</span>
+                        }
+                    </div>
+                    <span class="small text-success fw-semibold d-none js-save-indicator">
+                        <i class="bi bi-cloud-check-fill me-1"></i>Đã lưu
+                    </span>
+                </div>
+
+                <div class="d-flex flex-column gap-2">
+                    @foreach (var opt in q.Options)
+                    {
+                        var inputId = $"q_{q.Stt}_{opt.Key}";
+                        var isChecked = selectedKeys.Contains(opt.Key);
+                        <label class="exam-option-row @(isChecked ? "is-selected" : "")" for="@inputId">
+                            <input type="@(q.LaChonNhieu ? "checkbox" : "radio")"
+                                   class="form-check-input js-exam-answer-input"
+                                   name="question_@q.Stt"
+                                   id="@inputId"
+                                   value="@opt.Key"
+                                   data-stt="@q.Stt"
+                                   @(isChecked ? "checked" : "") />
+                            <span class="fw-bold text-primary me-1">@opt.Key.</span>
+                            <span>@opt.Text</span>
+                        </label>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Cột phải 3/12: Sticky Timer + Bảng điều hướng câu hỏi + Nút Nộp bài -->
+    <div class="col-lg-3">
+        <div class="position-sticky" style="top: 82px;">
+            <div class="sidebar-widget exam-timer-card">
+                <div class="widget-heading">Thời gian còn lại</div>
+                <div class="p-3 text-center">
+                    <div id="examCountdownTimer" class="display-6 fw-bold text-primary mb-1">--:--</div>
+                    <div class="small text-muted mb-3">Lượt thi số @Model.LanThu • Hạn: @Model.HanNopBai.ToString("HH:mm:ss")</div>
+
+                    <div class="mb-3">
+                        <div class="small text-muted mb-1">
+                            Tiến độ: <strong id="examAnsweredProgress">@answeredInitial / @Model.DanhSachCauHoi.Count</strong> câu
+                        </div>
+                        <div class="progress" style="height: 7px;">
+                            @{
+                                var pct = Model.DanhSachCauHoi.Count == 0 ? 0 : (int)Math.Round(answeredInitial * 100.0 / Model.DanhSachCauHoi.Count);
+                            }
+                            <div id="examProgressBar" class="progress-bar bg-success" style="width: @pct%"></div>
+                        </div>
+                    </div>
+
+                    <button type="button" id="btnSubmitExam" class="btn btn-pill-coral w-100 py-2">
+                        <i class="bi bi-check2-circle me-1"></i>Nộp bài thi
+                    </button>
+                </div>
+            </div>
+
+            <div class="sidebar-widget">
+                <div class="widget-heading">Danh sách câu hỏi</div>
+                <div class="p-3">
+                    <div class="exam-nav-grid">
+                        @foreach (var q in Model.DanhSachCauHoi)
+                        {
+                            var isAnswered = !string.IsNullOrWhiteSpace(q.DapAnDaChon);
+                            <a href="#q-@q.Stt" class="exam-nav-cell @(isAnswered ? "is-answered" : "")" data-nav-stt="@q.Stt">
+                                @q.Stt
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/exam-runner.js" asp-append-version="true"></script>
+}

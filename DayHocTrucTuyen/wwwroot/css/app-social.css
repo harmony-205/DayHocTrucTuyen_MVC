@@ -890,6 +890,61 @@ body.app-layout-body {
     font-weight: 600;
 }
 
+/* ==================== EXAM SUITE STYLES (Areas/Courses/Views/Exam) ==================== */
+.exam-option-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 14px;
+    border-radius: 6px;
+    border: 1px solid #dfe6ee;
+    background: #f8fafc;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-size: 0.93rem;
+}
+
+.exam-option-row:hover {
+    border-color: var(--app-secondary);
+    background: #f0f9ff;
+}
+
+.exam-option-row.is-selected {
+    border-color: var(--app-primary);
+    background: rgba(250, 99, 66, 0.08);
+    font-weight: 500;
+}
+
+.exam-nav-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+}
+
+.exam-nav-cell {
+    height: 36px;
+    border-radius: 6px;
+    border: 1px solid #d5dde7;
+    background: #f8fafc;
+    color: #475569;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.exam-nav-cell:hover {
+    border-color: var(--app-primary);
+    color: var(--app-primary);
+}
+
+.exam-nav-cell.is-answered {
+    background: var(--app-mint-chip);
+    border-color: #3dc98d;
+    color: #0f5132;
+}
+
 @media (max-width: 991.98px) {
     .app-page-title {
         padding: 0 14px;
