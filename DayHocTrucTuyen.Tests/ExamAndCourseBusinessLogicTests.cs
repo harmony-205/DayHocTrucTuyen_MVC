@@ -225,7 +225,7 @@ public class ExamAndCourseBusinessLogicTests
     }
 
     [Fact]
-    public async Task ToggleStudentBanAsync_NguoiDungKhongThuocLop_TraVeFalseVaKhongGoiClockUtcNow()
+    public async Task ToggleStudentBanAsync_NguoiDungKhongThuocLop_TraVeFalseVaKhongGoiClockNow()
     {
         // Arrange: kiểm chứng Mock ICourseService chặn thao tác cấm thi người ngoài lớp
         using var ctx = CreateEmptyContext();
@@ -256,7 +256,7 @@ public class ExamAndCourseBusinessLogicTests
         Assert.False(result.Succeeded);
         Assert.Contains("không phải là học viên", result.Message, StringComparison.OrdinalIgnoreCase);
         mockCourse.Verify(c => c.IsEnrolledStudent(lop, "U999999"), Times.Once);
-        mockClock.Verify(c => c.UtcNow, Times.Never);
+        mockClock.Verify(c => c.Now, Times.Never);
     }
 
     // ==================== 4. PARSER CÂU HỎI PHÒNG THI ====================
