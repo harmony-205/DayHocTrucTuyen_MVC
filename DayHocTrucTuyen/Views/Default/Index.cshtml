@@ -11,14 +11,14 @@
 }
 
 @section Banner {
-    <section class="public-hero">
+    <section class="public-hero public-reveal-section">
         <div class="container">
             <div class="col-lg-8">
-                <h1>Học hôm nay,<br />Dẫn đầu ngày mai</h1>
-                <p class="hero-subtitle">
+                <h1 data-reveal="fade-up">Học hôm nay,<br />Dẫn đầu ngày mai</h1>
+                <p class="hero-subtitle" data-reveal="fade-up" data-reveal-delay="90">
                     Chúng tôi có những giảng viên đầy chuyên môn và tâm huyết với nghề nhà giáo.
                 </p>
-                <div class="d-flex flex-wrap gap-3">
+                <div class="d-flex flex-wrap gap-3" data-reveal="fade-up" data-reveal-delay="180">
                     <a href="@(User.Identity?.IsAuthenticated == true ? "/courses/room" : "/default/courses")" class="btn-hero-outline">
                         Bắt đầu ngay
                     </a>
@@ -49,14 +49,14 @@
 <partial name="_WhyUsSectionPartial" />
 
 <!-- Features / Topics Tag Grid (Figma Màn 4: 4 cột nền trắng viền mảnh) -->
-<section class="py-4 bg-white">
+<section class="py-4 bg-white public-reveal-section">
     <div class="container">
         <div class="row g-3">
             @for (int i = 0; i < Model.DanhSachTag.Count; i++)
             {
                 var tag = Model.DanhSachTag[i];
                 var iconCls = tagIcons[i % tagIcons.Length];
-                <div class="col-6 col-md-4 col-lg-3">
+                <div class="col-6 col-md-4 col-lg-3" data-reveal="zoom-in" data-reveal-delay="@((i % 4) * 65)">
                     <a href="/default/courses?tag=@Uri.EscapeDataString(tag.MaTag)" class="topic-feature-item">
                         <i class="bi @iconCls fs-4"></i>
                         <span>@tag.TenTag</span>
@@ -68,23 +68,24 @@
 </section>
 
 <!-- Popular Courses Section (Figma Màn 4) -->
-<section class="py-5 bg-white">
+<section class="py-5 bg-white public-reveal-section">
     <div class="container">
-        <div class="mb-4">
+        <div class="mb-4" data-reveal="fade-up">
             <div class="pub-section-eyebrow">Khóa học</div>
             <h2 class="pub-section-title mb-0">Các khóa học phổ biến</h2>
         </div>
 
         @if (Model.KhoaHocPhoBien.Count == 0)
         {
-            <div class="alert alert-light border text-center py-4">Chưa có khóa học nào được mở.</div>
+            <div class="alert alert-light border text-center py-4" data-reveal="fade-up">Chưa có khóa học nào được mở.</div>
         }
         else
         {
             <div class="row g-4">
-                @foreach (var course in Model.KhoaHocPhoBien)
+                @for (int i = 0; i < Model.KhoaHocPhoBien.Count; i++)
                 {
-                    <div class="col-md-6 col-lg-4">
+                    var course = Model.KhoaHocPhoBien[i];
+                    <div class="col-md-6 col-lg-4" data-reveal="fade-up" data-reveal-delay="@((i % 3) * 90)">
                         <partial name="Cards/_PublicCourseCardPartial" model="course" />
                     </div>
                 }

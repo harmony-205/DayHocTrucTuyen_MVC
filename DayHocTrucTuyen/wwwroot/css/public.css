@@ -220,6 +220,7 @@
     font-weight: 700;
     color: var(--pub-primary);
     line-height: 1.1;
+    font-variant-numeric: tabular-nums;
 }
 
 /* Why Us Section */
@@ -490,4 +491,50 @@
     justify-content: center;
     font-size: 1.15rem;
     flex-shrink: 0;
+}
+
+/* ==================== SCROLL REVEAL ANIMATIONS (Public Portal) ==================== */
+.public-reveal-section {
+    overflow-x: clip;
+}
+
+:where(.js-reveal-ready [data-reveal]:not(.is-reveal-done)) {
+    will-change: opacity, transform;
+    transition:
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+:where(.js-reveal-ready [data-reveal]:not(.is-revealed)) {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+}
+
+:where(.js-reveal-ready [data-reveal="fade-up"]:not(.is-revealed)) {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+}
+
+:where(.js-reveal-ready [data-reveal="fade-right"]:not(.is-revealed)) {
+    opacity: 0;
+    transform: translate3d(-32px, 0, 0);
+}
+
+:where(.js-reveal-ready [data-reveal="fade-left"]:not(.is-revealed)) {
+    opacity: 0;
+    transform: translate3d(32px, 0, 0);
+}
+
+:where(.js-reveal-ready [data-reveal="zoom-in"]:not(.is-revealed)) {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.95);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :where(.js-reveal-ready [data-reveal]) {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        will-change: auto !important;
+    }
 }

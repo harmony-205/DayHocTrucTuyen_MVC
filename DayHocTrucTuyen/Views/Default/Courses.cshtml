@@ -11,10 +11,10 @@
     }' />
 }
 
-<section class="py-4 bg-white">
+<section class="py-4 bg-white public-reveal-section">
     <div class="container">
         <!-- Thanh tìm kiếm khóa học + Voice Search (Figma Screen 6) -->
-        <form action="/default/courses" method="get" class="public-course-search">
+        <form action="/default/courses" method="get" class="public-course-search" data-reveal="fade-up">
             @if (!string.IsNullOrWhiteSpace(Model.MaTag))
             {
                 <input type="hidden" name="tag" value="@Model.MaTag" />
@@ -36,7 +36,7 @@
         </form>
 
         <!-- Bộ lọc nhanh theo Tag -->
-        <div class="d-flex flex-wrap justify-content-center gap-2 mt-3 mb-4">
+        <div class="d-flex flex-wrap justify-content-center gap-2 mt-3 mb-4" data-reveal="fade-up" data-reveal-delay="80">
             <a href="/default/courses@(!string.IsNullOrWhiteSpace(Model.TuKhoa) ? $"?q={Uri.EscapeDataString(Model.TuKhoa)}" : "")"
                class="badge rounded-pill px-3 py-2 text-decoration-none @(string.IsNullOrWhiteSpace(Model.MaTag) ? "text-white" : "bg-light text-dark border")"
                style="@(string.IsNullOrWhiteSpace(Model.MaTag) ? "background: var(--pub-primary);" : "")">
@@ -85,9 +85,10 @@
             }
             else
             {
-                @foreach (var course in Model.KhoaHoc)
+                @for (int i = 0; i < Model.KhoaHoc.Count; i++)
                 {
-                    <div class="col-md-6 col-lg-4">
+                    var course = Model.KhoaHoc[i];
+                    <div class="col-md-6 col-lg-4" data-reveal="fade-up" data-reveal-delay="@((i % 3) * 85)">
                         <partial name="Cards/_PublicCourseCardPartial" model="course" />
                     </div>
                 }
@@ -132,7 +133,7 @@
                 try {
                     const res = await fetch("/default/courses?" + params.toString());
                     const data = await res.json();
-                    (data.items || []).forEach(function (c) {
+                    (data.items || []).forEach(function (c, idx) {
                         const tags = c.tags || [];
                         let tagsHtml = "";
                         if (tags[0]) tagsHtml += `<a href="/default/courses?tag=${encodeURIComponent(tags[0])}" class="course-tag-pill">${tags[0]}</a>`;
@@ -140,6 +141,8 @@
                         const ribbonCls = c.laMienPhi ? "" : "is-paid";
                         const col = document.createElement("div");
                         col.className = "col-md-6 col-lg-4";
+                        col.setAttribute("data-reveal", "fade-up");
+                        col.setAttribute("data-reveal-delay", String((idx % 3) * 85));
                         col.innerHTML = `
                             <div class="public-course-card">
                                 <a href="/courses/room/detail/${c.biDanh}" class="public-course-media">
@@ -163,6 +166,9 @@
                                 </div>
                             </div>`;
                         grid.appendChild(col);
+                        if (typeof window.dhtObservePublicReveals === "function") {
+                            window.dhtObservePublicReveals(col);
+                        }
                     });
 
                     btn.dataset.offset = String(offset + (data.items ? data.items.length : 0));
