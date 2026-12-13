@@ -1,22 +1,22 @@
 @model PublicStatsVM
 
-<section class="public-counts-section">
+<section class="public-counts-section public-reveal-section">
     <div class="container">
         <div class="row text-center g-4">
-            <div class="col-6 col-md-3">
-                <div class="public-stat-number">@Model.TongKhoaHoc</div>
+            <div class="col-6 col-md-3" data-reveal="fade-up" data-reveal-delay="0">
+                <div class="public-stat-number" data-count-up data-count-target="@Model.TongKhoaHoc">@Model.TongKhoaHoc</div>
                 <p class="mb-0 mt-1 fw-medium text-secondary">Khóa học</p>
             </div>
-            <div class="col-6 col-md-3">
-                <div class="public-stat-number">@Model.TongThanhVien</div>
+            <div class="col-6 col-md-3" data-reveal="fade-up" data-reveal-delay="90">
+                <div class="public-stat-number" data-count-up data-count-target="@Model.TongThanhVien">@Model.TongThanhVien</div>
                 <p class="mb-0 mt-1 fw-medium text-secondary">Thành viên</p>
             </div>
-            <div class="col-6 col-md-3">
-                <div class="public-stat-number">@Model.TongGiaoVien</div>
+            <div class="col-6 col-md-3" data-reveal="fade-up" data-reveal-delay="180">
+                <div class="public-stat-number" data-count-up data-count-target="@Model.TongGiaoVien">@Model.TongGiaoVien</div>
                 <p class="mb-0 mt-1 fw-medium text-secondary">Giáo viên</p>
             </div>
-            <div class="col-6 col-md-3">
-                <div class="public-stat-number">@Model.TongHocSinh</div>
+            <div class="col-6 col-md-3" data-reveal="fade-up" data-reveal-delay="270">
+                <div class="public-stat-number" data-count-up data-count-target="@Model.TongHocSinh">@Model.TongHocSinh</div>
                 <p class="mb-0 mt-1 fw-medium text-secondary">Học sinh</p>
             </div>
         </div>

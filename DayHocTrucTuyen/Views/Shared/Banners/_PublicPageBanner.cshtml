@@ -1,11 +1,11 @@
 @model BannerHeaderVM
 
-<section class="public-page-banner">
+<section class="public-page-banner public-reveal-section">
     <div class="container">
-        <h2>@Model.Title</h2>
+        <h2 data-reveal="fade-up">@Model.Title</h2>
         @if (!string.IsNullOrWhiteSpace(Model.Subtitle))
         {
-            <p>@Model.Subtitle</p>
+            <p data-reveal="fade-up" data-reveal-delay="90">@Model.Subtitle</p>
         }
     </div>
 </section>

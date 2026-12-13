@@ -11,7 +11,7 @@
     }' />
 }
 
-<section class="py-5 bg-white">
+<section class="py-5 bg-white public-reveal-section">
     <div class="container">
         @Html.AntiForgeryToken()
 
@@ -19,7 +19,7 @@
 
         <div class="row g-4">
             <!-- Event Card 1: Quà tặng chào mừng thành viên mới (Figma Screen 7 overlapping white card) -->
-            <div class="col-lg-6">
+            <div class="col-lg-6" data-reveal="fade-up" data-reveal-delay="0">
                 <div class="event-figma-card">
                     <div class="event-figma-media">
                         <img src="~/images/default-cover.svg" alt="Quà tặng chào mừng thành viên mới" />
@@ -56,7 +56,7 @@
             </div>
 
             <!-- Event Card 2: Khám phá các khóa học mới -->
-            <div class="col-lg-6">
+            <div class="col-lg-6" data-reveal="fade-up" data-reveal-delay="130">
                 <div class="event-figma-card">
                     <div class="event-figma-media">
                         <img src="~/images/default-course.svg" alt="Khám phá các khóa học mới" />
