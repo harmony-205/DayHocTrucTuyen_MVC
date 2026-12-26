@@ -9,6 +9,7 @@
 **/TestResults
 **/docs
 DayHocTrucTuyen.Tests
+DayHocTrucTuyen.IntegrationTests
 *.user
 *.suo
 *.log
@@ -16,3 +17,4 @@ DayHocTrucTuyen.Tests
 docker-compose*.yml
 README.md
 CLAUDE.md
+TESTING.md

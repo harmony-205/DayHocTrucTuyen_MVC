@@ -689,6 +689,23 @@ public partial class DayHocTrucTuyenContext : DbContext
                 .HasConstraintName("FK_VaiTroQuyen_Permission");
         });
 
+        // Chuyển đổi kiểu cột datetime/datetime2 của SQL Server sang timestamp without time zone khi chạy PostgreSQL (Neon/Vercel)
+        if (Database.IsNpgsql())
+        {
+            foreach (var entityType in modelBuilder.Model.GetEntityTypes())
+            {
+                foreach (var property in entityType.GetProperties())
+                {
+                    var colType = property.GetColumnType();
+                    if (string.Equals(colType, "datetime", StringComparison.OrdinalIgnoreCase)
+                        || string.Equals(colType, "datetime2", StringComparison.OrdinalIgnoreCase))
+                    {
+                        property.SetColumnType("timestamp without time zone");
+                    }
+                }
+            }
+        }
+
         OnModelCreatingPartial(modelBuilder);
     }
 
