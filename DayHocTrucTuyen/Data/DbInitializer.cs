@@ -9,7 +9,14 @@ public static class DbInitializer
 {
     public static async Task SeedAsync(DayHocTrucTuyenContext context)
     {
-        await context.Database.MigrateAsync();
+        if (context.Database.IsNpgsql())
+        {
+            await context.Database.EnsureCreatedAsync();
+        }
+        else
+        {
+            await context.Database.MigrateAsync();
+        }
 
         // 1. Seed LoaiND (3 vai trò: Quản trị viên, Giáo viên, Học sinh)
         if (!await context.LoaiNds.AnyAsync())

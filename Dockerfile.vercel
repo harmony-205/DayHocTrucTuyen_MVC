@@ -1,0 +1,30 @@
+# Multi-stage Dockerfile cho Vercel Container Images (.NET 9 ASP.NET Core MVC)
+# Stage 1: Build & Publish (.NET 9 SDK)
+FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
+WORKDIR /src
+
+# Copy csproj trước để tối ưu Docker layer cache khi restore NuGet
+COPY ["DayHocTrucTuyen/DayHocTrucTuyen.csproj", "DayHocTrucTuyen/"]
+RUN dotnet restore "DayHocTrucTuyen/DayHocTrucTuyen.csproj"
+
+# Copy mã nguồn ứng dụng web và publish bản Release
+COPY DayHocTrucTuyen/ DayHocTrucTuyen/
+WORKDIR /src/DayHocTrucTuyen
+RUN dotnet publish "DayHocTrucTuyen.csproj" -c Release -o /app/publish /p:UseAppHost=false
+
+# Stage 2: Runtime (.NET 9 ASP.NET Core Runtime)
+FROM mcr.microsoft.com/dotnet/aspnet:9.0 AS final
+WORKDIR /app
+
+ENV ASPNETCORE_ENVIRONMENT=Production
+ENV DOTNET_RUNNING_IN_CONTAINER=true
+ENV Swagger__Enabled=true
+ENV PORT=80
+
+EXPOSE 80
+
+COPY --from=build /app/publish .
+RUN mkdir -p /app/wwwroot/uploads
+
+# Lắng nghe cổng http://0.0.0.0:${PORT:-80} và dùng exec để chuyển tiếp trực tiếp tín hiệu SIGTERM
+CMD ["sh", "-c", "ASPNETCORE_URLS=http://0.0.0.0:${PORT:-80} exec dotnet DayHocTrucTuyen.dll"]

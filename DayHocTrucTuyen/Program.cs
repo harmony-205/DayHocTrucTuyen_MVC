@@ -4,17 +4,41 @@ using DayHocTrucTuyen.Models;
 using DayHocTrucTuyen.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
 
+// Cho phép ánh xạ DateTime Kind=Unspecified/Local sang cột timestamp without time zone trên PostgreSQL (Neon/Vercel)
+AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
+
 var builder = WebApplication.CreateBuilder(args);
 
-// 1. Đăng ký DbContext kết nối SQL Server (DayHocTrucTuyenDb)
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
-    ?? throw new InvalidOperationException("Không tìm thấy chuỗi kết nối 'DefaultConnection' trong appsettings.json.");
+// 1. Đăng ký DbContext đa nhà cung cấp:
+//    - Có POSTGRES_URL hoặc DATABASE_URL -> PostgreSQL (Neon Postgres trên Vercel)
+//    - Mặc định ở Local / docker-compose.yml -> SQL Server (DayHocTrucTuyenDb)
+var postgresUrl = DatabaseConnectionHelper.ResolvePostgresUrl(builder.Configuration);
+if (!string.IsNullOrWhiteSpace(postgresUrl))
+{
+    var npgsqlConnStr = DatabaseConnectionHelper.NormalizePostgresConnectionString(postgresUrl);
+    builder.Services.AddDbContext<DayHocTrucTuyenContext>(options =>
+        options.UseNpgsql(npgsqlConnStr));
+}
+else
+{
+    var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+        ?? throw new InvalidOperationException("Không tìm thấy chuỗi kết nối 'DefaultConnection' trong appsettings.json.");
 
-builder.Services.AddDbContext<DayHocTrucTuyenContext>(options =>
-    options.UseSqlServer(connectionString));
+    builder.Services.AddDbContext<DayHocTrucTuyenContext>(options =>
+        options.UseSqlServer(connectionString));
+}
+
+// Cấu hình ForwardedHeaders để nhận đúng Scheme/IP thực sau reverse proxy (Vercel / Docker)
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
+{
+    options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+    options.KnownNetworks.Clear();
+    options.KnownProxies.Clear();
+});
 
 // 2. Đăng ký Cookie Authentication & Custom RolesAuthorizationHandler
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
@@ -89,10 +113,17 @@ if (!EF.IsDesignTime)
     }
 }
 
+var isContainerOrVercel = DatabaseConnectionHelper.IsRunningInContainerOrVercel(builder.Configuration);
+
+app.UseForwardedHeaders();
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Default/Error");
-    app.UseHsts();
+    if (!isContainerOrVercel)
+    {
+        app.UseHsts();
+    }
 }
 
 // Bật Swagger UI tại /swagger (mặc định bật ở Development hoặc khi Swagger:Enabled = true)
@@ -106,7 +137,11 @@ if (app.Environment.IsDevelopment() || builder.Configuration.GetValue("Swagger:E
     });
 }
 
-app.UseHttpsRedirection();
+// Chỉ tự redirect HTTPS khi chạy trực tiếp ngoài container/Vercel để tránh vòng lặp redirect sau reverse proxy
+if (!isContainerOrVercel)
+{
+    app.UseHttpsRedirection();
+}
 app.UseStaticFiles();
 
 app.UseRouting();
